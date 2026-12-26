@@ -21,39 +21,55 @@ function SolutionsPage() {
         title="Practical systems for the work that slows you down."
         lede="Six services. We start with the business or personal workflow problem and choose the simplest technology that solves it."
       />
-      <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8">
-        <div className="hidden grid-cols-12 gap-4 pb-3 text-xs font-semibold uppercase tracking-wider text-muted lg:grid">
-          <span className="col-span-1">#</span>
-          <span className="col-span-3">Service</span>
-          <span className="col-span-4">What it solves</span>
-          <span className="col-span-3">Typical first deliverable</span>
-          <span className="col-span-1 text-right">Details</span>
-        </div>
-        <ol>
+      <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8">
+        <div className="grid gap-6 lg:grid-cols-2">
           {services.map((service) => (
-            <li key={service.slug} className="border-t border-line">
+            <article
+              key={service.slug}
+              className="flex flex-col overflow-hidden rounded-3xl border border-line bg-card"
+            >
               <Link
                 to="/solutions/$slug"
                 params={{ slug: service.slug }}
-                className="group grid gap-4 py-8 lg:grid-cols-12 lg:items-start"
+                className="group block aspect-[16/9] overflow-hidden bg-paper-2"
               >
-                <span className="font-display text-2xl text-brass lg:col-span-1">{service.index}</span>
-                <span className="lg:col-span-3">
-                  <span className="block font-display text-2xl text-ink group-hover:text-forest">{service.title}</span>
-                  <span className="mt-1 block text-xs font-medium uppercase tracking-wider text-forest">
-                    {service.timeline}
-                  </span>
-                </span>
-                <span className="text-sm leading-6 text-muted lg:col-span-4">{service.summary}</span>
-                <span className="text-sm leading-6 text-ink-soft lg:col-span-3">{service.firstDeliverable}</span>
-                <span className="lg:col-span-1 lg:justify-self-end">
-                  <ArrowRight className="size-5 text-ink transition-transform duration-200 group-hover:translate-x-1" />
-                </span>
+                <img
+                  src={service.image.src}
+                  alt={service.image.alt}
+                  width={service.image.width}
+                  height={service.image.height}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
               </Link>
-            </li>
+              <div className="flex flex-1 flex-col p-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-display text-2xl text-brass">{service.index}</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-forest">{service.timeline}</span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl text-ink">
+                  <Link to="/solutions/$slug" params={{ slug: service.slug }} className="hover:text-forest">
+                    {service.title}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-muted">{service.summary}</p>
+                <p className="mt-4 flex-1 border-t border-line pt-4 text-sm text-ink-soft">
+                  <span className="font-semibold text-ink">Typical first deliverable: </span>
+                  {service.firstDeliverable}
+                </p>
+                <Link
+                  to="/solutions/$slug"
+                  params={{ slug: service.slug }}
+                  className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest hover:underline"
+                >
+                  View {service.nav.toLowerCase()}
+                  <ArrowRight className="size-4" />
+                </Link>
+              </div>
+            </article>
           ))}
-        </ol>
-        <div className="border-t border-line py-12">
+        </div>
+        <div className="mt-12 border-t border-line pt-10">
           <Link to="/contact" className={btnSolid}>
             Scope your project
             <ArrowRight className="size-4" />

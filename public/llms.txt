@@ -50,6 +50,7 @@
 - Products: https://www.skoorite.com/products
 - How we work: https://www.skoorite.com/approach
 - About: https://www.skoorite.com/about
+- FAQ: https://www.skoorite.com/faq
 - Contact: https://www.skoorite.com/contact
 - Privacy Policy: https://www.skoorite.com/privacy
 - Terms of Use: https://www.skoorite.com/terms

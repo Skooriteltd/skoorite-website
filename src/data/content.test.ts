@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clientReferences, company, phoneTel, products, services, whatsappHref } from "./content.ts";
+import { clientReferences, company, heroVisual, phoneTel, products, services, whatsappHref } from "./content.ts";
 
 test("sitemap contains the canonical URL for every published service, product, and legal page", () => {
   const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
@@ -14,6 +14,7 @@ test("sitemap contains the canonical URL for every published service, product, a
     ...products.map((item) => `/products/${item.slug}`),
     "/approach",
     "/about",
+    "/faq",
     "/contact",
     "/privacy",
     "/terms",
@@ -43,4 +44,12 @@ test("published phone and WhatsApp links use international numbers", () => {
   const link = new URL(whatsappHref);
   assert.equal(link.origin, "https://wa.me");
   assert.match(link.pathname, /^\/234[0-9]{10}$/);
+});
+
+test("all hero, service, and product images exist in public/", () => {
+  const assets = [heroVisual, ...services.map((s) => s.image), ...products.map((p) => p.image)];
+  for (const asset of assets) {
+    const fileUrl = new URL(`../../public${asset.src}`, import.meta.url);
+    assert.ok(existsSync(fileUrl), `Missing image asset: ${asset.src}`);
+  }
 });

@@ -18,23 +18,50 @@ function ApproachPage() {
     <>
       <PageIntro
         kicker="Our approach"
-        title="From business challenges to working solutions."
+        title="From discovery to delivery."
         lede="Every solution starts with the real workflow and the outcome you need. We work with both businesses and individual operators, choosing the simplest technology that solves the problem."
       />
-      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <ol className="space-y-0">
-          {steps.map((step) => (
-            <li key={step.index} className="grid gap-4 border-t border-line py-8 sm:grid-cols-12">
-              <span className="font-display text-3xl text-brass sm:col-span-2">{step.index}</span>
-              <div className="sm:col-span-10">
-                <h2 className="font-display text-3xl text-ink">{step.title}</h2>
-                <p className="mt-3 max-w-2xl text-muted">{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
 
-        <section className="mt-10">
+      <section className="bg-forest text-paper">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="kicker text-brass-bright">Delivery flow</p>
+            <h2 className="display-md mt-3">Four deliberate stages, end to end.</h2>
+            <p className="mt-3 text-paper/75">
+              We begin by understanding the work, then agree on what to build, the timeline, and how your team will run
+              it.
+            </p>
+          </div>
+
+          <ol className="relative mt-12 space-y-6 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-px before:bg-brass-bright/35 sm:before:left-7">
+            {steps.map((step, index) => (
+              <li key={step.index} className="relative pl-16 sm:pl-20">
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-6 grid size-12 place-items-center rounded-full border border-brass-bright/60 bg-forest-deep font-display text-lg text-brass-bright shadow-sm sm:size-14 sm:text-xl"
+                >
+                  {step.index}
+                </span>
+                <article className="rounded-3xl border border-paper/15 bg-forest-deep p-6 sm:p-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="kicker text-brass-bright">Stage {index + 1} of {steps.length}</p>
+                    {index < steps.length - 1 ? (
+                      <span className="text-xs text-paper/55">Next: {steps[index + 1].title}</span>
+                    ) : (
+                      <span className="text-xs text-paper/55">Handover &amp; ongoing care</span>
+                    )}
+                  </div>
+                  <h3 className="mt-3 font-display text-2xl sm:text-3xl">{step.title}</h3>
+                  <p className="mt-3 max-w-2xl text-sm leading-7 text-paper/80 sm:text-base">{step.text}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+        <section>
           <p className="kicker text-forest">Engagement models</p>
           <h2 className="display-md mt-3 text-ink">How engagements are scoped and priced</h2>
           <p className="mt-3 max-w-2xl text-muted">

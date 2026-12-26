@@ -61,7 +61,8 @@ function ServicePage() {
         }}
       />
       <header className="border-b border-line">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-7">
           <p className="kicker text-forest">
             <Link to="/solutions" className="hover:underline">
               Solutions
@@ -82,6 +83,19 @@ function ServicePage() {
             <Link to="/approach" className={btnGhost}>
               See our approach &amp; engagement models
             </Link>
+          </div>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-line bg-paper-2">
+              <img
+                src={service.image.src}
+                alt={service.image.alt}
+                width={service.image.width}
+                height={service.image.height}
+                loading="eager"
+                className="aspect-[16/9] h-full w-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </header>

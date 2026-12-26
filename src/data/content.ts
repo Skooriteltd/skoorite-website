@@ -187,6 +187,20 @@ export const engagementModels: EngagementModel[] = [
   },
 ];
 
+export type MediaAsset = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export const heroVisual: MediaAsset = {
+  src: "/images/hero-systems.webp",
+  alt: "Precision-crafted interlocking architectural blocks in matte cream, deep plum, frosted glass, and brushed brass representing reliable business systems",
+  width: 1152,
+  height: 864,
+};
+
 export type ServiceWorkflow = {
   before: string;
   after: string;
@@ -202,6 +216,7 @@ export type Service = {
   index: string;
   nav: string;
   title: string;
+  image: MediaAsset;
   headline: string;
   summary: string;
   lede: string;
@@ -220,6 +235,12 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "business-automation",
+    image: {
+      src: "/images/service-business-automation.webp",
+      alt: "Precision brass channels and ceramic blocks aligned in sequence, representing reliable business process automation",
+      width: 960,
+      height: 540,
+    },
     index: "01",
     nav: "Business automation",
     title: "Business Process Automation",
@@ -284,6 +305,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-solutions",
+    image: {
+      src: "/images/service-ai-solutions.webp",
+      alt: "Optical glass prisms focusing warm light across frosted planes, representing scoped and transparent AI solutions",
+      width: 960,
+      height: 540,
+    },
     index: "02",
     nav: "AI solutions",
     title: "AI Solutions & Agent Development",
@@ -346,6 +373,12 @@ export const services: Service[] = [
   },
   {
     slug: "customer-revenue",
+    image: {
+      src: "/images/service-customer-revenue.webp",
+      alt: "Organised modern studio desk with dark-plum phone, notebook, and brass tray representing responsive customer operations",
+      width: 960,
+      height: 540,
+    },
     index: "03",
     nav: "Customer & revenue",
     title: "Customer & Revenue Automation",
@@ -408,6 +441,12 @@ export const services: Service[] = [
   },
   {
     slug: "data-intelligence",
+    image: {
+      src: "/images/service-data-intelligence.webp",
+      alt: "Translucent smoked-plum and clear stepped architectural blocks representing structured business intelligence",
+      width: 960,
+      height: 540,
+    },
     index: "04",
     nav: "Data & intelligence",
     title: "Data & Business Intelligence",
@@ -470,6 +509,12 @@ export const services: Service[] = [
   },
   {
     slug: "product-engineering",
+    image: {
+      src: "/images/service-product-engineering.webp",
+      alt: "Minimalist plum laptop, brass ruler, and geometric wireframes representing custom software and product engineering",
+      width: 960,
+      height: 540,
+    },
     index: "05",
     nav: "Product engineering",
     title: "Custom Software & Product Engineering",
@@ -532,6 +577,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-adoption",
+    image: {
+      src: "/images/service-ai-adoption.webp",
+      alt: "Sunlit modern studio conference table prepared for a focused team AI adoption and workflow workshop",
+      width: 960,
+      height: 540,
+    },
     index: "06",
     nav: "AI adoption",
     title: "AI Adoption & Digital Transformation",
@@ -601,6 +652,7 @@ export function getService(slug: string) {
 export type Product = {
   slug: string;
   name: string;
+  image: MediaAsset;
   sector: string;
   title: string;
   summary: string;
@@ -620,6 +672,12 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "schoolplex",
+    image: {
+      src: "/images/product-schoolplex.webp",
+      alt: "Modern sunlit study desk with notebooks and a sleek tablet representing Schoolplex education intelligence",
+      width: 960,
+      height: 540,
+    },
     name: "Schoolplex",
     sector: "Education intelligence",
     title: "Schoolplex",
@@ -665,6 +723,12 @@ export const products: Product[] = [
   },
   {
     slug: "haulpad",
+    image: {
+      src: "/images/product-haulpad.webp",
+      alt: "Highway freight semi-truck at golden hour representing Haulpad load-profitability intelligence for small carriers",
+      width: 960,
+      height: 540,
+    },
     name: "Haulpad",
     sector: "Carrier intelligence",
     title: "Haulpad",
@@ -710,6 +774,12 @@ export const products: Product[] = [
   },
   {
     slug: "virtuemint",
+    image: {
+      src: "/images/product-virtuemint.webp",
+      alt: "Contemporary boutique professional reception counter representing Virtuemint vertical trade software",
+      width: 960,
+      height: 540,
+    },
     name: "Virtuemint",
     sector: "Vertical business tools",
     title: "Virtuemint",
@@ -755,6 +825,12 @@ export const products: Product[] = [
   },
   {
     slug: "sleet",
+    image: {
+      src: "/images/product-sleet.webp",
+      alt: "Minimalist matte cream and plum packaging boxes with embossed gold seal representing Sleet dynamic QR codes",
+      width: 960,
+      height: 540,
+    },
     name: "Sleet",
     sector: "QR and scan intelligence",
     title: "Sleet",
@@ -864,25 +940,6 @@ export const values = [
   {
     title: "A straight account of the work",
     text: "What we will build, what we will not, and which step still needs a person.",
-  },
-];
-
-export const outcomes = [
-  {
-    title: "Approvals leave the chat thread",
-    text: "The request moves automatically and a person steps in only when a rule requires approval.",
-  },
-  {
-    title: "Follow-up runs on schedule",
-    text: "Enquiries land in a shared queue, assign to the right owner, and trigger timely follow-up.",
-  },
-  {
-    title: "Practical AI with clear guardrails",
-    text: "Predictable work stays on rules. AI is added only where interpretation improves the result.",
-  },
-  {
-    title: "Schoolplex starts with one term",
-    text: "Results, fees or exams—one module at a time, priced by school size rather than per pupil.",
   },
 ];
 

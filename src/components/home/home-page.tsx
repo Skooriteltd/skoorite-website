@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
@@ -6,37 +5,26 @@ import {
   clientReferences,
   company,
   engagementModels,
-  faqs,
   framework,
+  heroVisual,
   industries,
   phoneTel,
   problems,
-  products,
   services,
   steps,
   whatsappHref,
 } from "@/data/content";
-import { JsonLd } from "@/components/site/chrome";
+import { ProductCarousel } from "@/components/home/product-carousel";
 import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
 import { cn } from "@/lib/cn";
 
 export function HomePage() {
-  const [focus, setFocus] = useState<string | null>(null);
-
-  function jumpTo(slug: string) {
-    setFocus(slug);
-    document.getElementById(`service-${slug}`)?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "nearest",
-    });
-  }
-
   return (
     <>
       <section className="relative overflow-hidden">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-5 pb-16 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-12 lg:pb-24 lg:pt-14">
-          <div className="lg:col-span-7">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-12 lg:pb-24 lg:pt-14">
+          <div className="lg:col-span-6">
             <p className="kicker rise text-forest">{company.categories} · Lagos</p>
             <h1 className="display-xl rise mt-5 text-ink" style={{ animationDelay: "80ms" }}>
               Cut the manual work
@@ -52,9 +40,9 @@ export function HomePage() {
                 Scope your project
                 <ArrowRight className="size-4" />
               </Link>
-              <a href="#solutions" className={btnGhost}>
+              <Link to="/solutions" className={btnGhost}>
                 See what we automate
-              </a>
+              </Link>
             </div>
             <p className="rise mt-4 text-sm text-ink-soft" style={{ animationDelay: "240ms" }}>
               <a
@@ -79,23 +67,28 @@ export function HomePage() {
               {company.reach}
             </p>
           </div>
-          <aside className="rise lg:col-span-5" style={{ animationDelay: "180ms" }}>
-            <div className="card-shadow rounded-3xl border border-line bg-card p-6 sm:p-7">
-              <p className="kicker text-brass">How we choose</p>
-              <p className="mt-3 font-display text-2xl leading-snug text-ink">
-                Start with the work. Choose the simplest tool that fits.
-              </p>
-              <ol className="mt-6 space-y-4">
+          <aside className="rise lg:col-span-6" style={{ animationDelay: "160ms" }}>
+            <div className="card-shadow overflow-hidden rounded-3xl border border-line bg-card">
+              <div className="aspect-[4/3] overflow-hidden bg-paper-2">
+                <img
+                  src={heroVisual.src}
+                  alt={heroVisual.alt}
+                  width={heroVisual.width}
+                  height={heroVisual.height}
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="grid gap-4 border-t border-line p-5 sm:grid-cols-3 sm:p-6">
                 {framework.map((item) => (
-                  <li key={item.index} className="grid grid-cols-[auto_1fr] gap-3 border-t border-line pt-4">
-                    <span className="font-display text-lg text-brass">{item.index}</span>
-                    <div>
-                      <p className="text-sm font-semibold text-ink">{item.title}</p>
-                      <p className="mt-1 text-sm text-muted">{item.text}</p>
-                    </div>
-                  </li>
+                  <div key={item.index}>
+                    <p className="font-display text-sm text-brass">
+                      {item.index} · {item.label}
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-ink">{item.title}</p>
+                  </div>
                 ))}
-              </ol>
+              </div>
             </div>
           </aside>
         </div>
@@ -126,67 +119,83 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="solutions" className="bg-ink text-paper">
+      <section className="bg-ink text-paper">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <p className="kicker text-brass-bright">What we do</p>
           <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <h2 className="display-lg max-w-xl">Six services, each built around a specific problem.</h2>
             <p className="max-w-md text-paper/75">
-              Start with the process that costs the most time or leaves work unfinished.
+              Open any solution to see concrete workflows, typical deliverables, and timelines.
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Highlight a solution">
+          <nav className="mt-8 flex flex-wrap gap-2" aria-label="Solutions directory">
             {services.map((service) => (
-              <button
+              <Link
                 key={service.slug}
-                type="button"
-                onClick={() => jumpTo(service.slug)}
-                className={cn(
-                  "min-h-11 rounded-full border px-4 text-sm font-medium transition-colors",
-                  focus === service.slug
-                    ? "border-brass-bright bg-brass-bright text-ink"
-                    : "border-paper/20 text-paper hover:border-paper/50",
-                )}
+                to="/solutions/$slug"
+                params={{ slug: service.slug }}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-paper/20 px-4 text-sm font-medium text-paper transition-colors hover:border-brass-bright hover:bg-brass-bright hover:text-ink"
               >
                 {service.nav}
-              </button>
+                <ArrowUpRight className="size-3.5" />
+              </Link>
             ))}
-          </div>
+          </nav>
 
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {services.map((service) => (
               <article
                 key={service.slug}
-                id={`service-${service.slug}`}
-                className={cn(
-                  "stack-card flex flex-col justify-between rounded-3xl border bg-card p-6 text-ink sm:p-8",
-                  focus === service.slug ? "border-brass ring-2 ring-brass/40" : "border-paper/10",
-                )}
+                className="flex flex-col overflow-hidden rounded-3xl border border-paper/10 bg-card text-ink"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <span className="font-display text-2xl text-brass">{service.index}</span>
-                    <span className="kicker text-muted">{service.timeline}</span>
+                <Link
+                  to="/solutions/$slug"
+                  params={{ slug: service.slug }}
+                  className="group block aspect-[16/9] overflow-hidden bg-paper-2"
+                >
+                  <img
+                    src={service.image.src}
+                    alt={service.image.alt}
+                    width={service.image.width}
+                    height={service.image.height}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </Link>
+                <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <span className="font-display text-2xl text-brass">{service.index}</span>
+                      <span className="kicker text-muted">{service.timeline}</span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl text-ink sm:text-3xl">
+                      <Link
+                        to="/solutions/$slug"
+                        params={{ slug: service.slug }}
+                        className="hover:text-forest"
+                      >
+                        {service.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-muted sm:text-base">{service.summary}</p>
+                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                      {service.points.slice(0, 4).map((point) => (
+                        <li key={point} className="rounded-xl bg-paper px-3 py-2.5 text-sm text-ink-soft">
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="mt-4 font-display text-2xl text-ink sm:text-3xl">{service.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-muted sm:text-base">{service.summary}</p>
-                  <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                    {service.points.slice(0, 4).map((point) => (
-                      <li key={point} className="rounded-xl bg-paper px-3 py-2.5 text-sm text-ink-soft">
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5">
-                  <p className="text-sm text-ink-soft">{service.outcome}</p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link to="/solutions/$slug" params={{ slug: service.slug }} className={btnGhost}>
-                      View details
-                    </Link>
-                    <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
-                      {service.cta}
-                    </Link>
+                  <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5">
+                    <p className="text-sm text-ink-soft">{service.outcome}</p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link to="/solutions/$slug" params={{ slug: service.slug }} className={btnGhost}>
+                        View solution
+                      </Link>
+                      <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
+                        {service.cta}
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -194,7 +203,7 @@ export function HomePage() {
           </div>
 
           <div className="mt-10 flex justify-end">
-            <Link to="/solutions" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper">
+            <Link to="/solutions" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper hover:text-brass-bright">
               Compare all six solutions
               <ArrowRight className="size-4" />
             </Link>
@@ -202,7 +211,31 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="clients" className="border-t border-line bg-paper">
+      <section className="border-t border-line bg-paper-2/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="kicker text-forest">Products</p>
+              <h2 className="display-lg mt-4 max-w-xl text-ink">Products built for specific industries.</h2>
+            </div>
+            <p className="max-w-md text-muted">
+              Swipe or step through our four software products for schools, trucking carriers, trade businesses, and
+              teams using dynamic QR codes.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ProductCarousel />
+          </div>
+          <div className="mt-6">
+            <Link to="/products" className={btnGhost}>
+              Explore all products
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-paper">
         <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
@@ -237,7 +270,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="engagement" className="border-t border-line bg-card">
+      <section className="border-t border-line bg-card">
         <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
           <p className="kicker text-forest">Who we work with &amp; how we engage</p>
           <h2 className="display-lg mt-4 max-w-2xl text-ink">
@@ -292,45 +325,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="products" className="border-t border-line bg-paper-2/60">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <div>
-              <p className="kicker text-forest">Products</p>
-              <h2 className="display-lg mt-4 max-w-xl text-ink">Products for specific industries and tasks.</h2>
-            </div>
-            <p className="max-w-md text-muted">
-              Explore our own software products for schools, trucking carriers, trade businesses, and teams using QR
-              codes.
-            </p>
-          </div>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
-            {products.map((product) => (
-              <article key={product.slug} className="flex flex-col rounded-3xl border border-line bg-card p-5">
-                <p className="kicker text-brass">{product.sector}</p>
-                <h3 className="mt-3 font-display text-2xl text-ink">{product.name}</h3>
-                <p className="mt-3 flex-1 text-sm leading-6 text-muted">{product.summary}</p>
-                <Link
-                  to="/products/$slug"
-                  params={{ slug: product.slug }}
-                  className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest"
-                >
-                  See {product.name}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </article>
-            ))}
-          </div>
-          <div className="mt-8">
-            <Link to="/products" className={btnGhost}>
-              Explore all products
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section id="approach" className="bg-forest text-paper">
+      <section className="bg-forest text-paper">
         <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
           <p className="kicker text-brass-bright">Our approach</p>
           <h2 className="display-lg mt-4 max-w-2xl">From discovery to delivery.</h2>
@@ -353,35 +348,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="questions" className="border-t border-line bg-paper" aria-labelledby="questions-title">
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqs.map((item) => ({
-              "@type": "Question",
-              name: item.q,
-              acceptedAnswer: { "@type": "Answer", text: item.a },
-            })),
-          }}
-        />
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <p className="kicker text-forest">Before the first call</p>
-          <h2 id="questions-title" className="display-lg mt-4 max-w-2xl text-ink">
-            Straight answers.
-          </h2>
-          <dl className="mt-10 divide-y divide-line border-y border-line">
-            {faqs.map((item) => (
-              <div key={item.q} className="grid gap-3 py-6 lg:grid-cols-12">
-                <dt className="font-display text-2xl text-ink lg:col-span-5">{item.q}</dt>
-                <dd className="text-muted lg:col-span-7">{item.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section id="talk" className="px-5 pb-20 sm:px-8">
+      <section className="px-5 py-20 sm:px-8">
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 rounded-3xl bg-ink px-6 py-12 text-paper sm:px-10 sm:py-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="kicker text-brass-bright">Let's talk</p>

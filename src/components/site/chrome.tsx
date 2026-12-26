@@ -11,6 +11,7 @@ const navLinks = [
   { label: "Solutions", to: "/solutions" },
   { label: "Products", to: "/products" },
   { label: "Our approach", to: "/approach" },
+  { label: "About", to: "/about" },
 ] as const;
 
 function Eyes({ className }: { className?: string }) {
@@ -83,16 +84,6 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link
-            to="/about"
-            className={cn(
-              "rounded-full px-3 py-2 text-sm font-medium text-ink-soft hover:text-ink",
-              pathname === "/about" && "bg-paper-2 text-ink",
-            )}
-            aria-current={pathname === "/about" ? "page" : undefined}
-          >
-            About
-          </Link>
         </nav>
         <div className="flex items-center gap-2">
           <Link to="/contact" className={cn(btnSolid, "h-10 px-4 text-sm")}>
@@ -125,8 +116,8 @@ export function SiteHeader() {
                       {item.label}
                     </Link>
                   ))}
-                  <Link to="/about" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg text-ink hover:bg-paper-2">
-                    About
+                  <Link to="/faq" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg text-ink hover:bg-paper-2">
+                    FAQ
                   </Link>
                   <Link to="/contact" onClick={() => setOpen(false)} className={cn(btnSolid, "mt-4")}>
                     Let's talk
@@ -192,6 +183,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2 text-sm text-paper/80">
               <li><Link to="/about" className="hover:text-paper">About</Link></li>
               <li><Link to="/approach" className="hover:text-paper">Our approach</Link></li>
+              <li><Link to="/faq" className="hover:text-paper">FAQ</Link></li>
               <li><Link to="/contact" className="hover:text-paper">Contact</Link></li>
               <li><Link to="/privacy" className="hover:text-paper">Privacy policy</Link></li>
               <li><Link to="/terms" className="hover:text-paper">Terms of use</Link></li>
@@ -211,6 +203,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/solutions" className="hover:text-paper">
+                  All solutions
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -236,6 +233,7 @@ export function SiteFooter() {
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-paper/55 sm:flex-row sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} {company.legal}. {company.rc}.</p>
           <p className="flex flex-wrap items-center gap-4">
+            <Link to="/faq" className="hover:text-paper">FAQ</Link>
             <Link to="/privacy" className="hover:text-paper">Privacy</Link>
             <Link to="/terms" className="hover:text-paper">Terms</Link>
             <span>Automation, AI &amp; custom software for businesses and individuals.</span>
