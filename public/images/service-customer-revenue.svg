@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <rect width="960" height="600" fill="#1a1022"/>
+  <rect x="36" y="36" width="888" height="528" rx="22" fill="#fffcff" stroke="#e4dcea" stroke-width="1.5"/>
+  <path d="M36 58 C36 45.8 45.8 36 58 36 H902 C914.2 36 924 45.8 924 58 V92 H36 Z" fill="#6b0b7c"/>
+  <text x="68" y="70" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" letter-spacing="0.08em">CUSTOMER &amp; REVENUE OPERATIONS</text>
+  <rect x="758" y="51" width="138" height="26" rx="13" fill="#1a1022"/>
+  <text x="777" y="68" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">NO LOST LEADS</text>
+
+  <!-- Left column: Unified Inbox Channels -->
+  <text x="68" y="138" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.12em">UNIFIED ENQUIRY INTAKE</text>
+  <rect x="68" y="158" width="240" height="92" rx="16" fill="#f7f4fa" stroke="#6b0b7c" stroke-width="1.5"/>
+  <rect x="86" y="174" width="82" height="22" rx="11" fill="#dcfce7"/>
+  <text x="98" y="189" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">WHATSAPP</text>
+  <text x="86" y="218" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Instant Auto-Reply</text>
+  <text x="86" y="236" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Logs contact &amp; assigns owner</text>
+
+  <rect x="68" y="268" width="240" height="92" rx="16" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <rect x="86" y="284" width="88" height="22" rx="11" fill="#ebe4f2"/>
+  <text x="98" y="299" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">WEB FORM</text>
+  <text x="86" y="328" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Service-Routed Brief</text>
+  <text x="86" y="346" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Tagged by service line</text>
+
+  <rect x="68" y="378" width="240" height="92" rx="16" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <rect x="86" y="394" width="66" height="22" rx="11" fill="#fef3c7"/>
+  <text x="98" y="409" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">EMAIL</text>
+  <text x="86" y="438" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Shared Sales Queue</text>
+  <text x="86" y="456" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Zero inbox silos</text>
+
+  <!-- Right panel: CRM Pipeline -->
+  <rect x="342" y="132" width="550" height="394" rx="18" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="370" y="168" fill="#1a1022" font-family="Georgia,serif" font-size="22" font-weight="600">Tracked Sales &amp; Follow-Up Pipeline</text>
+
+  <!-- 3 pipeline columns -->
+  <rect x="370" y="192" width="156" height="306" rx="14" fill="#fffcff" stroke="#e4dcea"/>
+  <text x="386" y="220" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">NEW · 12</text>
+  <rect x="384" y="236" width="128" height="72" rx="10" fill="#f7f4fa"/>
+  <text x="396" y="260" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Lagos Freight Co</text>
+  <text x="396" y="280" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Reply in 4m</text>
+  <rect x="384" y="320" width="128" height="72" rx="10" fill="#f7f4fa"/>
+  <text x="396" y="344" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Apex Clinic</text>
+  <text x="396" y="364" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11">WhatsApp intake</text>
+
+  <rect x="540" y="192" width="156" height="306" rx="14" fill="#fffcff" stroke="#6b0b7c" stroke-width="1.5"/>
+  <text x="556" y="220" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">PROPOSAL · 7</text>
+  <rect x="554" y="236" width="128" height="84" rx="10" fill="#330067"/>
+  <text x="566" y="260" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Meridian Eng.</text>
+  <text x="566" y="280" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">Day-3 follow-up</text>
+  <text x="566" y="298" fill="#e4dcea" font-family="system-ui,-apple-system,sans-serif" font-size="11">Scheduled</text>
+  <rect x="554" y="332" width="128" height="72" rx="10" fill="#f7f4fa"/>
+  <text x="566" y="356" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Kano Traders</text>
+  <text x="566" y="376" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11">Quote viewed</text>
+
+  <rect x="710" y="192" width="156" height="306" rx="14" fill="#fffcff" stroke="#e4dcea"/>
+  <text x="726" y="220" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">WON · 5</text>
+  <rect x="724" y="236" width="128" height="76" rx="10" fill="#dcfce7"/>
+  <text x="736" y="260" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Onboarding</text>
+  <text x="736" y="280" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="11">Welcome pack sent</text>
+  <text x="736" y="298" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="11">Invoice issued</text>
+</svg>

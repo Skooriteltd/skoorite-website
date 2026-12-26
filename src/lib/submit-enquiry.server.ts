@@ -7,14 +7,16 @@ import { createEnquiryGuard } from "./enquiry-guard";
 // host/edge rate limiting; this counter is not shared between processes.
 const allowRequest = createEnquiryGuard();
 
+const DEFAULT_RESEND_FROM = "Skoorite Website <hello@skoorite.com>";
+
 export async function processEnquiry(data: Enquiry): Promise<EnquiryResult> {
   const request = getRequest();
   if (!allowRequest(request.headers.get("origin"), data.website, Date.now(), process.env.NODE_ENV === "production", process.env.ENQUIRY_STAGING_ORIGIN)) {
     return { status: "rejected" };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.RESEND_FROM?.trim() || DEFAULT_RESEND_FROM;
   if (!apiKey || !from || /[\r\n]/.test(from)) return { status: "unavailable" };
   return deliverEnquiry(data, { apiKey, from });
 }

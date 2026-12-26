@@ -1,16 +1,15 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import {
   clientReferences,
   company,
   heroVisual,
   phoneTel,
-  services,
   whatsappHref,
 } from "@/data/content";
 import { ProductCarousel } from "@/components/home/product-carousel";
+import { ServiceCarousel } from "@/components/home/service-carousel";
 import { btnGhost, btnSolid } from "@/components/site/buttons";
-import { cn } from "@/lib/cn";
 
 export function HomePage() {
   return (
@@ -29,44 +28,24 @@ export function HomePage() {
               individuals in Lagos and beyond. Start with one process that costs you time, fix it, and hand it over so
               you can run it.
             </p>
-            <div className="rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: "220ms" }}>
-              <Link to="/contact" className={btnSolid}>
-                Scope your project
-                <ArrowRight className="size-4" />
-              </Link>
-              <Link to="/solutions" className={btnGhost}>
-                See what we automate
-              </Link>
-            </div>
-            <div
-              className="rise mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-ink-soft"
-              style={{ animationDelay: "240ms" }}
-            >
+            <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "220ms" }}>
               <a
-                className="whitespace-nowrap font-medium text-ink underline decoration-brass underline-offset-4"
-                href={phoneTel(company.phones[0])}
-              >
-                {company.phones[0]}
-              </a>
-              <span className="text-line" aria-hidden>·</span>
-              <a
-                className="whitespace-nowrap font-medium text-ink underline decoration-brass underline-offset-4"
                 href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnSolid}
               >
-                WhatsApp
+                Discuss your project
+                <ArrowRight className="size-4" />
               </a>
-              <span className="text-line" aria-hidden>·</span>
-              <span className="whitespace-nowrap text-muted">Replies within one working day</span>
+              <a href="#services" className={btnGhost}>
+                Explore our services
+              </a>
             </div>
-            <p className="rise mt-3 text-sm text-muted" style={{ animationDelay: "280ms" }}>
-              {company.place}
-              <span className="px-2 text-line">/</span>
-              {company.reach}
-            </p>
           </div>
           <aside className="rise lg:col-span-6" style={{ animationDelay: "160ms" }}>
-            <div className="card-shadow overflow-hidden rounded-3xl border border-line bg-card">
-              <div className="aspect-[4/3] overflow-hidden bg-paper-2">
+            <div className="card-shadow overflow-hidden rounded-3xl border border-line bg-ink">
+              <div className="aspect-[4/3] overflow-hidden bg-ink">
                 <img
                   src={heroVisual.src}
                   alt={heroVisual.alt}
@@ -83,7 +62,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="bg-ink text-paper">
+      <section id="services" className="bg-ink text-paper">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
@@ -91,59 +70,12 @@ export function HomePage() {
               <h2 className="display-lg mt-4 max-w-xl">Services built around real operational bottlenecks.</h2>
             </div>
             <p className="max-w-sm text-sm text-paper/75">
-              Open any service to review example workflows, deliverables, and typical timelines.
+              Browse our six core services. Open any card for workflows, deliverables, and typical timelines.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <article
-                key={service.slug}
-                className="flex flex-col overflow-hidden rounded-3xl border border-paper/10 bg-card text-ink"
-              >
-                <Link
-                  to="/solutions/$slug"
-                  params={{ slug: service.slug }}
-                  className="group block aspect-[16/10] overflow-hidden bg-paper-2"
-                >
-                  <img
-                    src={service.image.src}
-                    alt={service.image.alt}
-                    width={service.image.width}
-                    height={service.image.height}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </Link>
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="font-display text-2xl text-brass">{service.index}</span>
-                    <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-forest">
-                      {service.shortTimeline}
-                    </span>
-                  </div>
-                  <h3 className="mt-3 font-display text-xl leading-snug text-ink">
-                    <Link
-                      to="/solutions/$slug"
-                      params={{ slug: service.slug }}
-                      className="hover:text-forest"
-                    >
-                      {service.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-sm leading-6 text-muted">{service.summary}</p>
-                  <Link
-                    to="/solutions/$slug"
-                    params={{ slug: service.slug }}
-                    className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest hover:underline"
-                  >
-                    Explore solution
-                    <ArrowRight className="size-4" />
-                  </Link>
-                </div>
-              </article>
-            ))}
+          <div className="mt-10">
+            <ServiceCarousel />
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-paper/10 pt-6">
@@ -158,7 +90,7 @@ export function HomePage() {
               to="/solutions"
               className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-brass-bright hover:underline"
             >
-              Compare all six solutions
+              Compare all six services
               <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -193,77 +125,81 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="kicker text-forest">Selected clients</p>
-              <h2 className="display-lg mt-4 max-w-2xl text-ink">
-                Organisations we have partnered with in Nigeria and the US.
-              </h2>
+              <p className="kicker text-forest">Who we work with</p>
+              <h2 className="display-lg mt-4 max-w-2xl text-ink">Selected client organisations.</h2>
             </div>
-            <p className="max-w-sm text-sm text-muted">
-              Spanning marine infrastructure, freight logistics, industrial engineering, heavy-haul transport, and
-              humanitarian nonprofits.
-            </p>
+            <Link
+              to="/about"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest hover:underline"
+            >
+              About Skoorite
+              <ArrowRight className="size-4" />
+            </Link>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-card divide-y divide-line">
             {clientReferences.map((client) => (
-              <article
+              <div
                 key={client.url}
-                className="flex flex-col rounded-3xl border border-line bg-card p-6"
+                className="flex flex-col gap-3 px-6 py-5 sm:px-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6"
               >
-                <p className="kicker text-brass">{client.sector}</p>
-                <h3 className="mt-2 font-display text-xl text-ink">{client.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-6 text-muted">{client.summary}</p>
-                <a
-                  href={client.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-forest hover:underline"
-                >
-                  {client.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                  <ArrowUpRight className="size-4" />
-                </a>
-              </article>
+                <div className="lg:col-span-4">
+                  <h3 className="font-display text-xl text-ink">{client.name}</h3>
+                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brass">{client.sector}</p>
+                </div>
+                <p className="text-sm leading-6 text-muted lg:col-span-5">{client.summary}</p>
+                <div className="lg:col-span-3 lg:text-right">
+                  <a
+                    href={client.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-forest hover:underline"
+                  >
+                    {client.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                    <ArrowUpRight className="size-4 shrink-0" />
+                  </a>
+                </div>
+              </div>
             ))}
-            <article className="flex flex-col justify-between rounded-3xl border border-forest/20 bg-paper-2 p-6">
-              <div>
-                <p className="kicker text-forest">Your project next</p>
-                <h3 className="mt-2 font-display text-xl text-ink">Have an operational system in mind?</h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
-                  Tell us the workflow slowing your team or solo work down. We reply with a clear first step within one
-                  working day.
-                </p>
-              </div>
-              <div className="mt-6">
-                <Link to="/contact" className={cn(btnSolid, "h-10 px-4 text-sm")}>
-                  Scope your project
-                  <ArrowRight className="size-4" />
-                </Link>
-              </div>
-            </article>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-line bg-paper px-5 py-16 sm:px-8 sm:py-20">
-        <div className="card-shadow mx-auto flex w-full max-w-6xl flex-col gap-6 rounded-3xl border border-line bg-card p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <p className="kicker text-forest">Let's talk</p>
-            <h2 className="display-lg mt-3 text-ink">Tell us the task that takes too long.</h2>
-            <p className="mt-3 max-w-xl text-muted">
-              Whether you are running a growing business or building a solo venture, we reply within one working day
-              with a practical first step.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-4">
-            <Link to="/contact" className={btnSolid}>
-              Scope your project
-              <ArrowRight className="size-4" />
-            </Link>
-            <a
-              href={whatsappHref}
-              className="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-brass underline-offset-4 hover:text-forest"
-            >
-              WhatsApp us
-            </a>
+      <section className="border-t border-line bg-paper-2/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="rounded-3xl border border-line bg-card p-8 sm:p-12">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="kicker text-forest">Start with one workflow</p>
+                <h2 className="display-lg mt-4 text-ink">Ready to remove the bottlenecks?</h2>
+                <p className="mt-4 max-w-xl text-lg text-muted">
+                  Tell us which manual process is slowing your team or personal workflow down. We will map the simplest
+                  practical fix and send a clear scope.
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={btnSolid}
+                  >
+                    Discuss your project
+                    <ArrowRight className="size-4" />
+                  </a>
+                  <Link to="/contact" className={btnGhost}>
+                    Send a project brief
+                  </Link>
+                </div>
+                <a
+                  href={phoneTel()}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-soft hover:text-forest"
+                >
+                  <Phone className="size-4 text-brass" />
+                  Call {company.phone}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

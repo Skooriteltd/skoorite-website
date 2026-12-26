@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <rect width="960" height="600" fill="#1a1022"/>
+  <rect x="36" y="36" width="888" height="528" rx="22" fill="#fffcff" stroke="#e4dcea" stroke-width="1.5"/>
+  <path d="M36 58 C36 45.8 45.8 36 58 36 H902 C914.2 36 924 45.8 924 58 V92 H36 Z" fill="#330067"/>
+  <text x="68" y="70" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" letter-spacing="0.08em">AI ADOPTION, GOVERNANCE &amp; TEAM ENABLEMENT</text>
+  <rect x="752" y="51" width="144" height="26" rx="13" fill="#f3cb35"/>
+  <text x="772" y="68" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">TEAM PLAYBOOK</text>
+
+  <text x="68" y="138" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.14em">PRACTICAL ROLLOUT ROADMAP</text>
+  <text x="68" y="168" fill="#1a1022" font-family="Georgia,serif" font-size="24" font-weight="600">Clear rules, hands-on training, measurable adoption</text>
+
+  <!-- 3 roadmap pillars -->
+  <rect x="68" y="202" width="260" height="230" rx="18" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <rect x="90" y="224" width="76" height="24" rx="12" fill="#ebe4f2"/>
+  <text x="103" y="240" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">STAGE 01</text>
+  <text x="90" y="278" fill="#1a1022" font-family="Georgia,serif" font-size="20" font-weight="600">Workflow Audit</text>
+  <text x="90" y="308" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Rank high-ROI tasks</text>
+  <text x="90" y="334" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Flag data privacy risks</text>
+  <text x="90" y="360" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Select approved tools</text>
+  <text x="90" y="396" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Week 1 Deliverable</text>
+
+  <rect x="350" y="202" width="260" height="230" rx="18" fill="#330067"/>
+  <rect x="372" y="224" width="76" height="24" rx="12" fill="#f3cb35"/>
+  <text x="385" y="240" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">STAGE 02</text>
+  <text x="372" y="278" fill="#fffcff" font-family="Georgia,serif" font-size="20" font-weight="600">Role Workshops</text>
+  <text x="372" y="308" fill="#e4dcea" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Ops, finance &amp; sales labs</text>
+  <text x="372" y="334" fill="#e4dcea" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Reusable prompt library</text>
+  <text x="372" y="360" fill="#e4dcea" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Real company documents</text>
+  <text x="372" y="396" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Hands-on Enablement</text>
+
+  <rect x="632" y="202" width="260" height="230" rx="18" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <rect x="654" y="224" width="76" height="24" rx="12" fill="#dcfce7"/>
+  <text x="667" y="240" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">STAGE 03</text>
+  <text x="654" y="278" fill="#1a1022" font-family="Georgia,serif" font-size="20" font-weight="600">Guardrails &amp; Policy</text>
+  <text x="654" y="308" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">• NDPA-aware usage rules</text>
+  <text x="654" y="334" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">• Review &amp; sign-off norms</text>
+  <text x="654" y="360" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">• 30-day adoption check</text>
+  <text x="654" y="396" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">Sustained Adoption</text>
+
+  <!-- Bottom progress bar -->
+  <rect x="68" y="458" width="824" height="68" rx="16" fill="#f7f4fa" stroke="#e4dcea"/>
+  <text x="96" y="497" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Team Readiness Score</text>
+  <rect x="292" y="484" width="440" height="16" rx="8" fill="#ebe4f2"/>
+  <rect x="292" y="484" width="388" height="16" rx="8" fill="#6b0b7c"/>
+  <text x="754" y="497" fill="#6b0b7c" font-family="Georgia,serif" font-size="20" font-weight="700">88% Active</text>
+</svg>

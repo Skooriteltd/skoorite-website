@@ -7,20 +7,29 @@ export const company = {
   categories: "Automation · AI systems · Product engineering",
   email: "hello@skoorite.com",
   salesEmail: "sales@skoorite.com",
-  phones: ["0814 467 6666", "0815 596 9820"],
+  phone: "+234 814 467 6666",
+  phoneRaw: "2348144676666",
+  phones: ["+234 814 467 6666"],
   social: "@myskoorite",
   site: "www.skoorite.com",
   place: "Lagos, Nigeria",
   reach: "Nigeria, Africa and international markets",
 };
 
-export function phoneTel(display: string) {
+export function phoneTel(display: string = company.phone) {
   const digits = display.replace(/\D/g, "");
+  if (digits.startsWith("234")) return `tel:+${digits}`;
   const local = digits.startsWith("0") ? digits.slice(1) : digits;
   return `tel:+234${local}`;
 }
 
-export const whatsappHref = `https://wa.me/2348144676666?text=${encodeURIComponent("Hello Skoorite. I want to talk about a process, a project, or one of your products.")}`;
+export function whatsappLink(
+  message = "Hello Skoorite. I would like to discuss a project or automation workflow.",
+) {
+  return `https://wa.me/2348144676666?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappHref = whatsappLink();
 
 export type ClientReference = {
   name: string;
@@ -187,7 +196,7 @@ export type MediaAsset = {
 };
 
 export const heroVisual: MediaAsset = {
-  src: "/images/hero-systems.webp",
+  src: "/images/hero-systems.svg",
   alt: "Precision-crafted interlocking architectural blocks in matte cream, deep plum, frosted glass, and brushed brass representing reliable business systems",
   width: 1152,
   height: 864,
@@ -229,10 +238,10 @@ export const services: Service[] = [
   {
     slug: "business-automation",
     image: {
-      src: "/images/service-business-automation.webp",
-      alt: "Precision brass channels and ceramic blocks aligned in sequence, representing reliable business process automation",
+      src: "/images/service-business-automation.svg",
+      alt: "Workflow automation engine diagram showing automated invoice intake, rule checks, manager approval, and accounting ledger sync",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "01",
     nav: "Business automation",
@@ -300,10 +309,10 @@ export const services: Service[] = [
   {
     slug: "ai-solutions",
     image: {
-      src: "/images/service-ai-solutions.webp",
-      alt: "Optical glass prisms focusing warm light across frosted planes, representing scoped and transparent AI solutions",
+      src: "/images/service-ai-solutions.svg",
+      alt: "AI agent workspace illustrating PDF document extraction, confidence scoring, structured JSON output, and human-in-the-loop approval",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "02",
     nav: "AI solutions",
@@ -369,10 +378,10 @@ export const services: Service[] = [
   {
     slug: "customer-revenue",
     image: {
-      src: "/images/service-customer-revenue.webp",
-      alt: "Organised modern studio desk with dark-plum phone, notebook, and brass tray representing responsive customer operations",
+      src: "/images/service-customer-revenue.svg",
+      alt: "Customer and revenue operations interface unifying WhatsApp, web form, and email enquiries into a tracked follow-up pipeline",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "03",
     nav: "Customer & revenue",
@@ -438,10 +447,10 @@ export const services: Service[] = [
   {
     slug: "data-intelligence",
     image: {
-      src: "/images/service-data-intelligence.webp",
-      alt: "Translucent smoked-plum and clear stepped architectural blocks representing structured business intelligence",
+      src: "/images/service-data-intelligence.svg",
+      alt: "Executive business intelligence dashboard showing gross margin, collection rate, cashflow throughput chart, and unified data sources",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "04",
     nav: "Data & intelligence",
@@ -507,10 +516,10 @@ export const services: Service[] = [
   {
     slug: "product-engineering",
     image: {
-      src: "/images/service-product-engineering.webp",
-      alt: "Minimalist plum laptop, brass ruler, and geometric wireframes representing custom software and product engineering",
+      src: "/images/service-product-engineering.svg",
+      alt: "Custom software architecture view showing client web portal, API business logic, database integrations, and live deployment telemetry",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "05",
     nav: "Product engineering",
@@ -576,10 +585,10 @@ export const services: Service[] = [
   {
     slug: "ai-adoption",
     image: {
-      src: "/images/service-ai-adoption.webp",
-      alt: "Sunlit modern studio conference table prepared for a focused team AI adoption and workflow workshop",
+      src: "/images/service-ai-adoption.svg",
+      alt: "AI adoption and team enablement roadmap illustrating workflow audit, role-based workshops, governance guardrails, and readiness tracking",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "06",
     nav: "AI adoption",
