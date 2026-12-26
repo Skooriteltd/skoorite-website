@@ -53,3 +53,10 @@ test("all hero, service, and product images exist in public/", () => {
     assert.ok(existsSync(fileUrl), `Missing image asset: ${asset.src}`);
   }
 });
+
+test("uses only 2348144676666 as the site telephone number", () => {
+  assert.deepEqual(company.phones, ["+234 814 467 6666"]);
+  assert.equal(company.phoneRaw, "2348144676666");
+  assert.equal(phoneTel(), "tel:+2348144676666");
+  assert.ok(whatsappHref.startsWith("https://wa.me/2348144676666"));
+});

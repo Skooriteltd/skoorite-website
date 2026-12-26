@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <rect width="960" height="600" fill="#1a1022"/>
+  <rect x="36" y="36" width="888" height="528" rx="22" fill="#fffcff" stroke="#e4dcea" stroke-width="1.5"/>
+  <path d="M36 58 C36 45.8 45.8 36 58 36 H902 C914.2 36 924 45.8 924 58 V92 H36 Z" fill="#1a1022"/>
+  <circle cx="68" cy="64" r="5.5" fill="#f3cb35"/>
+  <circle cx="88" cy="64" r="5.5" fill="#f7f4fa" fill-opacity="0.35"/>
+  <circle cx="108" cy="64" r="5.5" fill="#f7f4fa" fill-opacity="0.2"/>
+  <text x="134" y="69" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" letter-spacing="0.06em">CUSTOM SOFTWARE &amp; PRODUCT ENGINEERING</text>
+  <rect x="756" y="51" width="140" height="26" rx="13" fill="#166534"/>
+  <text x="776" y="68" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">99.98% UPTIME</text>
+
+  <!-- Left: Web portal & app architecture -->
+  <rect x="68" y="122" width="444" height="408" rx="18" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="94" y="158" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.12em">PRODUCTION WEB &amp; PORTAL STACK</text>
+  <text x="94" y="186" fill="#1a1022" font-family="Georgia,serif" font-size="21" font-weight="600">Built to fit your exact workflow</text>
+
+  <!-- Layered architecture blocks -->
+  <rect x="94" y="214" width="392" height="72" rx="14" fill="#330067"/>
+  <text x="116" y="244" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">CLIENT PORTAL &amp; INTERNAL WEB APP</text>
+  <text x="116" y="268" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Role-based access · Responsive UI · Fast SSR</text>
+
+  <rect x="94" y="302" width="392" height="72" rx="14" fill="#fffcff" stroke="#6b0b7c" stroke-width="1.5"/>
+  <text x="116" y="332" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">API &amp; BUSINESS LOGIC LAYER</text>
+  <text x="116" y="356" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Payments · Webhooks · Audit Trail · Automated Tests</text>
+
+  <rect x="94" y="390" width="392" height="72" rx="14" fill="#fffcff" stroke="#e4dcea"/>
+  <text x="116" y="420" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">DATABASE &amp; INTEGRATIONS</text>
+  <text x="116" y="444" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Postgres · ERP Sync · Document Storage</text>
+
+  <text x="94" y="502" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Full repository ownership &amp; documentation at handover</text>
+
+  <!-- Right: Release & API panel -->
+  <rect x="536" y="122" width="356" height="408" rx="18" fill="#1a1022"/>
+  <text x="564" y="158" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.12em">DEPLOYMENT &amp; API HEALTH</text>
+  <text x="564" y="186" fill="#fffcff" font-family="Georgia,serif" font-size="21" font-weight="600">Working slice in weeks 2–3</text>
+
+  <rect x="564" y="214" width="300" height="84" rx="14" fill="#2c0b42" stroke="#6b0b7c"/>
+  <text x="584" y="242" fill="#1ae4f6" font-family="monospace" font-size="12">POST /api/v1/orders/dispatch</text>
+  <text x="584" y="266" fill="#86efac" font-family="monospace" font-size="12">200 OK · 42ms · verified</text>
+  <text x="584" y="286" fill="#e4dcea" font-family="monospace" font-size="11">idempotency-key: active</text>
+
+  <rect x="564" y="314" width="300" height="84" rx="14" fill="#2c0b42" stroke="#6b0b7c"/>
+  <text x="584" y="342" fill="#f3cb35" font-family="monospace" font-size="12">CI / CD PIPELINE</text>
+  <text x="584" y="366" fill="#86efac" font-family="monospace" font-size="12">Typecheck ✓  Lint ✓  Tests 68/68 ✓</text>
+  <text x="584" y="386" fill="#e4dcea" font-family="monospace" font-size="11">Preview deployed before merge</text>
+
+  <rect x="564" y="422" width="300" height="74" rx="14" fill="#6b0b7c"/>
+  <text x="586" y="452" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.1em">DELIVERY CADENCE</text>
+  <text x="586" y="478" fill="#fffcff" font-family="Georgia,serif" font-size="20" font-weight="600">Milestone-based · 4–12 wks</text>
+</svg>

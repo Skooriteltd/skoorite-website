@@ -7,28 +7,29 @@ export const company = {
   categories: "Automation · AI systems · Product engineering",
   email: "hello@skoorite.com",
   salesEmail: "sales@skoorite.com",
-  phones: ["0814 467 6666", "0815 596 9820"],
+  phone: "+234 814 467 6666",
+  phoneRaw: "2348144676666",
+  phones: ["+234 814 467 6666"],
   social: "@myskoorite",
   site: "www.skoorite.com",
   place: "Lagos, Nigeria",
   reach: "Nigeria, Africa and international markets",
 };
 
-export function phoneTel(display: string) {
+export function phoneTel(display: string = company.phone) {
   const digits = display.replace(/\D/g, "");
+  if (digits.startsWith("234")) return `tel:+${digits}`;
   const local = digits.startsWith("0") ? digits.slice(1) : digits;
   return `tel:+234${local}`;
 }
 
-export const whatsappHref = `https://wa.me/2348144676666?text=${encodeURIComponent("Hello Skoorite. I want to talk about a process, a project, or one of your products.")}`;
+export function whatsappLink(
+  message = "Hello Skoorite. I would like to discuss a project or automation workflow.",
+) {
+  return `https://wa.me/2348144676666?text=${encodeURIComponent(message)}`;
+}
 
-export const problems = [
-  { index: "01", label: "Repetitive tasks" },
-  { index: "02", label: "Missed enquiries" },
-  { index: "03", label: "Disconnected applications" },
-  { index: "04", label: "Delayed approvals" },
-  { index: "05", label: "Scattered information" },
-];
+export const whatsappHref = whatsappLink();
 
 export type ClientReference = {
   name: string;
@@ -168,7 +169,7 @@ export const engagementModels: EngagementModel[] = [
       "Production web application, APIs, and database",
       "Full source ownership, documentation, and launch support",
     ],
-    timeline: "4–12 weeks (first working slice in weeks 2–3)",
+    timeline: "4–12 weeks",
     pricingBasis: "Milestone-based fixed scope, priced per agreed release slice.",
   },
   {
@@ -195,7 +196,7 @@ export type MediaAsset = {
 };
 
 export const heroVisual: MediaAsset = {
-  src: "/images/hero-systems.webp",
+  src: "/images/hero-systems.svg",
   alt: "Precision-crafted interlocking architectural blocks in matte cream, deep plum, frosted glass, and brushed brass representing reliable business systems",
   width: 1152,
   height: 864,
@@ -223,6 +224,7 @@ export type Service = {
   whoFor: string;
   firstDeliverable: string;
   timeline: string;
+  shortTimeline: string;
   points: string[];
   workflows: ServiceWorkflow[];
   deliverables: string[];
@@ -236,10 +238,10 @@ export const services: Service[] = [
   {
     slug: "business-automation",
     image: {
-      src: "/images/service-business-automation.webp",
-      alt: "Precision brass channels and ceramic blocks aligned in sequence, representing reliable business process automation",
+      src: "/images/service-business-automation.svg",
+      alt: "Workflow automation engine diagram showing automated invoice intake, rule checks, manager approval, and accounting ledger sync",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "01",
     nav: "Business automation",
@@ -252,6 +254,7 @@ export const services: Service[] = [
       "Operations managers, finance teams, SMEs, nonprofits, and solo operators spending hours each week copying data, chasing sign-offs, or generating routine documents.",
     firstDeliverable: "One live automated workflow (e.g. approvals, invoicing, or onboarding) with exception alerts.",
     timeline: "1–3 weeks for the first production workflow",
+    shortTimeline: "1–3 weeks",
     points: [
       "Internal approvals and authorisation",
       "Onboarding and administration",
@@ -306,10 +309,10 @@ export const services: Service[] = [
   {
     slug: "ai-solutions",
     image: {
-      src: "/images/service-ai-solutions.webp",
-      alt: "Optical glass prisms focusing warm light across frosted planes, representing scoped and transparent AI solutions",
+      src: "/images/service-ai-solutions.svg",
+      alt: "AI agent workspace illustrating PDF document extraction, confidence scoring, structured JSON output, and human-in-the-loop approval",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "02",
     nav: "AI solutions",
@@ -322,6 +325,7 @@ export const services: Service[] = [
       "Teams and independent operators handling high volumes of unstructured documents, enquiries, or internal knowledge lookups where fixed rules alone fall short.",
     firstDeliverable: "A scoped AI assistant or document-processing agent with strict access controls and human review.",
     timeline: "2–4 weeks for a scoped production agent",
+    shortTimeline: "2–4 weeks",
     points: [
       "Custom AI agents for defined tasks",
       "AI-powered customer support",
@@ -374,10 +378,10 @@ export const services: Service[] = [
   {
     slug: "customer-revenue",
     image: {
-      src: "/images/service-customer-revenue.webp",
-      alt: "Organised modern studio desk with dark-plum phone, notebook, and brass tray representing responsive customer operations",
+      src: "/images/service-customer-revenue.svg",
+      alt: "Customer and revenue operations interface unifying WhatsApp, web form, and email enquiries into a tracked follow-up pipeline",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "03",
     nav: "Customer & revenue",
@@ -390,6 +394,7 @@ export const services: Service[] = [
       "Service businesses, sales teams, clinics, logistics firms, schools, and solo consultants losing enquiries across WhatsApp, email, and web forms.",
     firstDeliverable: "Unified enquiry intake (WhatsApp + web + email) with instant routing and scheduled follow-ups.",
     timeline: "1–3 weeks",
+    shortTimeline: "1–3 weeks",
     points: [
       "WhatsApp enquiry handling",
       "Lead capture and assignment",
@@ -442,10 +447,10 @@ export const services: Service[] = [
   {
     slug: "data-intelligence",
     image: {
-      src: "/images/service-data-intelligence.webp",
-      alt: "Translucent smoked-plum and clear stepped architectural blocks representing structured business intelligence",
+      src: "/images/service-data-intelligence.svg",
+      alt: "Executive business intelligence dashboard showing gross margin, collection rate, cashflow throughput chart, and unified data sources",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "04",
     nav: "Data & intelligence",
@@ -458,6 +463,7 @@ export const services: Service[] = [
       "Founders, finance leads, and operations managers spending hours every week compiling reports from disconnected spreadsheets, exports, and inboxes.",
     firstDeliverable: "One automated management dashboard joining your core data sources with scheduled exception alerts.",
     timeline: "2–4 weeks",
+    shortTimeline: "2–4 weeks",
     points: [
       "Management dashboards and reporting",
       "Document and data extraction",
@@ -510,10 +516,10 @@ export const services: Service[] = [
   {
     slug: "product-engineering",
     image: {
-      src: "/images/service-product-engineering.webp",
-      alt: "Minimalist plum laptop, brass ruler, and geometric wireframes representing custom software and product engineering",
+      src: "/images/service-product-engineering.svg",
+      alt: "Custom software architecture view showing client web portal, API business logic, database integrations, and live deployment telemetry",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "05",
     nav: "Product engineering",
@@ -526,6 +532,7 @@ export const services: Service[] = [
       "Businesses outgrowing off-the-shelf tools, organisations needing customer/partner portals, and founders launching a focused digital product or MVP.",
     firstDeliverable: "Architecture plan plus a first working, testable application slice within weeks 2–3.",
     timeline: "4–12 weeks depending on scope",
+    shortTimeline: "4–12 weeks",
     points: [
       "Business management applications",
       "Web applications and platforms",
@@ -578,10 +585,10 @@ export const services: Service[] = [
   {
     slug: "ai-adoption",
     image: {
-      src: "/images/service-ai-adoption.webp",
-      alt: "Sunlit modern studio conference table prepared for a focused team AI adoption and workflow workshop",
+      src: "/images/service-ai-adoption.svg",
+      alt: "AI adoption and team enablement roadmap illustrating workflow audit, role-based workshops, governance guardrails, and readiness tracking",
       width: 960,
-      height: 540,
+      height: 600,
     },
     index: "06",
     nav: "AI adoption",
@@ -594,6 +601,7 @@ export const services: Service[] = [
       "Leadership teams, operations departments, and individual professionals who want practical, safe AI workflows rather than generic hype sessions.",
     firstDeliverable: "Role-specific AI workflow playbook, usage guidelines, and hands-on team workshop.",
     timeline: "1–2 weeks",
+    shortTimeline: "1–2 weeks",
     points: [
       "Role-specific AI training",
       "Prompt and workflow coaching",

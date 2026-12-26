@@ -59,7 +59,7 @@ export const organizationJsonLd = {
     "Skoorite Limited designs workflow automation, applied AI, and custom software for businesses and individuals across Nigeria, Africa, and international markets.",
   slogan: company.tagline,
   email: company.email,
-  telephone: ["+2348144676666", "+2348155969820"],
+  telephone: "+2348144676666",
   identifier: company.rc,
   address: {
     "@type": "PostalAddress",

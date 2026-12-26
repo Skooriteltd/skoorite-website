@@ -19,7 +19,8 @@ function TermsPage() {
         title="Terms of Use"
         lede="Terms governing your use of this website and how project engagements with Skoorite Limited are agreed."
       />
-      <div className="mx-auto w-full max-w-4xl space-y-10 px-5 py-16 text-ink-soft sm:px-8">
+      <div className="mx-auto w-full max-w-4xl px-5 py-16 sm:px-8">
+        <div className="space-y-10 rounded-3xl border border-line bg-card p-6 text-ink-soft sm:p-10">
         <p className="text-sm text-muted">Last updated: 26 December 2026</p>
 
         <section className="space-y-3">
@@ -88,6 +89,7 @@ function TermsPage() {
           </Link>
           .
         </section>
+        </div>
       </div>
     </>
   );

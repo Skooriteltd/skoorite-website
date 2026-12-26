@@ -1,8 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { getService, products, services } from "@/data/content";
+import { ArrowRight, Check, Clock, PackageCheck, Users } from "lucide-react";
+import { getService, services, whatsappLink } from "@/data/content";
 import { JsonLd } from "@/components/site/chrome";
-import { btnGhost, btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
 import { absoluteUrl, organizationId, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/solutions/$slug")({
@@ -23,7 +23,13 @@ export const Route = createFileRoute("/solutions/$slug")({
 function ServicePage() {
   const service = Route.useLoaderData();
   const index = services.findIndex((item) => item.slug === service.slug);
-  const next = services[(index + 1) % services.length];
+  const related = [
+    services[(index + 1) % services.length],
+    services[(index + 2) % services.length],
+  ];
+  const serviceWhatsapp = whatsappLink(
+    `Hello Skoorite. I would like to discuss ${service.title} for my project.`,
+  );
 
   return (
     <article>
@@ -60,179 +66,216 @@ function ServicePage() {
           })),
         }}
       />
-      <header className="border-b border-line">
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-          <p className="kicker text-forest">
-            <Link to="/solutions" className="hover:underline">
-              Solutions
-            </Link>
-            <span className="px-2 text-line">/</span>
-            {service.index}
-          </p>
-          <h1 className="display-lg mt-4 max-w-3xl text-ink">{service.title}</h1>
-          <p className="mt-4 max-w-2xl font-display text-2xl leading-snug text-ink-soft sm:text-3xl">
-            {service.headline}
-          </p>
-          <p className="mt-5 max-w-2xl text-lg text-muted">{service.lede}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
-              {service.cta}
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link to="/approach" className={btnGhost}>
-              See our approach
-            </Link>
+
+      <header className="relative overflow-hidden border-b border-line bg-paper">
+        <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden />
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="kicker text-forest">
+              <Link to="/solutions" className="hover:underline">
+                Solutions
+              </Link>
+              <span className="px-2 text-line">/</span>
+              {service.index}
+            </p>
+            <h1 className="display-lg mt-4 text-ink">{service.title}</h1>
+            <p className="mt-4 font-display text-2xl leading-snug text-ink-soft">
+              {service.headline}
+            </p>
+            <p className="mt-4 text-base leading-7 text-muted sm:text-lg">{service.lede}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={serviceWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnSolid}
+              >
+                Discuss your project
+                <ArrowRight className="size-4" />
+              </a>
+              <Link to="/contact" search={{ service: service.slug }} className={btnGhost}>
+                Send a project brief
+              </Link>
+            </div>
           </div>
-          </div>
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-line bg-paper-2">
+          <div className="lg:col-span-6">
+            <div className="card-shadow overflow-hidden rounded-3xl border border-line bg-ink">
               <img
                 src={service.image.src}
                 alt={service.image.alt}
                 width={service.image.width}
                 height={service.image.height}
                 loading="eager"
-                className="aspect-[16/9] h-full w-full object-cover"
+                className="aspect-[16/10] h-full w-full object-cover"
               />
             </div>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-7">
-          <section className="rounded-3xl border border-line bg-card p-6">
-            <p className="kicker text-forest">Who this is for</p>
-            <p className="mt-3 text-ink-soft">{service.whoFor}</p>
-            <div className="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted">Typical first deliverable</p>
-                <p className="mt-1 text-sm text-ink">{service.firstDeliverable}</p>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-muted">Typical timeline</p>
-                <p className="mt-1 text-sm text-ink">{service.timeline}</p>
-              </div>
+      <section className="border-b border-line bg-paper-2/60">
+        <div className="mx-auto grid w-full max-w-6xl gap-5 px-5 py-10 sm:px-8 md:grid-cols-3">
+          <div className="rounded-2xl border border-line bg-card p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest">
+              <Clock className="size-4 text-brass" />
+              Typical timeline
             </div>
-          </section>
-
-          <section className="space-y-4">
-            {service.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="text-muted">
-                {paragraph}
-              </p>
-            ))}
-            <p className="font-display text-2xl leading-snug text-ink">{service.outcome}</p>
-          </section>
-
-          <section>
-            <p className="kicker text-forest">Example workflows</p>
-            <h2 className="display-md mt-3 text-ink">Before and after</h2>
-            <div className="mt-6 space-y-4">
-              {service.workflows.map((wf, idx) => (
-                <div key={wf.before} className="rounded-2xl border border-line bg-card p-5">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-brass">Workflow 0{idx + 1}</p>
-                  <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-muted">Before</p>
-                      <p className="mt-1 text-sm text-muted">{wf.before}</p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-forest">After</p>
-                      <p className="mt-1 text-sm text-ink">{wf.after}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {service.slug === "product-engineering" ? (
-            <div className="border-t border-line pt-5">
-              <p className="text-sm text-muted">Explore Skoorite products built with the same engineering</p>
-              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                {products.map((product) => (
-                  <li key={product.slug}>
-                    <Link to="/products/$slug" params={{ slug: product.slug }} className="font-medium text-forest">
-                      {product.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </div>
-
-        <aside className="space-y-6 lg:col-span-5">
-          <div className="rounded-3xl border border-line bg-card p-6">
-            <p className="kicker text-brass">Where this helps</p>
-            <ul className="mt-4 space-y-3">
-              {service.points.map((point) => (
-                <li
-                  key={point}
-                  className="flex gap-3 border-t border-line pt-3 text-sm text-ink-soft first:border-t-0 first:pt-0"
-                >
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-forest" aria-hidden />
-                  {point}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-2 text-sm leading-6 text-ink">{service.timeline}</p>
           </div>
-
-          <div className="rounded-3xl border border-line bg-paper-2/60 p-6">
-            <p className="kicker text-forest">What you receive</p>
-            <ul className="mt-4 space-y-3">
-              {service.deliverables.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 border-t border-line pt-3 text-sm text-ink-soft first:border-t-0 first:pt-0"
-                >
-                  <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brass" aria-hidden />
-                  {item}
-                </li>
-              ))}
-            </ul>
+          <div className="rounded-2xl border border-line bg-card p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest">
+              <Users className="size-4 text-brass" />
+              Best suited for
+            </div>
+            <p className="mt-2 text-sm leading-6 text-ink">{service.whoFor}</p>
           </div>
-        </aside>
-      </div>
-
-      <section className="border-t border-line bg-card">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-          <p className="kicker text-forest">Common questions</p>
-          <h2 className="display-md mt-3 text-ink">About {service.nav.toLowerCase()}</h2>
-          <dl className="mt-8 divide-y divide-line border-y border-line">
-            {service.faqs.map((item) => (
-              <div key={item.q} className="grid gap-3 py-5 lg:grid-cols-12">
-                <dt className="font-display text-xl text-ink lg:col-span-5">{item.q}</dt>
-                <dd className="text-sm leading-6 text-muted lg:col-span-7">{item.a}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-8">
-            <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
-              {service.cta}
-              <ArrowRight className="size-4" />
-            </Link>
+          <div className="rounded-2xl border border-line bg-card p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest">
+              <PackageCheck className="size-4 text-brass" />
+              First deliverable
+            </div>
+            <p className="mt-2 text-sm leading-6 text-ink">{service.firstDeliverable}</p>
           </div>
         </div>
       </section>
 
-      {next ? (
-        <div className="border-t border-line">
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <p className="text-sm text-muted">Next solution</p>
-            <Link
-              to="/solutions/$slug"
-              params={{ slug: next.slug }}
-              className="inline-flex items-center gap-2 font-display text-2xl text-ink hover:text-forest"
-            >
-              {next.index} {next.title}
-              <ArrowRight className="size-5" />
-            </Link>
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="kicker text-forest">How it works in practice</p>
+            <h2 className="display-md mt-3 text-ink">What changes when this is built properly.</h2>
+            <div className="mt-5 space-y-4 text-base leading-7 text-muted">
+              {service.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <div className="mt-6 rounded-2xl border border-forest/20 bg-paper-2 p-5">
+              <p className="kicker text-forest">Expected outcome</p>
+              <p className="mt-2 font-display text-xl text-ink">{service.outcome}</p>
+            </div>
+          </div>
+
+          <div className="space-y-4 lg:col-span-7">
+            <p className="kicker text-forest">Example transformations</p>
+            {service.workflows.map((workflow, idx) => (
+              <div
+                key={workflow.before}
+                className="rounded-3xl border border-line bg-card p-6"
+              >
+                <span className="font-display text-lg text-brass">0{idx + 1}</span>
+                <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                  <div className="rounded-2xl bg-paper p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted">Before</p>
+                    <p className="mt-2 text-sm leading-6 text-ink-soft">{workflow.before}</p>
+                  </div>
+                  <div className="rounded-2xl bg-paper-2 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-forest">With Skoorite</p>
+                    <p className="mt-2 text-sm leading-6 text-ink">{workflow.after}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      ) : null}
+      </section>
+
+      <section className="border-y border-line bg-paper-2/50">
+        <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-2">
+          <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+            <p className="kicker text-forest">Capabilities</p>
+            <h2 className="mt-3 font-display text-2xl text-ink">What we build under this service</h2>
+            <ul className="mt-6 space-y-3 text-sm leading-6 text-ink-soft">
+              {service.points.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <Check className="mt-1 size-4 shrink-0 text-forest" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+            <p className="kicker text-forest">Handover &amp; deliverables</p>
+            <h2 className="mt-3 font-display text-2xl text-ink">What your team receives</h2>
+            <ul className="mt-6 space-y-3 text-sm leading-6 text-ink-soft">
+              {service.deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Check className="mt-1 size-4 shrink-0 text-brass" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+        <p className="kicker text-forest">Common questions</p>
+        <h2 className="display-md mt-3 text-ink">Questions about {service.nav.toLowerCase()}.</h2>
+        <dl className="mt-8 divide-y divide-line border-y border-line">
+          {service.faqs.map((faq) => (
+            <div key={faq.q} className="grid gap-3 py-6 lg:grid-cols-12">
+              <dt className="font-display text-xl text-ink lg:col-span-5">{faq.q}</dt>
+              <dd className="text-sm leading-7 text-muted lg:col-span-7">{faq.a}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="mt-16 rounded-3xl bg-ink p-8 text-paper sm:p-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="kicker text-brass-bright">Next step</p>
+              <h2 className="display-md mt-3 text-paper">Ready to scope {service.nav.toLowerCase()}?</h2>
+              <p className="mt-3 max-w-xl text-paper/80">
+                Start a WhatsApp chat for a quick feasibility check, or send a structured brief and we will reply within
+                one working day.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+              <a
+                href={serviceWhatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnLight}
+              >
+                Discuss your project
+                <ArrowRight className="size-4" />
+              </a>
+              <Link to="/contact" search={{ service: service.slug }} className={btnLine}>
+                Send a project brief
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <div className="mt-14 border-t border-line pt-12">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-2xl text-ink">Related services</h2>
+            <Link to="/solutions" className="text-sm font-medium text-forest hover:underline">
+              All six services
+            </Link>
+          </div>
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {related.map((item) => (
+              <Link
+                key={item.slug}
+                to="/solutions/$slug"
+                params={{ slug: item.slug }}
+                className="group flex flex-col justify-between rounded-3xl border border-line bg-card p-6 transition-colors hover:border-forest/40"
+              >
+                <div>
+                  <span className="font-display text-lg text-brass">{item.index}</span>
+                  <h3 className="mt-2 font-display text-xl text-ink group-hover:text-forest">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">{item.summary}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-forest">
+                  Explore service
+                  <ArrowRight className="size-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
     </article>
   );
 }

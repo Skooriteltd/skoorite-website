@@ -1,15 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { audiences, engagementModels, framework, steps } from "@/data/content";
+import { ArrowRight, Check } from "lucide-react";
+import { engagementModels, framework, steps, whatsappHref } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
-import { btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
 import { pageMeta } from "@/lib/seo";
 
 const description =
-  "How Skoorite works with businesses and individuals: discovery, fixed-scope automation pilots, custom software builds, and optional support retainers.";
+  "How Skoorite scopes, builds, and hands over workflow automation, AI systems, and custom software — from discovery to production.";
 
 export const Route = createFileRoute("/approach")({
-  head: () => pageMeta("How Skoorite works — process and engagement models", description, "/approach"),
+  head: () => pageMeta("How Skoorite works — from discovery to delivery", description, "/approach"),
   component: ApproachPage,
 });
 
@@ -18,135 +18,137 @@ function ApproachPage() {
     <>
       <PageIntro
         kicker="Our approach"
-        title="From discovery to delivery."
-        lede="Every solution starts with the real workflow and the outcome you need. We work with both businesses and individual operators, choosing the simplest technology that solves the problem."
+        title="From discovery to handover, without unnecessary complexity."
+        lede="We start with the operational bottleneck, choose the simplest technology that removes it, and document everything so your team owns what we build."
+        actions={
+          <>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={btnSolid}
+            >
+              Discuss your project
+              <ArrowRight className="size-4" />
+            </a>
+            <Link to="/solutions" className={btnGhost}>
+              Explore our services
+            </Link>
+          </>
+        }
       />
 
-      <section className="bg-forest text-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="max-w-2xl">
-            <p className="kicker text-brass-bright">Delivery flow</p>
-            <h2 className="display-md mt-3">How a project moves from first call to handover.</h2>
-            <p className="mt-3 text-paper/75">
-              We begin by understanding the work, then agree on what to build, the timeline, and how your team will run
-              it.
-            </p>
-          </div>
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="kicker text-forest">Delivery sequence</p>
+          <h2 className="display-md mt-3 text-ink">Four stages from first call to live handover.</h2>
+        </div>
 
-          <ol className="relative mt-12 space-y-6 before:absolute before:bottom-6 before:left-6 before:top-6 before:w-px before:bg-brass-bright/35 sm:before:left-7">
-            {steps.map((step, index) => (
-              <li key={step.index} className="relative pl-16 sm:pl-20">
-                <span
-                  aria-hidden
-                  className="absolute left-0 top-6 grid size-12 place-items-center rounded-full border border-brass-bright/60 bg-forest-deep font-display text-lg text-brass-bright shadow-sm sm:size-14 sm:text-xl"
-                >
-                  {step.index}
-                </span>
-                <article className="rounded-3xl border border-paper/15 bg-forest-deep p-6 sm:p-8">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="kicker text-brass-bright">Stage {index + 1} of {steps.length}</p>
-                    {index < steps.length - 1 ? (
-                      <span className="text-xs text-paper/55">Next: {steps[index + 1].title}</span>
-                    ) : (
-                      <span className="text-xs text-paper/55">Handover &amp; ongoing care</span>
-                    )}
+        <ol className="relative mt-12 space-y-6 before:absolute before:bottom-6 before:left-6 before:top-6 before:hidden before:w-px before:bg-line sm:before:block">
+          {steps.map((step) => (
+            <li key={step.index} className="relative sm:pl-16">
+              <span
+                aria-hidden
+                className="hidden size-12 items-center justify-center rounded-full border border-forest/30 bg-card font-display text-lg text-forest sm:absolute sm:left-0 sm:top-6 sm:inline-flex"
+              >
+                {step.index}
+              </span>
+              <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-display text-xl text-brass sm:hidden">{step.index}</span>
+                    <h3 className="font-display text-2xl text-ink">{step.title}</h3>
                   </div>
-                  <h3 className="mt-3 font-display text-2xl sm:text-3xl">{step.title}</h3>
-                  <p className="mt-3 max-w-2xl text-sm leading-7 text-paper/80 sm:text-base">{step.text}</p>
-                </article>
-              </li>
+                  <span className="whitespace-nowrap rounded-full bg-paper-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-forest">
+                    Stage {step.index}
+                  </span>
+                </div>
+                <p className="mt-3 max-w-3xl text-base leading-7 text-muted">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="border-y border-line bg-paper-2/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+          <p className="kicker text-forest">Engineering judgement</p>
+          <h2 className="display-md mt-3 max-w-2xl text-ink">Rules first. AI where language is messy. Software when it must last.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {framework.map((item, idx) => (
+              <div key={item.title} className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+                <span className="font-display text-2xl text-brass">0{idx + 1}</span>
+                <h3 className="mt-3 font-display text-2xl text-ink">{item.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{item.text}</p>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
-      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <section id="engagement">
-          <p className="kicker text-forest">Engagement models</p>
-          <h2 className="display-md mt-3 text-ink">How engagements are scoped and priced</h2>
-          <p className="mt-3 max-w-2xl text-muted">
-            Every project begins with a free 30-minute scoping call. We quote a fixed scope and timeline before build
-            work starts, so you know what is being delivered and what it costs upfront.
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
+        <div className="max-w-2xl">
+          <p className="kicker text-forest">Ways to work with us</p>
+          <h2 className="display-md mt-3 text-ink">Clear engagement models, fixed scopes.</h2>
+          <p className="mt-3 text-muted">
+            Every engagement begins with an agreed written scope and measurable first deliverable.
           </p>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {engagementModels.map((model) => (
-              <article key={model.index} className="flex flex-col rounded-3xl border border-line bg-card p-6 sm:p-8">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-display text-2xl text-brass">{model.index}</span>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-forest">{model.timeline}</span>
-                </div>
-                <h3 className="mt-3 font-display text-2xl text-ink">{model.title}</h3>
-                <p className="mt-1 text-xs font-medium text-muted">Best for: {model.bestFor}</p>
-                <p className="mt-3 text-sm leading-6 text-muted">{model.summary}</p>
-                <ul className="mt-5 flex-1 space-y-2 border-t border-line pt-4">
-                  {model.deliverables.map((item) => (
-                    <li key={item} className="flex gap-3 text-sm text-ink-soft">
-                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-forest" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 border-t border-line pt-4 text-xs text-muted">{model.pricingBasis}</p>
-              </article>
-            ))}
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          {engagementModels.map((model) => (
+            <article key={model.index} className="flex flex-col rounded-3xl border border-line bg-card p-6 sm:p-8">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-display text-2xl text-brass">{model.index}</span>
+                <span className="whitespace-nowrap rounded-full bg-paper-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-forest">
+                  {model.timeline}
+                </span>
+              </div>
+              <h3 className="mt-3 font-display text-2xl text-ink">{model.title}</h3>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-muted">{model.bestFor}</p>
+              <p className="mt-3 text-sm leading-6 text-muted">{model.summary}</p>
+              <ul className="mt-5 flex-1 space-y-2 border-t border-line pt-5 text-sm text-ink-soft">
+                {model.deliverables.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="mt-0.5 size-4 shrink-0 text-forest" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-line pt-4 text-xs font-medium text-ink-soft">
+                <span className="text-muted">Pricing basis: </span>
+                {model.pricingBasis}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <section className="mt-16 rounded-3xl bg-ink p-8 text-paper sm:p-12">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="kicker text-brass-bright">Start with a 30-minute call</p>
+              <h2 className="display-md mt-3 text-paper">Bring one process that costs you hours.</h2>
+              <p className="mt-3 max-w-xl text-paper/80">
+                We will map the workflow with you and tell you plainly what is worth automating first.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnLight}
+              >
+                Discuss your project
+                <ArrowRight className="size-4" />
+              </a>
+              <Link to="/contact" className={btnLine}>
+                Send a project brief
+              </Link>
+            </div>
           </div>
         </section>
-
-        <section className="mt-14">
-          <p className="kicker text-forest">Who we serve</p>
-          <h2 className="display-md mt-3 text-ink">Businesses and individuals</h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {audiences.map((audience) => (
-              <article key={audience.index} className="rounded-3xl border border-line bg-paper-2/60 p-6 sm:p-8">
-                <p className="kicker text-brass">{audience.label}</p>
-                <h3 className="mt-3 font-display text-2xl text-ink">{audience.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-muted">{audience.summary}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-14 rounded-3xl bg-ink px-6 py-10 text-paper sm:px-10">
-          <p className="kicker text-brass-bright">Technology decision</p>
-          <h2 className="display-md mt-4 max-w-2xl">The right technology for the right problem.</h2>
-          <p className="mt-4 max-w-2xl text-paper/75">
-            Not every process needs artificial intelligence. Some work is best handled by predictable rules. Other work
-            needs a system that can interpret information or respond to changing conditions. We choose based on the
-            problem, not the trend.
-          </p>
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {framework.map((item) => (
-              <article key={item.index} className="rounded-2xl border border-paper/15 p-5">
-                <p className="font-display text-xl text-brass-bright">{item.index}</p>
-                <h3 className="mt-3 font-medium">{item.title}</h3>
-                <p className="mt-2 text-sm text-paper/75">{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-14 grid gap-8 lg:grid-cols-2">
-          <div>
-            <h2 className="display-md text-ink">Built around your real work</h2>
-            <p className="mt-4 text-muted">
-              Packaged software often stops at the edge of how a team or operator actually works. We connect or replace
-              that edge: one workflow, or the operation around it.
-            </p>
-          </div>
-          <div>
-            <h2 className="display-md text-ink">After launch</h2>
-            <p className="mt-4 text-muted">
-              You receive full documentation, clean handover, and source ownership for custom builds. Ongoing support
-              retainers are available when you want us on call—never required.
-            </p>
-          </div>
-        </section>
-
-        <Link to="/contact" className={`${btnSolid} mt-12`}>
-          Book a free 30-minute scoping call
-          <ArrowRight className="size-4" />
-        </Link>
-      </div>
+      </section>
     </>
   );
 }

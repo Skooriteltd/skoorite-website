@@ -1,23 +1,24 @@
-import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
-import { company, getService, phoneTel, products, services, whatsappHref } from "@/data/content";
+import { ArrowRight, CheckCircle2, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { company, getService, phoneTel, products, services, whatsappHref, whatsappLink } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
-import { btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnSolid } from "@/components/site/buttons";
 import { pageMeta } from "@/lib/seo";
 import { submitEnquiry } from "@/lib/submit-enquiry";
 
-type Search = { need?: string; product?: string };
+type Search = { service?: string; need?: string; product?: string };
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): Search => ({
+    service: typeof search.service === "string" ? search.service : undefined,
     need: typeof search.need === "string" ? search.need : undefined,
     product: typeof search.product === "string" ? search.product : undefined,
   }),
   head: () =>
     pageMeta(
       "Contact Skoorite in Lagos — scope your automation or software project",
-      "Talk to Skoorite in Lagos about workflow automation, AI solutions, or custom software for your business or personal operations. Replies within one working day.",
+      "Send a project brief to Skoorite in Lagos, call +234 814 467 6666, or start a WhatsApp conversation about workflow automation, AI solutions, or custom software.",
       "/contact",
     ),
   component: ContactPage,
@@ -33,17 +34,26 @@ type Fields = {
 
 const emptyErrors = { name: "", email: "", need: "", message: "" };
 
+function isValidNeed(value?: string): value is string {
+  if (!value) return false;
+  return (
+    value === "unsure" ||
+    value === "individual-automation" ||
+    services.some((service) => service.slug === value)
+  );
+}
+
 function ContactPage() {
   const search = Route.useSearch();
-  return <ContactContent key={`${search.need ?? ""}:${search.product ?? ""}`} search={search} />;
+  const initialService = search.service ?? search.need;
+  return <ContactContent key={`${initialService ?? ""}:${search.product ?? ""}`} search={search} />;
 }
 
 function ContactContent({ search }: { search: Search }) {
   const product = products.find((item) => item.slug === search.product);
-  const initialNeed =
-    search.need === "individual-automation" || services.some((service) => service.slug === search.need)
-      ? (search.need ?? "")
-      : "";
+  const rawInitial = search.service ?? search.need;
+  const initialNeed = isValidNeed(rawInitial) ? rawInitial : "";
+
   const [fields, setFields] = useState<Fields>({
     name: "",
     organisation: "",
@@ -58,30 +68,10 @@ function ContactContent({ search }: { search: Search }) {
   const [website, setWebsite] = useState("");
   const requestId = useRef<string | null>(null);
 
-  const needLabel =
+  const selectedServiceLabel =
     fields.need === "individual-automation"
       ? "Personal workflow or individual build"
-      : (getService(fields.need)?.title ?? (fields.need === "unsure" ? "Not sure yet" : "Not specified"));
-
-  const brief = useMemo(() => {
-    return [
-      `Name: ${fields.name}`,
-      `Organisation: ${fields.organisation || "Individual / not specified"}`,
-      `Email: ${fields.email}`,
-      `Need: ${needLabel}`,
-      product ? `Product: ${product.name}` : "",
-      "",
-      fields.message.trim(),
-    ]
-      .filter((line, index, all) => line !== "" || all[index - 1] !== "")
-      .join("\n");
-  }, [fields, needLabel, product]);
-
-  const mailto = `mailto:${company.salesEmail}?subject=${encodeURIComponent(
-    `Enquiry from ${fields.name || "a prospective client"}`,
-  )}&body=${encodeURIComponent(brief)}`;
-  const whatsapp = new URL(whatsappHref);
-  whatsapp.searchParams.set("text", brief);
+      : (getService(fields.need)?.title ?? (fields.need === "unsure" ? "General enquiry / Not sure yet" : ""));
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields((current) => ({ ...current, [key]: value }));
@@ -92,12 +82,11 @@ function ContactContent({ search }: { search: Search }) {
 
   function validate() {
     const next = { ...emptyErrors };
-    if (fields.name.trim().length < 2) next.name = "Please add your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) next.email = "Enter a valid email so we can reply.";
-    if (!fields.message.trim()) next.message = "Tell us briefly how we can help.";
+    if (fields.name.trim().length < 2) next.name = "Please enter your name.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) next.email = "Please enter a valid email address.";
+    if (!isValidNeed(fields.need)) next.need = "Please choose the service that best fits your enquiry.";
+    if (fields.message.trim().length < 10) next.message = "Please add a short description of what you need (at least 10 characters).";
     setErrors(next);
-    const firstError = (Object.keys(next) as Array<keyof typeof next>).find((key) => next[key]);
-    if (firstError) document.getElementById(firstError)?.focus();
     return !next.name && !next.email && !next.need && !next.message;
   }
 
@@ -116,164 +105,145 @@ function ContactContent({ search }: { search: Search }) {
       } else {
         setServerError(
           result.status === "uncertain"
-            ? "We could not confirm whether your enquiry was sent. Try again without changing it, or contact us below."
-            : "We could not send your enquiry. Please try again or contact us below.",
+            ? "We could not confirm delivery. You can retry below or message us directly on WhatsApp."
+            : "We could not send your enquiry just now. Please try again or reach us on WhatsApp.",
         );
       }
     } catch {
-      setServerError(
-        "We could not confirm whether your enquiry was sent. Try again without changing it, or contact us below.",
-      );
+      setServerError("We could not confirm delivery. Please try again or message us directly on WhatsApp.");
     } finally {
       setSending(false);
     }
   }
 
+  const fallbackWhatsapp = whatsappLink(
+    selectedServiceLabel
+      ? `Hello Skoorite. I would like to discuss ${selectedServiceLabel}.${fields.message.trim() ? ` ${fields.message.trim()}` : ""}`
+      : undefined,
+  );
+
   return (
     <>
       <PageIntro
-        kicker="Let's talk"
-        title="Scope your automation or software project."
-        lede="Tell us what slows your business or personal workflow down, what you want to improve, or what you would like to build. We'll help you find a practical first step."
+        kicker="Contact"
+        title="Tell us what you want to build or automate."
+        lede="Select the service that best matches your enquiry so it reaches the right team, or start a direct conversation on WhatsApp."
       />
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <div className="score-rule" />
-          <p className="mt-6 text-muted">
-            {company.legal} works with businesses, nonprofits, and individual operators from {company.place}, across{" "}
-            {company.reach}.
-          </p>
-          <a
-            className="mt-4 inline-flex font-medium text-forest underline decoration-brass underline-offset-4"
-            href={`mailto:${company.email}`}
-          >
-            {company.email}
-          </a>
-          <p className="mt-3 text-sm text-ink-soft">
-            {company.phones.map((phone, index) => (
-              <span key={phone}>
-                {index > 0 ? " · " : null}
-                <a className="font-medium text-ink underline decoration-brass underline-offset-4" href={phoneTel(phone)}>
-                  {phone}
-                </a>
-              </span>
-            ))}
-          </p>
-          <a className={`${btnSolid} mt-6`} href={whatsappHref}>
-            Continue on WhatsApp
-          </a>
-          <div className="mt-8 rounded-2xl border border-line bg-card p-5">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:items-start">
+        <aside className="space-y-6 lg:col-span-5">
+          <div className="rounded-3xl border border-line bg-card p-6 sm:p-8">
+            <p className="kicker text-forest">Direct channels</p>
+            <h2 className="mt-3 font-display text-2xl text-ink">Speak with the team directly.</h2>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              Fastest for scoping a workflow, requesting a demo, or checking feasibility.
+            </p>
+            <div className="mt-6">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnSolid}
+              >
+                <MessageCircle className="size-4" />
+                Discuss your project on WhatsApp
+              </a>
+            </div>
+            <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
+              <div className="flex items-center gap-3">
+                <dt className="sr-only">Telephone</dt>
+                <Phone className="size-4 shrink-0 text-brass" />
+                <dd>
+                  <a
+                    href={phoneTel()}
+                    className="font-medium text-ink underline decoration-brass/70 underline-offset-4 hover:text-forest"
+                  >
+                    {company.phone}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center gap-3">
+                <dt className="sr-only">Email</dt>
+                <Mail className="size-4 shrink-0 text-brass" />
+                <dd>
+                  <a
+                    href={`mailto:${company.email}`}
+                    className="font-medium text-ink underline decoration-brass/70 underline-offset-4 hover:text-forest"
+                  >
+                    {company.email}
+                  </a>
+                </dd>
+              </div>
+              <div className="flex items-center gap-3">
+                <dt className="sr-only">Location</dt>
+                <MapPin className="size-4 shrink-0 text-brass" />
+                <dd className="text-muted">
+                  {company.place} · Working across {company.reach}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="rounded-3xl border border-line bg-paper-2/70 p-6 sm:p-8">
             <p className="kicker text-forest">What happens next</p>
-            <ol className="mt-3 space-y-2.5 text-sm text-ink-soft">
-              <li>1. We review your message and reply within one working day.</li>
-              <li>2. If helpful, we schedule a free 30-minute scoping call to map the workflow.</li>
-              <li>3. You receive a clear written scope, timeline, and fixed-fee proposal—no obligation.</li>
+            <ol className="mt-4 space-y-4 text-sm text-ink-soft">
+              <li className="flex gap-3">
+                <span className="font-display text-lg font-semibold text-brass">01</span>
+                <span>We review your brief and reply within one working day.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="font-display text-lg font-semibold text-brass">02</span>
+                <span>If helpful, we hold a free 30-minute call to map the process.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="font-display text-lg font-semibold text-brass">03</span>
+                <span>You receive a clear written scope, timeline, and fixed-fee proposal.</span>
+              </li>
             </ol>
           </div>
-        </div>
+        </aside>
+
         <div className="lg:col-span-7">
           {ready ? (
-            <div className="rounded-3xl border border-line bg-card p-6 sm:p-8" role="status">
-              <p className="kicker text-forest">Enquiry submitted</p>
-              <h2 className="display-md mt-3 text-ink">Thank you for getting in touch.</h2>
-              <p className="mt-3 text-muted">
-                Your enquiry has been received. We reply within one working day. You can also reach us directly at{" "}
-                {company.salesEmail}.
+            <div className="rounded-3xl border border-forest/20 bg-card p-8 sm:p-10" role="status">
+              <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-paper-2 text-forest">
+                <CheckCircle2 className="size-6" />
+              </div>
+              <p className="kicker mt-5 text-forest">Enquiry received</p>
+              <h2 className="display-md mt-2 text-ink">Thank you, {fields.name.trim()}.</h2>
+              <p className="mt-3 max-w-lg text-muted">
+                Your brief{selectedServiceLabel ? ` for ${selectedServiceLabel}` : ""} has been sent to our team. We
+                reply within one working day.
               </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={fallbackWhatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btnSolid}
+                >
+                  Continue on WhatsApp
+                  <ArrowRight className="size-4" />
+                </a>
+                <Link to="/solutions" className={btnGhost}>
+                  Explore our services
+                </Link>
+              </div>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-card p-6 sm:p-8">
-              <fieldset disabled={sending}>
+              <div className="mb-6 border-b border-line pb-5">
+                <p className="kicker text-forest">Project brief</p>
+                <h2 className="mt-2 font-display text-2xl text-ink">Send us the details</h2>
+              </div>
+              <fieldset disabled={sending} className="space-y-5">
                 {product ? (
-                  <p className="mb-5 rounded-2xl bg-paper px-4 py-3 text-sm text-ink-soft">
-                    About <span className="font-medium text-ink">{product.name}</span>. {product.summary}
+                  <p className="rounded-2xl border border-forest/15 bg-paper px-4 py-3 text-sm text-ink-soft">
+                    Enquiring about <span className="font-semibold text-ink">{product.name}</span> ({product.sector}).
                   </p>
                 ) : null}
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label="Name" error={errors.name} htmlFor="name">
-                    <input
-                      id="name"
-                      name="name"
-                      autoComplete="name"
-                      maxLength={120}
-                      required
-                      aria-invalid={!!errors.name}
-                      aria-describedby={errors.name ? "name-error" : undefined}
-                      value={fields.name}
-                      onChange={(event) => update("name", event.target.value)}
-                      className={inputClass}
-                    />
-                  </Field>
-                  <Field label="Organisation or project" htmlFor="organisation" optional>
-                    <input
-                      id="organisation"
-                      name="organization"
-                      autoComplete="organization"
-                      placeholder="Optional — or leave blank"
-                      maxLength={160}
-                      value={fields.organisation}
-                      onChange={(event) => update("organisation", event.target.value)}
-                      className={inputClass}
-                    />
-                  </Field>
-                  <Field label="Email" error={errors.email} htmlFor="email">
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      maxLength={254}
-                      required
-                      aria-invalid={!!errors.email}
-                      aria-describedby={errors.email ? "email-error" : undefined}
-                      value={fields.email}
-                      onChange={(event) => update("email", event.target.value)}
-                      className={inputClass}
-                    />
-                  </Field>
-                  <Field label="What do you need?" error={errors.need} htmlFor="need" optional>
-                    <span className="relative block">
-                      <select
-                        id="need"
-                        name="need"
-                        aria-invalid={!!errors.need}
-                        aria-describedby={errors.need ? "need-error" : undefined}
-                        value={fields.need}
-                        onChange={(event) => update("need", event.target.value)}
-                        className={`${inputClass} appearance-none pr-10`}
-                      >
-                      <option value="">Select one</option>
-                      {services.map((service) => (
-                        <option key={service.slug} value={service.slug}>
-                          {service.title}
-                        </option>
-                      ))}
-                      <option value="individual-automation">Personal workflow or individual build</option>
-                      <option value="unsure">Not sure yet</option>
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-                    </span>
-                  </Field>
-                </div>
-                <div className="mt-5">
-                  <Field label="What should we know?" error={errors.message} htmlFor="message">
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={6}
-                      maxLength={5000}
-                      placeholder="Briefly describe the process, problem, or software you want to build."
-                      required
-                      aria-invalid={!!errors.message}
-                      aria-describedby={errors.message ? "message-error" : undefined}
-                      value={fields.message}
-                      onChange={(event) => update("message", event.target.value)}
-                      className={inputClass}
-                    />
-                  </Field>
-                </div>
-                <div className="sr-only" aria-hidden="true">
-                  <label htmlFor="website">Leave this field empty</label>
+
+                <div className="hidden" aria-hidden>
+                  <label htmlFor="website">Website</label>
                   <input
                     id="website"
                     name="website"
@@ -283,22 +253,112 @@ function ContactContent({ search }: { search: Search }) {
                     onChange={(event) => setWebsite(event.target.value)}
                   />
                 </div>
-                {serverError ? (
-                  <div role="alert" className="mt-5 rounded-xl border border-line bg-paper p-4 text-sm text-ink-soft">
-                    <p>{serverError}</p>
-                    <div className="mt-3 flex flex-wrap gap-4">
-                      <a href={mailto} className="font-medium text-forest underline">
-                        Email your message
-                      </a>
-                      <a href={whatsapp.toString()} className="font-medium text-forest underline">
-                        Continue on WhatsApp
-                      </a>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Your name" htmlFor="name" error={errors.name}>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      placeholder="Full name"
+                      value={fields.name}
+                      onChange={(event) => update("name", event.target.value)}
+                      aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      className={inputClass}
+                    />
+                  </Field>
+
+                  <Field label="Organisation or project" htmlFor="organisation" optional>
+                    <input
+                      id="organisation"
+                      name="organisation"
+                      type="text"
+                      autoComplete="organization"
+                      placeholder="Company, team, or solo"
+                      value={fields.organisation}
+                      onChange={(event) => update("organisation", event.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Email address" htmlFor="email" error={errors.email}>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      placeholder="you@company.com"
+                      value={fields.email}
+                      onChange={(event) => update("email", event.target.value)}
+                      aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      className={inputClass}
+                    />
+                  </Field>
+
+                  <Field label="Service" htmlFor="service" error={errors.need}>
+                    <div className="relative">
+                      <select
+                        id="service"
+                        name="service"
+                        value={fields.need}
+                        onChange={(event) => update("need", event.target.value)}
+                        aria-invalid={Boolean(errors.need)}
+                        aria-describedby={errors.need ? "service-error" : undefined}
+                        className={`${inputClass} appearance-none pr-10`}
+                      >
+                        <option value="">Select a service…</option>
+                        {services.map((service) => (
+                          <option key={service.slug} value={service.slug}>
+                            {service.title}
+                          </option>
+                        ))}
+                        <option value="individual-automation">Personal workflow or individual build</option>
+                        <option value="unsure">General enquiry / Not sure yet</option>
+                      </select>
+                      <ChevronDown
+                        className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"
+                        aria-hidden
+                      />
                     </div>
+                  </Field>
+                </div>
+
+                <Field label="What are you looking to improve or build?" htmlFor="message" error={errors.message}>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={5}
+                    placeholder="Briefly describe the workflow, bottleneck, or software you have in mind."
+                    value={fields.message}
+                    onChange={(event) => update("message", event.target.value)}
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? "message-error" : undefined}
+                    className={inputClass}
+                  />
+                </Field>
+
+                {serverError ? (
+                  <div className="rounded-2xl border border-brass/30 bg-paper px-4 py-3 text-sm text-ink-soft" role="alert">
+                    <p>{serverError}</p>
+                    <a
+                      href={fallbackWhatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex font-medium text-forest underline"
+                    >
+                      Send via WhatsApp instead
+                    </a>
                   </div>
                 ) : null}
-                <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm text-muted">
-                    We use these details only to respond to your enquiry. See our{" "}
+
+                <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs leading-5 text-muted">
+                    Used solely to answer your enquiry. See our{" "}
                     <Link to="/privacy" className="font-medium text-forest underline">
                       Privacy Policy
                     </Link>{" "}
@@ -310,6 +370,7 @@ function ContactContent({ search }: { search: Search }) {
                   </p>
                   <button type="submit" className={btnSolid}>
                     {sending ? "Sending…" : "Send enquiry"}
+                    {sending ? null : <ArrowRight className="size-4" />}
                   </button>
                 </div>
               </fieldset>
@@ -322,7 +383,7 @@ function ContactContent({ search }: { search: Search }) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-line bg-paper px-3 py-3 text-ink outline-none focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest";
+  "w-full rounded-xl border border-line bg-paper px-3.5 py-3 text-sm text-ink outline-none transition-colors focus-visible:border-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest";
 
 function Field({
   label,
@@ -345,7 +406,7 @@ function Field({
       </span>
       <span className="mt-2 block font-normal">{children}</span>
       {error ? (
-        <span id={`${htmlFor}-error`} role="alert" className="mt-1 block font-normal text-brass">
+        <span id={`${htmlFor}-error`} role="alert" className="mt-1.5 block text-xs font-medium text-brass">
           {error}
         </span>
       ) : null}

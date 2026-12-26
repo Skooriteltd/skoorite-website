@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <rect width="960" height="600" fill="#1a1022"/>
+  <rect x="36" y="36" width="888" height="528" rx="22" fill="#fffcff" stroke="#e4dcea" stroke-width="1.5"/>
+  <path d="M36 58 C36 45.8 45.8 36 58 36 H902 C914.2 36 924 45.8 924 58 V92 H36 Z" fill="#1a1022"/>
+  <text x="68" y="70" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" letter-spacing="0.08em">EXECUTIVE REPORTING &amp; BUSINESS INTELLIGENCE</text>
+  <rect x="748" y="51" width="148" height="26" rx="13" fill="#330067"/>
+  <circle cx="766" cy="64" r="4" fill="#1ae4f6"/>
+  <text x="778" y="68" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">AUTO-REFRESHED</text>
+
+  <!-- 3 KPI cards -->
+  <rect x="68" y="120" width="260" height="106" rx="16" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="90" y="150" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">GROSS MARGIN</text>
+  <text x="90" y="192" fill="#1a1022" font-family="Georgia,serif" font-size="34" font-weight="700">38.4%</text>
+  <text x="206" y="188" fill="#166534" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">+4.2% QoQ</text>
+
+  <rect x="350" y="120" width="260" height="106" rx="16" fill="#330067"/>
+  <text x="372" y="150" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">COLLECTION RATE</text>
+  <text x="372" y="192" fill="#fffcff" font-family="Georgia,serif" font-size="34" font-weight="700">94.8%</text>
+  <text x="488" y="188" fill="#1ae4f6" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Live sync</text>
+
+  <rect x="632" y="120" width="260" height="106" rx="16" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="654" y="150" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">REPORT PREP TIME</text>
+  <text x="654" y="192" fill="#1a1022" font-family="Georgia,serif" font-size="34" font-weight="700">0 min</text>
+  <text x="760" y="188" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Every Mon 07:00</text>
+
+  <!-- Chart area -->
+  <rect x="68" y="250" width="542" height="280" rx="18" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="94" y="286" fill="#1a1022" font-family="Georgia,serif" font-size="20" font-weight="600">Cashflow &amp; Operational Throughput</text>
+  <!-- Gridlines -->
+  <line x1="94" y1="330" x2="584" y2="330" stroke="#e4dcea" stroke-width="1"/>
+  <line x1="94" y1="382" x2="584" y2="382" stroke="#e4dcea" stroke-width="1"/>
+  <line x1="94" y1="434" x2="584" y2="434" stroke="#e4dcea" stroke-width="1"/>
+  <line x1="94" y1="486" x2="584" y2="486" stroke="#e4dcea" stroke-width="1"/>
+  <!-- Bars -->
+  <rect x="112" y="424" width="44" height="62" rx="8" fill="#d8c6e8"/>
+  <rect x="184" y="398" width="44" height="88" rx="8" fill="#c3a4dc"/>
+  <rect x="256" y="376" width="44" height="110" rx="8" fill="#9c59b6"/>
+  <rect x="328" y="352" width="44" height="134" rx="8" fill="#6b0b7c"/>
+  <rect x="400" y="336" width="44" height="150" rx="8" fill="#6b0b7c"/>
+  <rect x="472" y="312" width="44" height="174" rx="8" fill="#330067"/>
+  <!-- Trend line -->
+  <polyline points="134,414 206,388 278,366 350,342 422,326 494,302" stroke="#f3cb35" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="494" cy="302" r="6" fill="#f3cb35" stroke="#1a1022" stroke-width="2"/>
+
+  <!-- Connected sources panel -->
+  <rect x="632" y="250" width="260" height="280" rx="18" fill="#fffcff" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="656" y="286" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.12em">UNIFIED DATA SOURCES</text>
+  <rect x="656" y="308" width="212" height="44" rx="10" fill="#f7f4fa"/>
+  <circle cx="676" cy="330" r="5" fill="#16a34a"/>
+  <text x="692" y="335" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">ERP &amp; Accounting</text>
+
+  <rect x="656" y="364" width="212" height="44" rx="10" fill="#f7f4fa"/>
+  <circle cx="676" cy="386" r="5" fill="#16a34a"/>
+  <text x="692" y="391" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">Sales CRM</text>
+
+  <rect x="656" y="420" width="212" height="44" rx="10" fill="#f7f4fa"/>
+  <circle cx="676" cy="442" r="5" fill="#16a34a"/>
+  <text x="692" y="447" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">Operations Sheets</text>
+
+  <text x="656" y="502" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">One agreed set of numbers</text>
+</svg>

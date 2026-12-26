@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" fill="none">
+  <rect width="960" height="600" fill="#1a1022"/>
+  <rect x="36" y="36" width="888" height="528" rx="22" fill="#fffcff" stroke="#e4dcea" stroke-width="1.5"/>
+  <path d="M36 58 C36 45.8 45.8 36 58 36 H902 C914.2 36 924 45.8 924 58 V92 H36 Z" fill="#1a1022"/>
+  <text x="68" y="70" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" letter-spacing="0.08em">PRACTICAL AI AGENT WORKSPACE</text>
+  <rect x="742" y="51" width="154" height="26" rx="13" fill="#330067" stroke="#f3cb35" stroke-opacity="0.5"/>
+  <circle cx="760" cy="64" r="4" fill="#1ae4f6"/>
+  <text x="772" y="68" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">HUMAN-IN-THE-LOOP</text>
+
+  <!-- Left panel: Incoming documents -->
+  <rect x="68" y="122" width="388" height="408" rx="18" fill="#f7f4fa" stroke="#e4dcea" stroke-width="1.5"/>
+  <text x="94" y="158" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.12em">UNSTRUCTURED INPUT</text>
+  <text x="94" y="186" fill="#1a1022" font-family="Georgia,serif" font-size="21" font-weight="600">Document &amp; Ticket Triage</text>
+
+  <rect x="94" y="212" width="336" height="86" rx="14" fill="#fffcff" stroke="#6b0b7c" stroke-width="1.5"/>
+  <text x="114" y="240" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">ACTIVE · PDF EXTRACTION</text>
+  <text x="114" y="264" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="700">Supplier_Quote_May2026.pdf</text>
+  <text x="114" y="284" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">14 line items · 98.6% extraction confidence</text>
+
+  <rect x="94" y="314" width="336" height="82" rx="14" fill="#fffcff" stroke="#e4dcea"/>
+  <text x="114" y="342" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">QUEUED · KNOWLEDGE BASE</text>
+  <text x="114" y="366" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="600">SOP &amp; Policy Search</text>
+  <text x="114" y="384" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Answers cited directly to internal manuals</text>
+
+  <rect x="94" y="412" width="336" height="82" rx="14" fill="#fffcff" stroke="#e4dcea"/>
+  <text x="114" y="440" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">GUARDRAILS</text>
+  <text x="114" y="464" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="600">Strict Schema &amp; Citation Rules</text>
+  <text x="114" y="482" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Low-confidence items escalate to staff</text>
+
+  <!-- Right panel: Structured AI Output -->
+  <rect x="484" y="122" width="408" height="408" rx="18" fill="#330067"/>
+  <text x="512" y="158" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.12em">STRUCTURED OUTPUT &amp; REVIEW</text>
+  <text x="512" y="186" fill="#fffcff" font-family="Georgia,serif" font-size="21" font-weight="600">Verified Draft Ready to Approve</text>
+
+  <rect x="512" y="212" width="352" height="202" rx="14" fill="#1a1022" stroke="#6b0b7c"/>
+  <text x="534" y="244" fill="#f3cb35" font-family="monospace" font-size="13">"vendor": "Atlantic Marine Parts",</text>
+  <text x="534" y="272" fill="#f7f4fa" font-family="monospace" font-size="13">"currency": "NGN",</text>
+  <text x="534" y="300" fill="#f7f4fa" font-family="monospace" font-size="13">"line_items": 14,</text>
+  <text x="534" y="328" fill="#1ae4f6" font-family="monospace" font-size="13">"cost_centre": "OPS-FLEET-04",</text>
+  <text x="534" y="356" fill="#86efac" font-family="monospace" font-size="13">"policy_check": "PASS (within limit)",</text>
+  <text x="534" y="384" fill="#e4dcea" font-family="monospace" font-size="13">"source_page": "p.1–3 (cited)"</text>
+
+  <rect x="512" y="438" width="168" height="48" rx="24" fill="#f3cb35"/>
+  <text x="546" y="467" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Approve &amp; Sync</text>
+  <rect x="696" y="438" width="168" height="48" rx="24" fill="#6b0b7c" stroke="#f7f4fa" stroke-opacity="0.3"/>
+  <text x="734" y="467" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="600">Edit Fields</text>
+</svg>
