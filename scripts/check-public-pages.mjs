@@ -2,7 +2,7 @@
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-const CANONICAL_ORIGIN = "https://www.skoorite.com";
+const CANONICAL_ORIGIN = (process.env.SITE_URL || "https://www.skoorite.com").trim().replace(/\/+$/, "");
 
 function attribute(tag, name) {
   return tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, "i"))?.[1] ?? "";

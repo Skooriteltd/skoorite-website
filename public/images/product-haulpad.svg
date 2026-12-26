@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="hp-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1022"/>
+      <stop offset="100%" stop-color="#330067"/>
+    </linearGradient>
+    <filter id="hp-shadow" x="40" y="34" width="880" height="476" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#0a0510" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#hp-bg)"/>
+  <g filter="url(#hp-shadow)">
+    <rect x="64" y="48" width="832" height="444" rx="22" fill="#fffcff"/>
+    <!-- Header -->
+    <rect x="64" y="48" width="832" height="60" rx="22" fill="#f7f4fa"/>
+    <rect x="64" y="88" width="832" height="20" fill="#f7f4fa"/>
+    <line x1="64" y1="108" x2="896" y2="108" stroke="#e4dcea"/>
+    <text x="92" y="84" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="15" font-weight="800" letter-spacing="0.04em">HAULPAD</text>
+    <text x="188" y="84" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">Rate Confirmation Check · Unit #04</text>
+    <rect x="742" y="65" width="126" height="28" rx="14" fill="#e8f6ef"/>
+    <text x="767" y="83" fill="#186a46" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="800" letter-spacing="0.05em">TAKE LOAD</text>
+
+    <!-- Route Card -->
+    <rect x="92" y="132" width="474" height="148" rx="16" fill="#1a1022"/>
+    <text x="116" y="160" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.1em">LANE &amp; DISTANCE</text>
+    <text x="116" y="198" fill="#fffcff" font-family="Georgia,serif" font-size="26" font-weight="700">Dallas, TX  →  Atlanta, GA</text>
+    <line x1="116" y1="220" x2="542" y2="220" stroke="#3a2c46"/>
+    <text x="116" y="250" fill="#d8cce4" font-family="system-ui,-apple-system,sans-serif" font-size="13">Loaded: 782 mi</text>
+    <text x="256" y="250" fill="#d8cce4" font-family="system-ui,-apple-system,sans-serif" font-size="13">Deadhead: 34 mi</text>
+    <text x="410" y="250" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">$3.24 / mi gross</text>
+
+    <!-- Economics Card -->
+    <rect x="586" y="132" width="282" height="332" rx="16" fill="#f7f4fa" stroke="#e4dcea"/>
+    <text x="610" y="162" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">LOAD ECONOMICS</text>
+    <text x="610" y="198" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">Broker Rate</text>
+    <text x="844" y="198" text-anchor="end" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">$2,640</text>
+    <line x1="610" y1="214" x2="844" y2="214" stroke="#e4dcea"/>
+
+    <text x="610" y="242" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">Est. Fuel + Deadhead</text>
+    <text x="844" y="242" text-anchor="end" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="14">−$690</text>
+    <text x="610" y="274" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">Driver Pay</text>
+    <text x="844" y="274" text-anchor="end" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="14">−$540</text>
+    <text x="610" y="306" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">Break-even Floor</text>
+    <text x="844" y="306" text-anchor="end" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="14">$1,980</text>
+
+    <rect x="606" y="330" width="242" height="114" rx="14" fill="#fffcff" stroke="#dfd4e8"/>
+    <text x="624" y="356" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.08em">EST. CONTRIBUTION</text>
+    <text x="624" y="396" fill="#1a1022" font-family="Georgia,serif" font-size="34" font-weight="700">$1,410</text>
+    <text x="624" y="424" fill="#186a46" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">+$1.73 / total mi above floor</text>
+
+    <!-- Bottom workflow tracker -->
+    <rect x="92" y="300" width="474" height="164" rx="16" fill="#fffcff" stroke="#e4dcea"/>
+    <text x="116" y="330" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">Single-Document Flow (WhatsApp / PDF Intake)</text>
+    <line x1="140" y1="382" x2="516" y2="382" stroke="#dfd4e8" stroke-width="3"/>
+    <line x1="140" y1="382" x2="328" y2="382" stroke="#6b0b7c" stroke-width="3"/>
+
+    <circle cx="140" cy="382" r="14" fill="#6b0b7c"/>
+    <text x="140" y="387" text-anchor="middle" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">1</text>
+    <text x="140" y="420" text-anchor="middle" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Rate Con</text>
+
+    <circle cx="266" cy="382" r="14" fill="#6b0b7c"/>
+    <text x="266" y="387" text-anchor="middle" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">2</text>
+    <text x="266" y="420" text-anchor="middle" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="600">Dispatch</text>
+
+    <circle cx="392" cy="382" r="14" fill="#f7f4fa" stroke="#6b0b7c" stroke-width="2"/>
+    <text x="392" y="387" text-anchor="middle" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">3</text>
+    <text x="392" y="420" text-anchor="middle" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">POD Photo</text>
+
+    <circle cx="516" cy="382" r="14" fill="#f7f4fa" stroke="#dfd4e8" stroke-width="2"/>
+    <text x="516" y="387" text-anchor="middle" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">4</text>
+    <text x="516" y="420" text-anchor="middle" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="12">Invoice</text>
+  </g>
+</svg>

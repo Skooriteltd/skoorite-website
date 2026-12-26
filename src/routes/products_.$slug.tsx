@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { company, getProduct, products } from "@/data/content";
 import { JsonLd } from "@/components/site/chrome";
 import { btnGhost, btnLight, btnSolid } from "@/components/site/buttons";
-import { absoluteUrl, pageMeta } from "@/lib/seo";
+import { absoluteUrl, organizationId, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/products_/$slug")({
   loader: ({ params }) => {
@@ -36,7 +36,7 @@ function ProductPage() {
           operatingSystem: "Web",
           description: product.answer,
           url: absoluteUrl(`/products/${product.slug}`),
-          provider: { "@id": "https://www.skoorite.com/#organization" },
+          provider: { "@id": organizationId },
           publisher: { "@type": "Organization", name: company.legal },
         }}
       />
@@ -82,9 +82,9 @@ function ProductPage() {
                 {product.cta}
                 <ArrowRight className="size-4" />
               </Link>
-              <a href="#start" className={btnGhost}>
-                How it starts
-              </a>
+              <Link to="/approach" className={btnGhost}>
+                How we work
+              </Link>
             </div>
             {product.site ? (
               <p className="mt-4 text-sm text-muted">
@@ -96,7 +96,17 @@ function ProductPage() {
               </p>
             ) : null}
           </div>
-          <aside className="lg:col-span-5">
+          <aside className="space-y-5 lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-line bg-paper-2">
+              <img
+                src={product.image.src}
+                alt={product.image.alt}
+                width={product.image.width}
+                height={product.image.height}
+                loading="eager"
+                className="aspect-[16/9] h-full w-full object-cover"
+              />
+            </div>
             <div className="rounded-3xl border border-line bg-card p-6">
               <p className="kicker text-brass">Who it is for</p>
               <p className="mt-3 font-display text-2xl text-ink">{product.audience}</p>

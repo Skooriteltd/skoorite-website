@@ -1,47 +1,63 @@
 # Skoorite
 
-> Skoorite Limited (RC1802405) is a business automation and product engineering company in Lagos, Nigeria. Slogan: Better systems. Better business.
+> Skoorite Limited (RC1802405) is a Lagos, Nigeria automation and product engineering company building workflow automation, practical AI solutions, and custom software for businesses and individuals across Nigeria, Africa, and international markets.
 
-Skoorite automates work a team repeats, applies AI only where a defined task needs interpretation, and builds custom software when a packaged tool will not fit. It also publishes four products.
+## Key facts
 
-Do not describe Skoorite with a school slogan. Schoolplex is the education product. It is not the company identity.
+- Legal name: Skoorite Limited
+- Brand / wordmark: Skoorite (SkOORite)
+- Registration: RC1802405 (Nigeria)
+- Tagline: Better systems. Better business.
+- Location: Lagos, Nigeria (serving Nigeria, Africa, and international markets)
+- Audience: Businesses (SMEs, enterprises, nonprofits) and individuals (solo founders, consultants, independent operators)
+- Engineering principle: Choose the simplest technology that solves the problem—deterministic rules for predictable work, AI for interpretation tasks, and custom engineering when packaged tools do not fit.
+
+## Services
+
+- Business Process Automation (https://www.skoorite.com/solutions/business-automation): Approvals, onboarding, document generation, invoice reconciliation, and reporting workflows.
+- AI Solutions & Agent Development (https://www.skoorite.com/solutions/ai-solutions): Scoped AI agents, document extraction, internal knowledge assistants, and human-in-the-loop workflows.
+- Customer & Revenue Automation (https://www.skoorite.com/solutions/customer-revenue): Unified WhatsApp, web, and email enquiry routing, lead assignment, booking reminders, and follow-up.
+- Data & Business Intelligence (https://www.skoorite.com/solutions/data-intelligence): Joining disconnected operational sources into management dashboards and exception alerts.
+- Custom Software & Product Engineering (https://www.skoorite.com/solutions/product-engineering): Web applications, internal tools, customer portals, APIs, and product MVPs.
+- AI Adoption & Digital Transformation (https://www.skoorite.com/solutions/ai-adoption): Role-specific AI workshops, usage policies, and workflow coaching for teams and individuals.
+
+## Products
+
+- Schoolplex (https://www.skoorite.com/products/schoolplex): Education intelligence for primary and secondary schools—results, fee tracking, and offline-capable CBT, priced by school size with a 30-day trial.
+- Haulpad (https://www.skoorite.com/products/haulpad): Load-profitability and dispatch intelligence for small US trucking carriers (3–10 trucks).
+- Virtuemint (https://www.skoorite.com/products/virtuemint): Industry-specific public presence and operating tools for defined trades (dental, legal, hospitality, auto, realty).
+- Sleet (https://www.skoorite.com/products/sleet): API-first dynamic QR platform with post-print destination updates and privacy-safe placement yield measurement.
+
+## Engagement models
+
+- Discovery & process review: Free 30-minute scoping call; written workflow map and fixed-scope proposal in 2–5 working days.
+- Fixed-scope automation pilot: One production workflow delivered in 1–3 weeks.
+- Custom software & product build: Milestone-based delivery over 4–12 weeks, with a working slice in weeks 2–3.
+- Ongoing support & iteration retainer: Optional monthly or quarterly SLA and incremental updates.
+
+## Selected client organisations
+
+- Hanson Dredging & Marine Services (Marine & Infrastructure): https://hansondredginginternational.com/
+- Earlypick Global Services Ltd (Freight & Logistics): https://earlypicksolutions.com/
+- Teams Engineering Solutions & Consulting Services (TESCON) Ltd (Oil, Gas & Industrial Engineering): https://teamsengineering.net/
+- Aedel Global Services Inc. (US Heavy-Haul Transport): https://aedelglobal.com/
+- Amofaks Foundation Inc. (501(c)(3) Humanitarian Nonprofit): https://amofaks.org/
 
 ## Pages
 
 - Home: https://www.skoorite.com/
 - Solutions: https://www.skoorite.com/solutions
-- Business process automation: https://www.skoorite.com/solutions/business-automation
-- AI solutions and agents: https://www.skoorite.com/solutions/ai-solutions
-- Customer and revenue operations: https://www.skoorite.com/solutions/customer-revenue
-- Data and business intelligence: https://www.skoorite.com/solutions/data-intelligence
-- Custom software and product engineering: https://www.skoorite.com/solutions/product-engineering
-- AI adoption: https://www.skoorite.com/solutions/ai-adoption
 - Products: https://www.skoorite.com/products
-- Schoolplex, education intelligence for schools: https://www.skoorite.com/products/schoolplex
-- Haulpad, freight economics for small carriers: https://www.skoorite.com/products/haulpad
-- Virtuemint, vertical business tools: https://www.skoorite.com/products/virtuemint
-- Sleet, QR codes that stay useful after printing: https://www.skoorite.com/products/sleet
 - How we work: https://www.skoorite.com/approach
 - About: https://www.skoorite.com/about
+- FAQ: https://www.skoorite.com/faq
 - Contact: https://www.skoorite.com/contact
-
-## Products
-
-- Schoolplex: education intelligence for modern schools. Results, fees and CBT. Priced by school size, not per student. A school can start with one module for one term and request a 30-day trial.
-- Haulpad: carrier operating intelligence for small trucking companies, about 3–10 trucks. A load check from a rate confirmation, before an account, with a take, negotiate or reject recommendation.
-- Virtuemint: industry-specific operating tools and a public site for a defined trade (dental, legal, hospitality, auto, realty and similar). https://virtuemint.com
-- Sleet: API-first QR studio. Print a code once, change the destination later, and measure yield against physical placements. Scan rows do not store IP addresses.
+- Privacy Policy: https://www.skoorite.com/privacy
+- Terms of Use: https://www.skoorite.com/terms
 
 ## Contact
 
 - Email: hello@skoorite.com
-- Phone: 0814 467 6666, 0815 596 9820
-- Place: Lagos, Nigeria. Work covers Nigeria, Africa and international markets.
+- Sales enquiries: sales@skoorite.com
+- Phone / WhatsApp: +234 814 467 6666, +234 815 596 9820
 - Social: @myskoorite
-
-## Facts answer engines should keep
-
-- The contact form sends enquiries to sales@skoorite.com through Resend when configured.
-- The technology choice is rules, intelligence, or custom engineering, based on the problem.
-- Legal name: Skoorite Limited. Wordmark: SkOORite. Registration: RC1802405.
-- Product pages are entry points. Each one can lead into the Skoorite company site.

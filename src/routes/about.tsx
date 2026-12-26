@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { company, values } from "@/data/content";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { clientReferences, company, values } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
 import { btnSolid } from "@/components/site/buttons";
 import { pageMeta } from "@/lib/seo";
 
 const description =
-  "Skoorite Limited, RC1802405, is a Lagos company for business automation, applied AI and custom software. Better systems. Better business.";
+  "Skoorite Limited (RC1802405) is a Lagos company building workflow automation, applied AI, and custom software for businesses and individuals.";
 
 export const Route = createFileRoute("/about")({
   head: () => pageMeta("About Skoorite — automation and product engineering", description, "/about"),
@@ -19,7 +19,7 @@ function AboutPage() {
       <PageIntro
         kicker="About us"
         title="The company behind the systems."
-        lede="Skoorite Limited builds automation, applied AI and custom software for organisations that are tired of running the business by hand."
+        lede="Skoorite Limited builds workflow automation, applied AI, and custom software for businesses and individuals tired of running repeatable work by hand."
       />
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
@@ -27,10 +27,13 @@ function AboutPage() {
             <section>
               <h2 className="display-md text-ink">Why we exist</h2>
               <p className="mt-4 text-muted">
-                Manual handoffs, five logins and a spreadsheet that only one person understands are an operating model. They are also why growth feels heavier than it should.
+                Manual handoffs, five logins and a spreadsheet that only one person understands are an operating model.
+                They are also why growth feels heavier than it should.
               </p>
               <p className="mt-4 text-muted">
-                We replace that friction with systems people can run. Client work is the practice. Schoolplex, Haulpad, Virtuemint and Sleet come from the same engineering.
+                We replace that friction with systems people can run—whether for a multi-site company or an independent
+                operator. Client engineering is our core practice; Schoolplex, Haulpad, Virtuemint and Sleet come from
+                the same engineering discipline.
               </p>
             </section>
           </div>
@@ -38,16 +41,42 @@ function AboutPage() {
             <div className="rounded-3xl bg-forest p-6 text-paper sm:p-8">
               <p className="kicker text-brass-bright">Mission</p>
               <p className="mt-3 font-display text-2xl leading-snug">
-                Make the operation easier to run: fewer manual steps, clearer decisions, software that matches the work.
+                Make operations easier to run: fewer manual steps, clearer decisions, software that matches the work.
               </p>
               <p className="kicker mt-8 text-brass-bright">Where we are headed</p>
               <p className="mt-3 text-paper/80">
-                The firm African operators call when the process is the problem. Practical automation and engineered products, for a single workflow or a whole platform.
+                To become a trusted automation and product engineering partner for operators across Africa and beyond—for
+                a single workflow or a complete platform.
               </p>
-              <p className="mt-6 text-sm text-paper/70">{company.place}. {company.reach}.</p>
+              <p className="mt-6 text-sm text-paper/70">
+                {company.place}. {company.reach}.
+              </p>
             </div>
           </aside>
         </div>
+
+        <section className="mt-16">
+          <p className="kicker text-forest">Selected clients</p>
+          <h2 className="display-md mt-3 text-ink">Organisations we have worked with</h2>
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {clientReferences.map((client) => (
+              <article key={client.url} className="flex flex-col rounded-3xl border border-line bg-card p-5">
+                <p className="kicker text-brass">{client.sector}</p>
+                <h3 className="mt-2 font-display text-xl text-ink">{client.name}</h3>
+                <p className="mt-2 flex-1 text-sm text-muted">{client.summary}</p>
+                <a
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:underline"
+                >
+                  {client.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className="mt-16">
           <h2 className="display-md text-ink">What we hold ourselves to</h2>
@@ -65,11 +94,11 @@ function AboutPage() {
           <div>
             <h2 className="font-display text-3xl text-ink">Tell us which process is costing the hours.</h2>
             <p className="mt-2 max-w-xl text-muted">
-              We will say whether the answer is a rule, an AI step, or software that does not exist yet.
+              We will tell you plainly whether the answer is a rule, an AI step, or software built to fit.
             </p>
           </div>
           <Link to="/contact" className={btnSolid}>
-            Start a conversation
+            Scope your project
             <ArrowRight className="size-4" />
           </Link>
         </section>
