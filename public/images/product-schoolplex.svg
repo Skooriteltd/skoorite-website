@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" fill="none">
+  <defs>
+    <linearGradient id="sp-bg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f4eef9"/>
+      <stop offset="100%" stop-color="#e8ddf2"/>
+    </linearGradient>
+    <filter id="sp-shadow" x="40" y="34" width="880" height="476" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#1a1022" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#sp-bg)"/>
+  <g filter="url(#sp-shadow)">
+    <rect x="64" y="48" width="832" height="444" rx="22" fill="#fffcff" stroke="#dfd4e8" stroke-width="1.5"/>
+    <path d="M64 70C64 57.85 73.85 48 86 48H874C886.15 48 896 57.85 896 70V104H64V70Z" fill="#1a1022"/>
+    <circle cx="96" cy="76" r="6" fill="#6b0b7c"/>
+    <circle cx="116" cy="76" r="6" fill="#8a6410"/>
+    <circle cx="136" cy="76" r="6" fill="#4b3a59"/>
+    <text x="164" y="81" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700" letter-spacing="0.04em">SCHOOLPLEX</text>
+    <text x="278" y="81" fill="#c7b8d6" font-family="system-ui,-apple-system,sans-serif" font-size="13">Second Term · Academic Console</text>
+    <rect x="756" y="63" width="114" height="26" rx="13" fill="#330067" stroke="#f3cb35" stroke-opacity="0.5"/>
+    <circle cx="774" cy="76" r="4" fill="#f3cb35"/>
+    <text x="786" y="80" fill="#f7f4fa" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="600">CBT Offline OK</text>
+
+    <!-- Left rail -->
+    <rect x="64" y="104" width="176" height="388" fill="#f9f6fc"/>
+    <line x1="240" y1="104" x2="240" y2="492" stroke="#e4dcea" stroke-width="1"/>
+    <rect x="82" y="126" width="140" height="36" rx="10" fill="#6b0b7c"/>
+    <text x="98" y="149" fill="#fffcff" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">Results Review</text>
+    <text x="98" y="188" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500">Fees &amp; Ledger</text>
+    <text x="98" y="222" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500">CBT Exams</text>
+    <text x="98" y="256" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="500">Parent Portal</text>
+    <rect x="82" y="408" width="140" height="62" rx="12" fill="#fffcff" stroke="#e4dcea"/>
+    <text x="96" y="432" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em">BILLING MODEL</text>
+    <text x="96" y="454" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">By school band</text>
+
+    <!-- KPI Row -->
+    <rect x="266" y="126" width="190" height="86" rx="14" fill="#f7f4fa" stroke="#e4dcea"/>
+    <text x="284" y="150" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">RESULTS APPROVED</text>
+    <text x="284" y="188" fill="#1a1022" font-family="Georgia,serif" font-size="28" font-weight="700">412 / 420</text>
+
+    <rect x="472" y="126" width="190" height="86" rx="14" fill="#f7f4fa" stroke="#e4dcea"/>
+    <text x="490" y="150" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">FEES RECONCILED</text>
+    <text x="490" y="188" fill="#6b0b7c" font-family="Georgia,serif" font-size="28" font-weight="700">94.6%</text>
+
+    <rect x="678" y="126" width="192" height="86" rx="14" fill="#330067"/>
+    <text x="696" y="150" fill="#f3cb35" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700" letter-spacing="0.06em">CAMPUS SYNC</text>
+    <text x="696" y="188" fill="#fffcff" font-family="Georgia,serif" font-size="26" font-weight="700">3 Campuses</text>
+
+    <!-- Table -->
+    <rect x="266" y="232" width="604" height="238" rx="14" fill="#fffcff" stroke="#e4dcea"/>
+    <text x="288" y="262" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="14" font-weight="700">Term Release Queue</text>
+    <text x="772" y="262" fill="#6b0b7c" font-family="system-ui,-apple-system,sans-serif" font-size="12" font-weight="700">WhatsApp · Portal</text>
+    <line x1="266" y1="278" x2="870" y2="278" stroke="#e4dcea"/>
+
+    <!-- Row 1 -->
+    <text x="288" y="314" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">SS 2 Science</text>
+    <text x="454" y="314" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">48 students · 11 subjects</text>
+    <rect x="748" y="297" width="102" height="26" rx="13" fill="#e8f6ef"/>
+    <text x="770" y="314" fill="#186a46" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">Published</text>
+    <line x1="288" y1="336" x2="850" y2="336" stroke="#f0eaf5"/>
+
+    <!-- Row 2 -->
+    <text x="288" y="370" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">JSS 3 Gold</text>
+    <text x="454" y="370" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">44 students · CBT graded</text>
+    <rect x="748" y="353" width="102" height="26" rx="13" fill="#fef5d9"/>
+    <text x="765" y="370" fill="#8a6410" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">Head Review</text>
+    <line x1="288" y1="392" x2="850" y2="392" stroke="#f0eaf5"/>
+
+    <!-- Row 3 -->
+    <text x="288" y="426" fill="#1a1022" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="600">Primary 5B</text>
+    <text x="454" y="426" fill="#5e5670" font-family="system-ui,-apple-system,sans-serif" font-size="13">36 pupils · Fees cleared</text>
+    <rect x="748" y="409" width="102" height="26" rx="13" fill="#e8f6ef"/>
+    <text x="770" y="426" fill="#186a46" font-family="system-ui,-apple-system,sans-serif" font-size="11" font-weight="700">Published</text>
+  </g>
+</svg>

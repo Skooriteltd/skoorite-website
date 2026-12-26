@@ -4,7 +4,6 @@ import {
   audiences,
   clientReferences,
   company,
-  engagementModels,
   framework,
   heroVisual,
   industries,
@@ -15,7 +14,7 @@ import {
   whatsappHref,
 } from "@/data/content";
 import { ProductCarousel } from "@/components/home/product-carousel";
-import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnLight, btnSolid } from "@/components/site/buttons";
 import { cn } from "@/lib/cn";
 
 export function HomePage() {
@@ -23,19 +22,19 @@ export function HomePage() {
     <>
       <section className="relative overflow-hidden">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-12 lg:pb-24 lg:pt-14">
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-12 pt-8 sm:px-8 sm:pt-12 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-14">
           <div className="lg:col-span-6">
-            <p className="kicker rise text-forest">{company.categories} · Lagos</p>
-            <h1 className="display-xl rise mt-5 text-ink" style={{ animationDelay: "80ms" }}>
-              Cut the manual work
+            <p className="kicker rise text-forest">{company.categories}</p>
+            <h1 className="display-xl rise mt-4 text-ink" style={{ animationDelay: "80ms" }}>
+              Cut the manual work{" "}
               <span className="mt-1 block italic text-forest">that slows your business down.</span>
             </h1>
-            <p className="rise mt-6 max-w-xl text-lg text-ink-soft" style={{ animationDelay: "160ms" }}>
+            <p className="rise mt-5 max-w-xl text-lg text-ink-soft" style={{ animationDelay: "160ms" }}>
               Skoorite designs and builds workflow automation, practical AI, and custom software for businesses and
               individuals in Lagos and beyond. Start with one process that costs you time, fix it, and hand it over so
               you can run it.
             </p>
-            <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "220ms" }}>
+            <div className="rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: "220ms" }}>
               <Link to="/contact" className={btnSolid}>
                 Scope your project
                 <ArrowRight className="size-4" />
@@ -61,7 +60,7 @@ export function HomePage() {
               <span className="px-2 text-line">·</span>
               <span className="text-muted">Replies within one working day</span>
             </p>
-            <p className="rise mt-4 text-sm text-muted" style={{ animationDelay: "280ms" }}>
+            <p className="rise mt-3 text-sm text-muted" style={{ animationDelay: "280ms" }}>
               {company.place}
               <span className="px-2 text-line">/</span>
               {company.reach}
@@ -76,6 +75,8 @@ export function HomePage() {
                   width={heroVisual.width}
                   height={heroVisual.height}
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -98,10 +99,10 @@ export function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="display-md text-ink">When routine work takes too much time.</h2>
+              <h2 className="display-md text-ink">When routine work slows the operation down.</h2>
               <p className="mt-4 text-muted">
-                Whether you run a 50-person operation or work independently, manual handoffs and scattered records
-                quietly eat your best hours.
+                Chasing approvals in chat threads, reconciling invoices by hand, losing WhatsApp leads, and rebuilding
+                the same weekly spreadsheet take time away from real work.
               </p>
             </div>
             <div className="lg:col-span-7">
@@ -121,28 +122,15 @@ export function HomePage() {
 
       <section className="bg-ink text-paper">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <p className="kicker text-brass-bright">What we do</p>
+          <p className="kicker text-brass-bright">What we build</p>
           <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <h2 className="display-lg max-w-xl">Six services, each built around a specific problem.</h2>
+            <h2 className="display-lg max-w-xl">Services built around real operational bottlenecks.</h2>
             <p className="max-w-md text-paper/75">
-              Open any solution to see concrete workflows, typical deliverables, and timelines.
+              Open any service to review example workflows, deliverables, and typical timelines.
             </p>
           </div>
-          <nav className="mt-8 flex flex-wrap gap-2" aria-label="Solutions directory">
-            {services.map((service) => (
-              <Link
-                key={service.slug}
-                to="/solutions/$slug"
-                params={{ slug: service.slug }}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-paper/20 px-4 text-sm font-medium text-paper transition-colors hover:border-brass-bright hover:bg-brass-bright hover:text-ink"
-              >
-                {service.nav}
-                <ArrowUpRight className="size-3.5" />
-              </Link>
-            ))}
-          </nav>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <article
                 key={service.slug}
@@ -159,51 +147,39 @@ export function HomePage() {
                     width={service.image.width}
                     height={service.image.height}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </Link>
-                <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
-                  <div>
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="font-display text-2xl text-brass">{service.index}</span>
-                      <span className="kicker text-muted">{service.timeline}</span>
-                    </div>
-                    <h3 className="mt-3 font-display text-2xl text-ink sm:text-3xl">
-                      <Link
-                        to="/solutions/$slug"
-                        params={{ slug: service.slug }}
-                        className="hover:text-forest"
-                      >
-                        {service.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-muted sm:text-base">{service.summary}</p>
-                    <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                      {service.points.slice(0, 4).map((point) => (
-                        <li key={point} className="rounded-xl bg-paper px-3 py-2.5 text-sm text-ink-soft">
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-display text-xl text-brass">{service.index}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-muted">{service.timeline}</span>
                   </div>
-                  <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5">
-                    <p className="text-sm text-ink-soft">{service.outcome}</p>
-                    <div className="flex flex-wrap gap-3">
-                      <Link to="/solutions/$slug" params={{ slug: service.slug }} className={btnGhost}>
-                        View solution
-                      </Link>
-                      <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
-                        {service.cta}
-                      </Link>
-                    </div>
-                  </div>
+                  <h3 className="mt-3 font-display text-2xl leading-snug text-ink">
+                    <Link to="/solutions/$slug" params={{ slug: service.slug }} className="hover:text-forest">
+                      {service.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-6 text-muted">{service.summary}</p>
+                  <Link
+                    to="/solutions/$slug"
+                    params={{ slug: service.slug }}
+                    className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest hover:underline"
+                  >
+                    Explore solution
+                    <ArrowRight className="size-4" />
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
 
           <div className="mt-10 flex justify-end">
-            <Link to="/solutions" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper hover:text-brass-bright">
+            <Link
+              to="/solutions"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper hover:text-brass-bright"
+            >
               Compare all six solutions
               <ArrowRight className="size-4" />
             </Link>
@@ -212,15 +188,15 @@ export function HomePage() {
       </section>
 
       <section className="border-t border-line bg-paper-2/60">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="kicker text-forest">Products</p>
-              <h2 className="display-lg mt-4 max-w-xl text-ink">Products built for specific industries.</h2>
+              <h2 className="display-lg mt-4 max-w-xl text-ink">Focused software for specific industries.</h2>
             </div>
             <p className="max-w-md text-muted">
-              Swipe or step through our four software products for schools, trucking carriers, trade businesses, and
-              teams using dynamic QR codes.
+              Step through our four software platforms for schools, trucking carriers, trade businesses, and dynamic QR
+              operations.
             </p>
           </div>
           <div className="mt-10">
@@ -236,16 +212,16 @@ export function HomePage() {
       </section>
 
       <section className="border-t border-line bg-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="kicker text-forest">Selected clients</p>
               <h2 className="display-lg mt-4 max-w-2xl text-ink">
-                Organisations we have worked with across Nigeria and the US.
+                Organisations we have partnered with in Nigeria and the US.
               </h2>
             </div>
             <p className="max-w-md text-muted">
-              From marine infrastructure and freight logistics to engineering consultancies, heavy-haul transport, and
+              Spanning marine infrastructure, freight logistics, industrial engineering, heavy-haul transport, and
               humanitarian nonprofits.
             </p>
           </div>
@@ -266,20 +242,40 @@ export function HomePage() {
                 </a>
               </article>
             ))}
+            <article className="flex flex-col justify-between rounded-3xl border border-dashed border-forest/35 bg-paper-2/50 p-6">
+              <div>
+                <p className="kicker text-forest">Your project next</p>
+                <h3 className="mt-3 font-display text-2xl text-ink">Have an operational system in mind?</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">
+                  Tell us the workflow slowing your team down. We will map a practical first step within one working
+                  day.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Link to="/contact" className={btnSolid}>
+                  Scope your project
+                  <ArrowRight className="size-4" />
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       <section className="border-t border-line bg-card">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <p className="kicker text-forest">Who we work with &amp; how we engage</p>
-          <h2 className="display-lg mt-4 max-w-2xl text-ink">
-            Built for both businesses and individual operators.
-          </h2>
-          <p className="mt-4 max-w-2xl text-muted">
-            Every engagement starts with a free 30-minute scoping conversation and a clear written scope before you
-            commit to a build.
-          </p>
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="kicker text-forest">Who we work with</p>
+              <h2 className="display-lg mt-4 max-w-2xl text-ink">
+                Built for both businesses and independent operators.
+              </h2>
+            </div>
+            <Link to="/approach" className={btnGhost}>
+              See engagement models
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             {audiences.map((audience) => (
@@ -304,66 +300,49 @@ export function HomePage() {
               </article>
             ))}
           </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {engagementModels.map((model) => (
-              <article key={model.index} className="rounded-2xl border border-line bg-paper p-5">
-                <span className="font-display text-xl text-brass">{model.index}</span>
-                <h3 className="mt-3 font-display text-xl text-ink">{model.title}</h3>
-                <p className="mt-2 text-xs font-medium uppercase tracking-wider text-forest">{model.timeline}</p>
-                <p className="mt-2 text-sm text-muted">{model.summary}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <Link to="/approach" className={btnGhost}>
-              See full engagement models &amp; process
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
         </div>
       </section>
 
       <section className="bg-forest text-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <p className="kicker text-brass-bright">Our approach</p>
-          <h2 className="display-lg mt-4 max-w-2xl">From discovery to delivery.</h2>
-          <p className="mt-4 max-w-2xl text-paper/75">
-            We begin by understanding the work, then agree on what to build, the timeline, and how you will run it.
-          </p>
-          <ol className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="kicker text-brass-bright">Our approach</p>
+              <h2 className="display-lg mt-4 max-w-2xl">From discovery to handover.</h2>
+            </div>
+            <Link to="/approach" className={cn(btnLight)}>
+              Read how we work
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
               <li key={step.index} className="bg-forest-deep p-6">
                 <span className="font-display text-2xl text-brass-bright">{step.index}</span>
-                <h3 className="mt-6 font-display text-2xl">{step.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-paper/75">{step.text}</p>
+                <h3 className="mt-5 font-display text-2xl">{step.title}</h3>
+                <p className="mt-2.5 text-sm leading-6 text-paper/75">{step.text}</p>
               </li>
             ))}
           </ol>
-          <Link to="/approach" className={cn(btnLight, "mt-8")}>
-            Read how we work
-            <ArrowRight className="size-4" />
-          </Link>
         </div>
       </section>
 
-      <section className="px-5 py-20 sm:px-8">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 rounded-3xl bg-ink px-6 py-12 text-paper sm:px-10 sm:py-14 lg:flex-row lg:items-end lg:justify-between">
+      <section className="bg-paper px-5 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 rounded-3xl border border-line bg-card px-6 py-10 sm:px-10 sm:py-12 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="kicker text-brass-bright">Let's talk</p>
-            <h2 className="display-lg mt-4">Tell us the task that takes too long.</h2>
-            <p className="mt-4 text-paper/75">
+            <p className="kicker text-forest">Let's talk</p>
+            <h2 className="display-lg mt-3 text-ink">Tell us the task that takes too long.</h2>
+            <p className="mt-3 text-muted">
               Whether you are running a growing business or working independently, we reply within one working day with
               a practical first step.
             </p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link to="/contact" className={btnLight}>
+          <div className="flex flex-wrap gap-3">
+            <Link to="/contact" className={btnSolid}>
               Scope your project
               <ArrowRight className="size-4" />
             </Link>
-            <a href={whatsappHref} className={btnLine}>
+            <a href={whatsappHref} className={btnGhost}>
               WhatsApp us
             </a>
           </div>

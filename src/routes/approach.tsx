@@ -26,7 +26,7 @@ function ApproachPage() {
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-2xl">
             <p className="kicker text-brass-bright">Delivery flow</p>
-            <h2 className="display-md mt-3">Four deliberate stages, end to end.</h2>
+            <h2 className="display-md mt-3">How a project moves from first call to handover.</h2>
             <p className="mt-3 text-paper/75">
               We begin by understanding the work, then agree on what to build, the timeline, and how your team will run
               it.
@@ -61,7 +61,7 @@ function ApproachPage() {
       </section>
 
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <section>
+        <section id="engagement">
           <p className="kicker text-forest">Engagement models</p>
           <h2 className="display-md mt-3 text-ink">How engagements are scoped and priced</h2>
           <p className="mt-3 max-w-2xl text-muted">

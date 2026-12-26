@@ -75,13 +75,13 @@ function ServicePage() {
             {service.headline}
           </p>
           <p className="mt-5 max-w-2xl text-lg text-muted">{service.lede}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
               {service.cta}
               <ArrowRight className="size-4" />
             </Link>
             <Link to="/approach" className={btnGhost}>
-              See our approach &amp; engagement models
+              See our approach
             </Link>
           </div>
           </div>

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { company, getService, phoneTel, products, services, whatsappHref } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
 import { btnSolid } from "@/components/site/buttons";
@@ -208,7 +209,7 @@ function ContactContent({ search }: { search: Search }) {
                       id="organisation"
                       name="organization"
                       autoComplete="organization"
-                      placeholder="Leave blank if enquiring as an individual"
+                      placeholder="Optional — or leave blank"
                       maxLength={160}
                       value={fields.organisation}
                       onChange={(event) => update("organisation", event.target.value)}
@@ -231,15 +232,16 @@ function ContactContent({ search }: { search: Search }) {
                     />
                   </Field>
                   <Field label="What do you need?" error={errors.need} htmlFor="need" optional>
-                    <select
-                      id="need"
-                      name="need"
-                      aria-invalid={!!errors.need}
-                      aria-describedby={errors.need ? "need-error" : undefined}
-                      value={fields.need}
-                      onChange={(event) => update("need", event.target.value)}
-                      className={inputClass}
-                    >
+                    <span className="relative block">
+                      <select
+                        id="need"
+                        name="need"
+                        aria-invalid={!!errors.need}
+                        aria-describedby={errors.need ? "need-error" : undefined}
+                        value={fields.need}
+                        onChange={(event) => update("need", event.target.value)}
+                        className={`${inputClass} appearance-none pr-10`}
+                      >
                       <option value="">Select one</option>
                       {services.map((service) => (
                         <option key={service.slug} value={service.slug}>
@@ -248,7 +250,9 @@ function ContactContent({ search }: { search: Search }) {
                       ))}
                       <option value="individual-automation">Personal workflow or individual build</option>
                       <option value="unsure">Not sure yet</option>
-                    </select>
+                      </select>
+                      <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
+                    </span>
                   </Field>
                 </div>
                 <div className="mt-5">
@@ -292,7 +296,7 @@ function ContactContent({ search }: { search: Search }) {
                     </div>
                   </div>
                 ) : null}
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-sm text-muted">
                     We use these details only to respond to your enquiry. See our{" "}
                     <Link to="/privacy" className="font-medium text-forest underline">

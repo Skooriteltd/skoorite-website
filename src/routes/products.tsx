@@ -18,7 +18,7 @@ function ProductsPage() {
     <>
       <PageIntro
         kicker="Products"
-        title="Four products. Each one knows its work."
+        title="Software built for specific industries."
         lede="Schoolplex runs a school term. Haulpad judges a load. Virtuemint fits a trade. Sleet keeps a printed code useful after the ink is dry. Open one. If it is the right shape, start there."
       />
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">

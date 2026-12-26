@@ -8,22 +8,33 @@ export function ProductCarousel() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
+  const getTargets = useCallback((el: HTMLDivElement) => {
+    const slides = Array.from(el.querySelectorAll<HTMLElement>("[data-slide]"));
+    const maxScrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+    const targets = slides.map((slide) => Math.min(Math.max(0, slide.offsetLeft), maxScrollLeft));
+    return { slides, targets, maxScrollLeft };
+  }, []);
+
   const updateActive = useCallback(() => {
     const el = trackRef.current;
     if (!el) return;
-    const slides = Array.from(el.querySelectorAll<HTMLElement>("[data-slide]"));
-    if (!slides.length) return;
+    const { targets, maxScrollLeft } = getTargets(el);
+    if (!targets.length) return;
+    if (maxScrollLeft > 0 && el.scrollLeft >= maxScrollLeft - 2) {
+      setActive(targets.length - 1);
+      return;
+    }
     let closest = 0;
     let minDist = Infinity;
-    for (let i = 0; i < slides.length; i++) {
-      const dist = Math.abs(slides[i].offsetLeft - el.scrollLeft);
+    for (let i = 0; i < targets.length; i++) {
+      const dist = Math.abs(targets[i] - el.scrollLeft);
       if (dist < minDist) {
         minDist = dist;
         closest = i;
       }
     }
     setActive(closest);
-  }, []);
+  }, [getTargets]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -35,15 +46,14 @@ export function ProductCarousel() {
   function scrollToSlide(index: number) {
     const el = trackRef.current;
     if (!el) return;
-    const clamped = (index + products.length) % products.length;
-    const slide = el.querySelectorAll<HTMLElement>("[data-slide]")[clamped];
-    if (slide) {
-      el.scrollTo({
-        left: slide.offsetLeft,
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
-      setActive(clamped);
-    }
+    const clamped = Math.max(0, Math.min(products.length - 1, index));
+    const { targets } = getTargets(el);
+    const targetLeft = targets[clamped] ?? 0;
+    el.scrollTo({
+      left: targetLeft,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+    setActive(clamped);
   }
 
   return (
@@ -81,17 +91,19 @@ export function ProductCarousel() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            disabled={active === 0}
             onClick={() => scrollToSlide(active - 1)}
             aria-label="Previous product"
-            className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-forest hover:text-forest"
+            className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-forest hover:text-forest disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="size-5" />
           </button>
           <button
             type="button"
+            disabled={active === products.length - 1}
             onClick={() => scrollToSlide(active + 1)}
             aria-label="Next product"
-            className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-forest hover:text-forest"
+            className="grid size-11 place-items-center rounded-full border border-line bg-card text-ink transition-colors hover:border-forest hover:text-forest disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronRight className="size-5" />
           </button>
@@ -101,7 +113,7 @@ export function ProductCarousel() {
       <div
         ref={trackRef}
         tabIndex={0}
-        className="no-scrollbar mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+        className="no-scrollbar relative mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
       >
         {products.map((product) => (
           <article

@@ -4,7 +4,7 @@ export const company = {
   wordmark: "SkOORite",
   tagline: "Better systems. Better business.",
   rc: "RC1802405",
-  categories: "Business automation · AI solutions · Product engineering",
+  categories: "Automation · AI systems · Product engineering",
   email: "hello@skoorite.com",
   salesEmail: "sales@skoorite.com",
   phones: ["0814 467 6666", "0815 596 9820"],
@@ -673,8 +673,8 @@ export const products: Product[] = [
   {
     slug: "schoolplex",
     image: {
-      src: "/images/product-schoolplex.webp",
-      alt: "Modern sunlit study desk with notebooks and a sleek tablet representing Schoolplex education intelligence",
+      src: "/images/product-schoolplex.svg",
+      alt: "Schoolplex academic console interface showing term results review, fee collection progress, and offline CBT status",
       width: 960,
       height: 540,
     },
@@ -724,8 +724,8 @@ export const products: Product[] = [
   {
     slug: "haulpad",
     image: {
-      src: "/images/product-haulpad.webp",
-      alt: "Highway freight semi-truck at golden hour representing Haulpad load-profitability intelligence for small carriers",
+      src: "/images/product-haulpad.svg",
+      alt: "Haulpad load check interface displaying lane distance, fuel and driver cost breakdown, net contribution, and a Take Load recommendation",
       width: 960,
       height: 540,
     },
@@ -775,8 +775,8 @@ export const products: Product[] = [
   {
     slug: "virtuemint",
     image: {
-      src: "/images/product-virtuemint.webp",
-      alt: "Contemporary boutique professional reception counter representing Virtuemint vertical trade software",
+      src: "/images/product-virtuemint.svg",
+      alt: "Virtuemint vertical platform preview pairing a public appointment booking storefront with live trade operations",
       width: 960,
       height: 540,
     },
@@ -826,8 +826,8 @@ export const products: Product[] = [
   {
     slug: "sleet",
     image: {
-      src: "/images/product-sleet.webp",
-      alt: "Minimalist matte cream and plum packaging boxes with embossed gold seal representing Sleet dynamic QR codes",
+      src: "/images/product-sleet.svg",
+      alt: "Sleet dynamic QR studio interface showing an editable QR symbol, placement yield metrics, and privacy-safe scan tracking",
       width: 960,
       height: 540,
     },
