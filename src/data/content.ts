@@ -9,7 +9,7 @@ export const company = {
   salesEmail: "sales@skoorite.com",
   phones: ["0814 467 6666", "0815 596 9820"],
   social: "@myskoorite",
-  site: "skoorite.vercel.app",
+  site: "www.skoorite.com",
   place: "Lagos, Nigeria",
   reach: "Nigeria, Africa and international markets",
 };

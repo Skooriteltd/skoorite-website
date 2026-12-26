@@ -2,14 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { auditPublicPages } from "./check-public-pages.mjs";
 
-const sitemap = `<urlset><url><loc>https://skoorite.vercel.app/</loc></url><url><loc>https://skoorite.vercel.app/about</loc></url></urlset>`;
+const sitemap = `<urlset><url><loc>https://www.skoorite.com/</loc></url><url><loc>https://www.skoorite.com/about</loc></url></urlset>`;
 
 function requestFor({ broken = false, genericOg = false } = {}) {
   return async (url) => {
     if (url.pathname.includes("not-found")) return new Response("Not found", { status: 404 });
-    const canonical = broken ? "https://skoorite.vercel.app/" : `https://skoorite.vercel.app${url.pathname}`;
+    const canonical = broken ? "https://www.skoorite.com/" : `https://www.skoorite.com${url.pathname}`;
     const title = broken ? "Same" : `Title ${url.pathname}`;
-    const html = `<title>${title}</title><meta name="description" content="Description ${url.pathname}"><meta property="og:title" content="${genericOg ? "Skoorite" : title}"><meta property="og:description" content="Description"><meta property="og:image" content="https://skoorite.vercel.app/og.jpg"><link rel="canonical" href="${canonical}"><h1>Page</h1>`;
+    const html = `<title>${title}</title><meta name="description" content="Description ${url.pathname}"><meta property="og:title" content="${genericOg ? "Skoorite" : title}"><meta property="og:description" content="Description"><meta property="og:image" content="https://www.skoorite.com/og.jpg"><link rel="canonical" href="${canonical}"><h1>Page</h1>`;
     return new Response(html, { headers: { "content-type": "text/html; charset=utf-8" } });
   };
 }

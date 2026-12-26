@@ -17,7 +17,7 @@ test("sitemap contains the canonical URL for every published service, product, a
     "/contact",
     "/privacy",
     "/terms",
-  ].map((path) => `https://skoorite.vercel.app${path}`);
+  ].map((path) => `https://www.skoorite.com${path}`);
   assert.equal(new Set(urls).size, urls.length, "sitemap URLs must be unique");
   assert.deepEqual(new Set(urls), new Set(expected));
 });

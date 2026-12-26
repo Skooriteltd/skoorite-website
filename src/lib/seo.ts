@@ -11,7 +11,7 @@ function resolveSiteOrigin() {
     typeof process !== "undefined" && process.env && typeof process.env.SITE_URL === "string"
       ? process.env.SITE_URL
       : "";
-  const raw = (fromVite || fromProcess || "https://skoorite.vercel.app").trim();
+  const raw = (fromVite || fromProcess || "https://www.skoorite.com").trim();
   return raw.replace(/\/+$/, "");
 }
 

@@ -14,19 +14,19 @@
 
 ## Services
 
-- Business Process Automation (https://skoorite.vercel.app/solutions/business-automation): Approvals, onboarding, document generation, invoice reconciliation, and reporting workflows.
-- AI Solutions & Agent Development (https://skoorite.vercel.app/solutions/ai-solutions): Scoped AI agents, document extraction, internal knowledge assistants, and human-in-the-loop workflows.
-- Customer & Revenue Automation (https://skoorite.vercel.app/solutions/customer-revenue): Unified WhatsApp, web, and email enquiry routing, lead assignment, booking reminders, and follow-up.
-- Data & Business Intelligence (https://skoorite.vercel.app/solutions/data-intelligence): Joining disconnected operational sources into management dashboards and exception alerts.
-- Custom Software & Product Engineering (https://skoorite.vercel.app/solutions/product-engineering): Web applications, internal tools, customer portals, APIs, and product MVPs.
-- AI Adoption & Digital Transformation (https://skoorite.vercel.app/solutions/ai-adoption): Role-specific AI workshops, usage policies, and workflow coaching for teams and individuals.
+- Business Process Automation (https://www.skoorite.com/solutions/business-automation): Approvals, onboarding, document generation, invoice reconciliation, and reporting workflows.
+- AI Solutions & Agent Development (https://www.skoorite.com/solutions/ai-solutions): Scoped AI agents, document extraction, internal knowledge assistants, and human-in-the-loop workflows.
+- Customer & Revenue Automation (https://www.skoorite.com/solutions/customer-revenue): Unified WhatsApp, web, and email enquiry routing, lead assignment, booking reminders, and follow-up.
+- Data & Business Intelligence (https://www.skoorite.com/solutions/data-intelligence): Joining disconnected operational sources into management dashboards and exception alerts.
+- Custom Software & Product Engineering (https://www.skoorite.com/solutions/product-engineering): Web applications, internal tools, customer portals, APIs, and product MVPs.
+- AI Adoption & Digital Transformation (https://www.skoorite.com/solutions/ai-adoption): Role-specific AI workshops, usage policies, and workflow coaching for teams and individuals.
 
 ## Products
 
-- Schoolplex (https://skoorite.vercel.app/products/schoolplex): Education intelligence for primary and secondary schools—results, fee tracking, and offline-capable CBT, priced by school size with a 30-day trial.
-- Haulpad (https://skoorite.vercel.app/products/haulpad): Load-profitability and dispatch intelligence for small US trucking carriers (3–10 trucks).
-- Virtuemint (https://skoorite.vercel.app/products/virtuemint): Industry-specific public presence and operating tools for defined trades (dental, legal, hospitality, auto, realty).
-- Sleet (https://skoorite.vercel.app/products/sleet): API-first dynamic QR platform with post-print destination updates and privacy-safe placement yield measurement.
+- Schoolplex (https://www.skoorite.com/products/schoolplex): Education intelligence for primary and secondary schools—results, fee tracking, and offline-capable CBT, priced by school size with a 30-day trial.
+- Haulpad (https://www.skoorite.com/products/haulpad): Load-profitability and dispatch intelligence for small US trucking carriers (3–10 trucks).
+- Virtuemint (https://www.skoorite.com/products/virtuemint): Industry-specific public presence and operating tools for defined trades (dental, legal, hospitality, auto, realty).
+- Sleet (https://www.skoorite.com/products/sleet): API-first dynamic QR platform with post-print destination updates and privacy-safe placement yield measurement.
 
 ## Engagement models
 
@@ -45,14 +45,14 @@
 
 ## Pages
 
-- Home: https://skoorite.vercel.app/
-- Solutions: https://skoorite.vercel.app/solutions
-- Products: https://skoorite.vercel.app/products
-- How we work: https://skoorite.vercel.app/approach
-- About: https://skoorite.vercel.app/about
-- Contact: https://skoorite.vercel.app/contact
-- Privacy Policy: https://skoorite.vercel.app/privacy
-- Terms of Use: https://skoorite.vercel.app/terms
+- Home: https://www.skoorite.com/
+- Solutions: https://www.skoorite.com/solutions
+- Products: https://www.skoorite.com/products
+- How we work: https://www.skoorite.com/approach
+- About: https://www.skoorite.com/about
+- Contact: https://www.skoorite.com/contact
+- Privacy Policy: https://www.skoorite.com/privacy
+- Terms of Use: https://www.skoorite.com/terms
 
 ## Contact
 
