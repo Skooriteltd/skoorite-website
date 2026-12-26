@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { company, getProduct, products } from "@/data/content";
 import { JsonLd } from "@/components/site/chrome";
 import { btnGhost, btnLight, btnSolid } from "@/components/site/buttons";
-import { absoluteUrl, pageMeta } from "@/lib/seo";
+import { absoluteUrl, organizationId, pageMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/products_/$slug")({
   loader: ({ params }) => {
@@ -36,7 +36,7 @@ function ProductPage() {
           operatingSystem: "Web",
           description: product.answer,
           url: absoluteUrl(`/products/${product.slug}`),
-          provider: { "@id": "https://www.skoorite.com/#organization" },
+          provider: { "@id": organizationId },
           publisher: { "@type": "Organization", name: company.legal },
         }}
       />

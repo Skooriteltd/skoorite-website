@@ -105,30 +105,9 @@
   mask-image: linear-gradient(to bottom, black 20%, transparent 92%);
 }
 
-.stack-lane + .stack-lane {
-  margin-top: 1rem;
-}
-
 .stack-card {
-  scroll-margin-top: 4.75rem;
+  scroll-margin-top: 5.5rem;
   box-shadow: var(--shadow-card);
-}
-
-@media (min-width: 64rem) and (min-height: 50rem) {
-  .stack-lane {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-
-  .stack-lane + .stack-lane {
-    margin-top: 0;
-  }
-
-  .stack-card {
-    position: sticky;
-    min-height: calc(100vh - 7.25rem);
-    min-height: calc(100svh - 7.25rem);
-  }
 }
 
 .rise {

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { company, getService, phoneTel, products, services, whatsappHref } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
 import { btnSolid } from "@/components/site/buttons";
@@ -15,8 +15,8 @@ export const Route = createFileRoute("/contact")({
   }),
   head: () =>
     pageMeta(
-      "Contact Skoorite in Lagos",
-      "Talk to Skoorite in Lagos about a workflow, an AI step, or software you need built. hello@skoorite.com · 0814 467 6666 · 0815 596 9820.",
+      "Contact Skoorite in Lagos — scope your automation or software project",
+      "Talk to Skoorite in Lagos about workflow automation, AI solutions, or custom software for your business or personal operations. Replies within one working day.",
       "/contact",
     ),
   component: ContactPage,
@@ -39,9 +39,10 @@ function ContactPage() {
 
 function ContactContent({ search }: { search: Search }) {
   const product = products.find((item) => item.slug === search.product);
-  const initialNeed = services.some((service) => service.slug === search.need)
-    ? search.need ?? ""
-    : "unsure";
+  const initialNeed =
+    search.need === "individual-automation" || services.some((service) => service.slug === search.need)
+      ? (search.need ?? "")
+      : "";
   const [fields, setFields] = useState<Fields>({
     name: "",
     organisation: "",
@@ -56,12 +57,15 @@ function ContactContent({ search }: { search: Search }) {
   const [website, setWebsite] = useState("");
   const requestId = useRef<string | null>(null);
 
-  const needLabel = getService(fields.need)?.title ?? "Not sure yet";
+  const needLabel =
+    fields.need === "individual-automation"
+      ? "Personal workflow or individual build"
+      : (getService(fields.need)?.title ?? (fields.need === "unsure" ? "Not sure yet" : "Not specified"));
 
   const brief = useMemo(() => {
     return [
       `Name: ${fields.name}`,
-      `Organisation: ${fields.organisation || "—"}`,
+      `Organisation: ${fields.organisation || "Individual / not specified"}`,
       `Email: ${fields.email}`,
       `Need: ${needLabel}`,
       product ? `Product: ${product.name}` : "",
@@ -103,16 +107,22 @@ function ContactContent({ search }: { search: Search }) {
     setServerError("");
     try {
       requestId.current ??= crypto.randomUUID();
-      const result = await submitEnquiry({ data: { ...fields, product: product?.slug ?? "", website, requestId: requestId.current } });
+      const result = await submitEnquiry({
+        data: { ...fields, product: product?.slug ?? "", website, requestId: requestId.current },
+      });
       if (result.status === "accepted") {
         setReady(true);
       } else {
-        setServerError(result.status === "uncertain"
-          ? "We could not confirm whether your enquiry was sent. Try again without changing it, or contact us below."
-          : "We could not send your enquiry. Please try again or contact us below.");
+        setServerError(
+          result.status === "uncertain"
+            ? "We could not confirm whether your enquiry was sent. Try again without changing it, or contact us below."
+            : "We could not send your enquiry. Please try again or contact us below.",
+        );
       }
     } catch {
-      setServerError("We could not confirm whether your enquiry was sent. Try again without changing it, or contact us below.");
+      setServerError(
+        "We could not confirm whether your enquiry was sent. Try again without changing it, or contact us below.",
+      );
     } finally {
       setSending(false);
     }
@@ -122,16 +132,20 @@ function ContactContent({ search }: { search: Search }) {
     <>
       <PageIntro
         kicker="Let's talk"
-        title="Contact Skoorite in Lagos."
-        lede="What slows the business down, what you want to improve, or what you would like to build. We will help you identify a practical way forward."
+        title="Scope your automation or software project."
+        lede="Tell us what slows your business or personal workflow down, what you want to improve, or what you would like to build. We'll help you find a practical first step."
       />
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="score-rule" />
           <p className="mt-6 text-muted">
-            {company.legal} works with growing organisations from {company.place}, across Africa and internationally.
+            {company.legal} works with businesses, nonprofits, and individual operators from {company.place}, across{" "}
+            {company.reach}.
           </p>
-          <a className="mt-4 inline-flex font-medium text-forest underline decoration-brass underline-offset-4" href={`mailto:${company.email}`}>
+          <a
+            className="mt-4 inline-flex font-medium text-forest underline decoration-brass underline-offset-4"
+            href={`mailto:${company.email}`}
+          >
             {company.email}
           </a>
           <p className="mt-3 text-sm text-ink-soft">
@@ -147,13 +161,14 @@ function ContactContent({ search }: { search: Search }) {
           <a className={`${btnSolid} mt-6`} href={whatsappHref}>
             Continue on WhatsApp
           </a>
-          <ul className="mt-8 space-y-3 text-sm text-ink-soft">
-            <li>Business automation assessments</li>
-            <li>AI solutions with human oversight</li>
-            <li>Customer and revenue workflows</li>
-            <li>Data and reporting systems</li>
-            <li>Custom products and platforms</li>
-          </ul>
+          <div className="mt-8 rounded-2xl border border-line bg-card p-5">
+            <p className="kicker text-forest">What happens next</p>
+            <ol className="mt-3 space-y-2.5 text-sm text-ink-soft">
+              <li>1. We review your message and reply within one working day.</li>
+              <li>2. If helpful, we schedule a free 30-minute scoping call to map the workflow.</li>
+              <li>3. You receive a clear written scope, timeline, and fixed-fee proposal—no obligation.</li>
+            </ol>
+          </div>
         </div>
         <div className="lg:col-span-7">
           {ready ? (
@@ -161,113 +176,138 @@ function ContactContent({ search }: { search: Search }) {
               <p className="kicker text-forest">Enquiry submitted</p>
               <h2 className="display-md mt-3 text-ink">Thank you for getting in touch.</h2>
               <p className="mt-3 text-muted">
-                Your enquiry has been submitted. You can also reach us at {company.salesEmail}.
+                Your enquiry has been received. We reply within one working day. You can also reach us directly at{" "}
+                {company.salesEmail}.
               </p>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-card p-6 sm:p-8">
               <fieldset disabled={sending}>
-              {product ? (
-                <p className="mb-5 rounded-2xl bg-paper px-4 py-3 text-sm text-ink-soft">
-                  About <span className="font-medium text-ink">{product.name}</span>. {product.summary}
-                </p>
-              ) : null}
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label="Name" error={errors.name} htmlFor="name">
-                  <input
-                    id="name"
-                    name="name"
-                    autoComplete="name"
-                    maxLength={120}
-                    required
-                    aria-invalid={!!errors.name}
-                    aria-describedby={errors.name ? "name-error" : undefined}
-                    value={fields.name}
-                    onChange={(event) => update("name", event.target.value)}
-                    className={inputClass}
-                  />
-                </Field>
-                <Field label="Organisation" htmlFor="organisation" optional>
-                  <input
-                    id="organisation"
-                    name="organization"
-                    autoComplete="organization"
-                    maxLength={160}
-                    value={fields.organisation}
-                    onChange={(event) => update("organisation", event.target.value)}
-                    className={inputClass}
-                  />
-                </Field>
-                <Field label="Email" error={errors.email} htmlFor="email">
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    maxLength={254}
-                    required
-                    aria-invalid={!!errors.email}
-                    aria-describedby={errors.email ? "email-error" : undefined}
-                    value={fields.email}
-                    onChange={(event) => update("email", event.target.value)}
-                    className={inputClass}
-                  />
-                </Field>
-                <Field label="What do you need?" error={errors.need} htmlFor="need" optional>
-                  <select
-                    id="need"
-                    name="need"
-                    aria-invalid={!!errors.need}
-                    aria-describedby={errors.need ? "need-error" : undefined}
-                    value={fields.need}
-                    onChange={(event) => update("need", event.target.value)}
-                    className={inputClass}
-                  >
-                    <option value="">Select one</option>
-                    {services.map((service) => (
-                      <option key={service.slug} value={service.slug}>
-                        {service.title}
-                      </option>
-                    ))}
-                    <option value="unsure">Not sure yet</option>
-                  </select>
-                </Field>
-              </div>
-              <div className="mt-5">
-                <Field label="What should we know?" error={errors.message} htmlFor="message">
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={6}
-                    maxLength={5000}
-                    required
-                    aria-invalid={!!errors.message}
-                    aria-describedby={errors.message ? "message-error" : undefined}
-                    value={fields.message}
-                    onChange={(event) => update("message", event.target.value)}
-                    className={inputClass}
-                  />
-                </Field>
-              </div>
-              <div className="sr-only" aria-hidden="true">
-                <label htmlFor="website">Leave this field empty</label>
-                <input id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
-              </div>
-              {serverError ? (
-                <div role="alert" className="mt-5 rounded-xl border border-line bg-paper p-4 text-sm text-ink-soft">
-                  <p>{serverError}</p>
-                  <div className="mt-3 flex flex-wrap gap-4">
-                    <a href={mailto} className="font-medium text-forest underline">Email your message</a>
-                    <a href={whatsapp.toString()} className="font-medium text-forest underline">Continue on WhatsApp</a>
-                  </div>
+                {product ? (
+                  <p className="mb-5 rounded-2xl bg-paper px-4 py-3 text-sm text-ink-soft">
+                    About <span className="font-medium text-ink">{product.name}</span>. {product.summary}
+                  </p>
+                ) : null}
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="Name" error={errors.name} htmlFor="name">
+                    <input
+                      id="name"
+                      name="name"
+                      autoComplete="name"
+                      maxLength={120}
+                      required
+                      aria-invalid={!!errors.name}
+                      aria-describedby={errors.name ? "name-error" : undefined}
+                      value={fields.name}
+                      onChange={(event) => update("name", event.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Field label="Organisation or project" htmlFor="organisation" optional>
+                    <input
+                      id="organisation"
+                      name="organization"
+                      autoComplete="organization"
+                      placeholder="Leave blank if enquiring as an individual"
+                      maxLength={160}
+                      value={fields.organisation}
+                      onChange={(event) => update("organisation", event.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Field label="Email" error={errors.email} htmlFor="email">
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      required
+                      aria-invalid={!!errors.email}
+                      aria-describedby={errors.email ? "email-error" : undefined}
+                      value={fields.email}
+                      onChange={(event) => update("email", event.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Field label="What do you need?" error={errors.need} htmlFor="need" optional>
+                    <select
+                      id="need"
+                      name="need"
+                      aria-invalid={!!errors.need}
+                      aria-describedby={errors.need ? "need-error" : undefined}
+                      value={fields.need}
+                      onChange={(event) => update("need", event.target.value)}
+                      className={inputClass}
+                    >
+                      <option value="">Select one</option>
+                      {services.map((service) => (
+                        <option key={service.slug} value={service.slug}>
+                          {service.title}
+                        </option>
+                      ))}
+                      <option value="individual-automation">Personal workflow or individual build</option>
+                      <option value="unsure">Not sure yet</option>
+                    </select>
+                  </Field>
                 </div>
-              ) : null}
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-sm text-muted">We’ll use these details to respond to your enquiry.</p>
-                <button type="submit" className={btnSolid}>
-                  {sending ? "Sending…" : "Send enquiry"}
-                </button>
-              </div>
+                <div className="mt-5">
+                  <Field label="What should we know?" error={errors.message} htmlFor="message">
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={6}
+                      maxLength={5000}
+                      placeholder="Briefly describe the process, problem, or software you want to build."
+                      required
+                      aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                      value={fields.message}
+                      onChange={(event) => update("message", event.target.value)}
+                      className={inputClass}
+                    />
+                  </Field>
+                </div>
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    id="website"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(event) => setWebsite(event.target.value)}
+                  />
+                </div>
+                {serverError ? (
+                  <div role="alert" className="mt-5 rounded-xl border border-line bg-paper p-4 text-sm text-ink-soft">
+                    <p>{serverError}</p>
+                    <div className="mt-3 flex flex-wrap gap-4">
+                      <a href={mailto} className="font-medium text-forest underline">
+                        Email your message
+                      </a>
+                      <a href={whatsapp.toString()} className="font-medium text-forest underline">
+                        Continue on WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                ) : null}
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm text-muted">
+                    We use these details only to respond to your enquiry. See our{" "}
+                    <Link to="/privacy" className="font-medium text-forest underline">
+                      Privacy Policy
+                    </Link>{" "}
+                    and{" "}
+                    <Link to="/terms" className="font-medium text-forest underline">
+                      Terms
+                    </Link>
+                    .
+                  </p>
+                  <button type="submit" className={btnSolid}>
+                    {sending ? "Sending…" : "Send enquiry"}
+                  </button>
+                </div>
               </fieldset>
             </form>
           )}

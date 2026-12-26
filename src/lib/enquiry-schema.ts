@@ -12,7 +12,15 @@ export const enquirySchema = z.object({
   name: singleLine(120).refine((value) => value.length >= 2),
   organisation: singleLine(160),
   email: z.string().trim().max(254).email().refine((value) => !/[\r\n]/.test(value)),
-  need: z.string().refine((value) => value === "" || value === "unsure" || services.some((item) => item.slug === value)),
+  need: z
+    .string()
+    .refine(
+      (value) =>
+        value === "" ||
+        value === "unsure" ||
+        value === "individual-automation" ||
+        services.some((item) => item.slug === value),
+    ),
   product: z.string().refine((value) => value === "" || products.some((item) => item.slug === value)),
   message: z.string().trim().min(1).max(5000).refine((value) => !hasControl(value, true)),
   website: z.string().max(200),

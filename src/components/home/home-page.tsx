@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import {
+  audiences,
+  clientReferences,
   company,
+  engagementModels,
   faqs,
   framework,
   industries,
-  outcomes,
   phoneTel,
   problems,
   products,
@@ -25,7 +27,7 @@ export function HomePage() {
     setFocus(slug);
     document.getElementById(`service-${slug}`)?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
+      block: "nearest",
     });
   }
 
@@ -37,44 +39,51 @@ export function HomePage() {
           <div className="lg:col-span-7">
             <p className="kicker rise text-forest">{company.categories} · Lagos</p>
             <h1 className="display-xl rise mt-5 text-ink" style={{ animationDelay: "80ms" }}>
-              Automation and software
-              <span className="mt-1 block italic text-forest">for the way you work.</span>
+              Cut the manual work
+              <span className="mt-1 block italic text-forest">that slows your business down.</span>
             </h1>
-            <p className="rise mt-5 font-display text-2xl text-ink" style={{ animationDelay: "140ms" }}>
-              {company.tagline}
-            </p>
-            <p className="rise mt-6 max-w-xl text-lg text-ink-soft" style={{ animationDelay: "180ms" }}>
-              Skoorite helps organisations automate routine work, apply AI to defined tasks and build software that fits their operations.
+            <p className="rise mt-6 max-w-xl text-lg text-ink-soft" style={{ animationDelay: "160ms" }}>
+              Skoorite designs and builds workflow automation, practical AI, and custom software for businesses and
+              individuals in Lagos and beyond. Start with one process that costs you time, fix it, and hand it over so
+              you can run it.
             </p>
             <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "220ms" }}>
               <Link to="/contact" className={btnSolid}>
-                Tell us the process
+                Scope your project
                 <ArrowRight className="size-4" />
               </Link>
               <a href="#solutions" className={btnGhost}>
-                Explore our solutions
+                See what we automate
               </a>
             </div>
             <p className="rise mt-4 text-sm text-ink-soft" style={{ animationDelay: "240ms" }}>
-              <a className="font-medium text-ink underline decoration-brass underline-offset-4" href={phoneTel(company.phones[0])}>
+              <a
+                className="font-medium text-ink underline decoration-brass underline-offset-4"
+                href={phoneTel(company.phones[0])}
+              >
                 {company.phones[0]}
               </a>
               <span className="px-2 text-line">·</span>
-              <a className="font-medium text-ink underline decoration-brass underline-offset-4" href={whatsappHref}>
+              <a
+                className="font-medium text-ink underline decoration-brass underline-offset-4"
+                href={whatsappHref}
+              >
                 WhatsApp
               </a>
+              <span className="px-2 text-line">·</span>
+              <span className="text-muted">Replies within one working day</span>
             </p>
             <p className="rise mt-4 text-sm text-muted" style={{ animationDelay: "280ms" }}>
               {company.place}
               <span className="px-2 text-line">/</span>
-              Africa and beyond
+              {company.reach}
             </p>
           </div>
           <aside className="rise lg:col-span-5" style={{ animationDelay: "180ms" }}>
             <div className="card-shadow rounded-3xl border border-line bg-card p-6 sm:p-7">
               <p className="kicker text-brass">How we choose</p>
               <p className="mt-3 font-display text-2xl leading-snug text-ink">
-                Start with the work. Choose the tool that fits.
+                Start with the work. Choose the simplest tool that fits.
               </p>
               <ol className="mt-6 space-y-4">
                 {framework.map((item) => (
@@ -97,6 +106,10 @@ export function HomePage() {
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <h2 className="display-md text-ink">When routine work takes too much time.</h2>
+              <p className="mt-4 text-muted">
+                Whether you run a 50-person operation or work independently, manual handoffs and scattered records
+                quietly eat your best hours.
+              </p>
             </div>
             <div className="lg:col-span-7">
               <ul className="divide-y divide-line border-y border-line">
@@ -107,27 +120,22 @@ export function HomePage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-muted">
-                We help teams reduce manual handoffs and keep track of work that needs a person's attention.
-              </p>
             </div>
           </div>
-          <p className="mt-10 text-sm text-muted">
-            {industries.join("  ·  ")}
-          </p>
+          <p className="mt-8 text-sm text-muted">{industries.join("  ·  ")}</p>
         </div>
       </section>
 
       <section id="solutions" className="bg-ink text-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 pb-6 pt-16 sm:px-8 sm:pt-20">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <p className="kicker text-brass-bright">What we do</p>
           <div className="mt-4 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <h2 className="display-lg max-w-xl">Six ways we make the operation work better.</h2>
+            <h2 className="display-lg max-w-xl">Six services, each built around a specific problem.</h2>
             <p className="max-w-md text-paper/75">
-              Start with the process that takes too much time or leaves work unfinished.
+              Start with the process that costs the most time or leaves work unfinished.
             </p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Jump to a solution">
+          <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Highlight a solution">
             {services.map((service) => (
               <button
                 key={service.slug}
@@ -144,48 +152,37 @@ export function HomePage() {
               </button>
             ))}
           </div>
-        </div>
 
-        <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-          {services.map((service, index) => (
-            <div key={service.slug} className="stack-lane">
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {services.map((service) => (
               <article
+                key={service.slug}
                 id={`service-${service.slug}`}
                 className={cn(
-                  "stack-card flex flex-col justify-between rounded-3xl border bg-card p-6 text-ink sm:p-8 lg:p-10",
-                  focus === service.slug ? "border-brass" : "border-paper/10",
+                  "stack-card flex flex-col justify-between rounded-3xl border bg-card p-6 text-ink sm:p-8",
+                  focus === service.slug ? "border-brass ring-2 ring-brass/40" : "border-paper/10",
                 )}
-                style={{
-                  top: `calc(4.75rem + ${index * 12}px)`,
-                  zIndex: index + 1,
-                }}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <span className="font-display text-3xl text-brass">{service.index}</span>
-                  <span className="kicker text-muted">{service.nav}</span>
-                </div>
-                <div className="my-6 grid items-end gap-8 lg:grid-cols-2">
-                  <div>
-                    <h3 className="display-lg text-ink">{service.title}</h3>
-                    <p className="mt-4 max-w-md text-base text-muted sm:text-lg">{service.summary}</p>
+                <div>
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-display text-2xl text-brass">{service.index}</span>
+                    <span className="kicker text-muted">{service.timeline}</span>
                   </div>
-                  <ul className="grid gap-2 sm:grid-cols-2">
+                  <h3 className="mt-4 font-display text-2xl text-ink sm:text-3xl">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted sm:text-base">{service.summary}</p>
+                  <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                     {service.points.slice(0, 4).map((point) => (
-                      <li key={point} className="rounded-xl bg-paper px-3 py-3 text-sm text-ink-soft">
+                      <li key={point} className="rounded-xl bg-paper px-3 py-2.5 text-sm text-ink-soft">
                         {point}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-md text-sm text-ink-soft">{service.outcome}</p>
+                <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5">
+                  <p className="text-sm text-ink-soft">{service.outcome}</p>
                   <div className="flex flex-wrap gap-3">
-                    <Link
-                      to="/solutions/$slug"
-                      params={{ slug: service.slug }}
-                      className={btnGhost}
-                    >
-                      View solution
+                    <Link to="/solutions/$slug" params={{ slug: service.slug }} className={btnGhost}>
+                      View details
                     </Link>
                     <Link to="/contact" search={{ need: service.slug }} className={btnSolid}>
                       {service.cta}
@@ -193,14 +190,105 @@ export function HomePage() {
                   </div>
                 </div>
               </article>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-end">
+            <Link to="/solutions" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper">
+              Compare all six solutions
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
-        <div className="mx-auto flex w-full max-w-6xl justify-end px-5 pb-16 sm:px-8">
-          <Link to="/solutions" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-paper">
-            Compare all six solutions
-            <ArrowRight className="size-4" />
-          </Link>
+      </section>
+
+      <section id="clients" className="border-t border-line bg-paper">
+        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="kicker text-forest">Selected clients</p>
+              <h2 className="display-lg mt-4 max-w-2xl text-ink">
+                Organisations we have worked with across Nigeria and the US.
+              </h2>
+            </div>
+            <p className="max-w-md text-muted">
+              From marine infrastructure and freight logistics to engineering consultancies, heavy-haul transport, and
+              humanitarian nonprofits.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {clientReferences.map((client) => (
+              <article key={client.url} className="flex flex-col rounded-3xl border border-line bg-card p-6">
+                <p className="kicker text-brass">{client.sector}</p>
+                <h3 className="mt-3 font-display text-2xl text-ink">{client.name}</h3>
+                <p className="mt-3 flex-1 text-sm leading-6 text-muted">{client.summary}</p>
+                <a
+                  href={client.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-forest hover:underline"
+                >
+                  {client.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="engagement" className="border-t border-line bg-card">
+        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+          <p className="kicker text-forest">Who we work with &amp; how we engage</p>
+          <h2 className="display-lg mt-4 max-w-2xl text-ink">
+            Built for both businesses and individual operators.
+          </h2>
+          <p className="mt-4 max-w-2xl text-muted">
+            Every engagement starts with a free 30-minute scoping conversation and a clear written scope before you
+            commit to a build.
+          </p>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {audiences.map((audience) => (
+              <article key={audience.index} className="flex flex-col rounded-3xl border border-line bg-paper p-6 sm:p-8">
+                <p className="kicker text-brass">{audience.label}</p>
+                <h3 className="mt-3 font-display text-2xl text-ink">{audience.title}</h3>
+                <p className="mt-3 text-sm leading-6 text-muted">{audience.summary}</p>
+                <ul className="mt-5 flex-1 space-y-2.5">
+                  {audience.examples.map((item) => (
+                    <li key={item} className="flex gap-3 text-sm text-ink-soft">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-forest" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6">
+                  <Link to="/contact" search={{ need: audience.ctaNeed }} className={btnSolid}>
+                    {audience.ctaLabel}
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {engagementModels.map((model) => (
+              <article key={model.index} className="rounded-2xl border border-line bg-paper p-5">
+                <span className="font-display text-xl text-brass">{model.index}</span>
+                <h3 className="mt-3 font-display text-xl text-ink">{model.title}</h3>
+                <p className="mt-2 text-xs font-medium uppercase tracking-wider text-forest">{model.timeline}</p>
+                <p className="mt-2 text-sm text-muted">{model.summary}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Link to="/approach" className={btnGhost}>
+              See full engagement models &amp; process
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -212,7 +300,8 @@ export function HomePage() {
               <h2 className="display-lg mt-4 max-w-xl text-ink">Products for specific industries and tasks.</h2>
             </div>
             <p className="max-w-md text-muted">
-              Explore our products for schools, carriers, businesses and teams using QR codes.
+              Explore our own software products for schools, trucking carriers, trade businesses, and teams using QR
+              codes.
             </p>
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -234,7 +323,7 @@ export function HomePage() {
           </div>
           <div className="mt-8">
             <Link to="/products" className={btnGhost}>
-              Explore our products
+              Explore all products
               <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -246,7 +335,7 @@ export function HomePage() {
           <p className="kicker text-brass-bright">Our approach</p>
           <h2 className="display-lg mt-4 max-w-2xl">From discovery to delivery.</h2>
           <p className="mt-4 max-w-2xl text-paper/75">
-            We begin by understanding the work, then agree on what to build and how the team will use it.
+            We begin by understanding the work, then agree on what to build, the timeline, and how you will run it.
           </p>
           <ol className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-paper/15 bg-paper/15 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
@@ -261,21 +350,6 @@ export function HomePage() {
             Read how we work
             <ArrowRight className="size-4" />
           </Link>
-        </div>
-      </section>
-
-      <section id="stories" className="bg-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <p className="kicker text-forest">Practical applications</p>
-          <h2 className="display-lg mt-4 max-w-2xl text-ink">Where better systems can help.</h2>
-          <div className="mt-10 grid gap-4 lg:grid-cols-2">
-            {outcomes.map((item) => (
-              <article key={item.title} className="rounded-3xl border border-line bg-card p-6 sm:p-8">
-                <h3 className="font-display text-2xl text-ink">{item.title}</h3>
-                <p className="mt-3 text-muted">{item.text}</p>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -311,18 +385,19 @@ export function HomePage() {
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-6 rounded-3xl bg-ink px-6 py-12 text-paper sm:px-10 sm:py-14 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="kicker text-brass-bright">Let's talk</p>
-            <h2 className="display-lg mt-4">Your next improvement starts with a conversation.</h2>
+            <h2 className="display-lg mt-4">Tell us the task that takes too long.</h2>
             <p className="mt-4 text-paper/75">
-              Tell us what slows the business down, what you want to improve, or what you would like to build. We will help you identify a practical way forward.
+              Whether you are running a growing business or working independently, we reply within one working day with
+              a practical first step.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Link to="/contact" className={btnLight}>
-              Start a conversation
+              Scope your project
               <ArrowRight className="size-4" />
             </Link>
-            <a href="#solutions" className={btnLine}>
-              Find the right solution
+            <a href={whatsappHref} className={btnLine}>
+              WhatsApp us
             </a>
           </div>
         </div>

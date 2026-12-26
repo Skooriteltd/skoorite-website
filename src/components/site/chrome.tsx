@@ -160,7 +160,7 @@ export function SiteFooter() {
           <p className="mt-6 text-sm text-paper/70">
             {company.place}
             <span className="px-2 text-paper/40">·</span>
-            Working across {company.reach.toLowerCase()}.
+            Working across {company.reach}.
           </p>
           <address className="mt-6 space-y-2 text-sm not-italic text-paper/80">
             <p>
@@ -193,6 +193,8 @@ export function SiteFooter() {
               <li><Link to="/about" className="hover:text-paper">About</Link></li>
               <li><Link to="/approach" className="hover:text-paper">Our approach</Link></li>
               <li><Link to="/contact" className="hover:text-paper">Contact</Link></li>
+              <li><Link to="/privacy" className="hover:text-paper">Privacy policy</Link></li>
+              <li><Link to="/terms" className="hover:text-paper">Terms of use</Link></li>
             </ul>
           </div>
           <div>
@@ -233,7 +235,11 @@ export function SiteFooter() {
       <div className="border-t border-paper/10">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-paper/55 sm:flex-row sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} {company.legal}. {company.rc}.</p>
-          <p>Technology that makes businesses work better.</p>
+          <p className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="hover:text-paper">Privacy</Link>
+            <Link to="/terms" className="hover:text-paper">Terms</Link>
+            <span>Automation, AI &amp; custom software for businesses and individuals.</span>
+          </p>
         </div>
       </div>
     </footer>

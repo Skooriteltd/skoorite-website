@@ -12,7 +12,7 @@ export function createEnquiryGuard() {
         allowedStaging = false;
       }
     }
-    const allowed = origin === "https://www.skoorite.com" || origin === "https://skoorite.com" ||
+    const allowed = origin === "https://skoorite.vercel.app" || origin === "https://www.skoorite.com" || origin === "https://skoorite.com" ||
       allowedStaging || (!production && (origin === "http://localhost:8080" || origin === "http://127.0.0.1:8080"));
     if (!allowed || website.trim()) return false;
     if (now - windowStart >= 60_000 || now < windowStart) {
