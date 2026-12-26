@@ -22,14 +22,6 @@ export function phoneTel(display: string) {
 
 export const whatsappHref = `https://wa.me/2348144676666?text=${encodeURIComponent("Hello Skoorite. I want to talk about a process, a project, or one of your products.")}`;
 
-export const problems = [
-  { index: "01", label: "Repetitive tasks" },
-  { index: "02", label: "Missed enquiries" },
-  { index: "03", label: "Disconnected applications" },
-  { index: "04", label: "Delayed approvals" },
-  { index: "05", label: "Scattered information" },
-];
-
 export type ClientReference = {
   name: string;
   url: string;
@@ -168,7 +160,7 @@ export const engagementModels: EngagementModel[] = [
       "Production web application, APIs, and database",
       "Full source ownership, documentation, and launch support",
     ],
-    timeline: "4–12 weeks (first working slice in weeks 2–3)",
+    timeline: "4–12 weeks",
     pricingBasis: "Milestone-based fixed scope, priced per agreed release slice.",
   },
   {
@@ -223,6 +215,7 @@ export type Service = {
   whoFor: string;
   firstDeliverable: string;
   timeline: string;
+  shortTimeline: string;
   points: string[];
   workflows: ServiceWorkflow[];
   deliverables: string[];
@@ -252,6 +245,7 @@ export const services: Service[] = [
       "Operations managers, finance teams, SMEs, nonprofits, and solo operators spending hours each week copying data, chasing sign-offs, or generating routine documents.",
     firstDeliverable: "One live automated workflow (e.g. approvals, invoicing, or onboarding) with exception alerts.",
     timeline: "1–3 weeks for the first production workflow",
+    shortTimeline: "1–3 weeks",
     points: [
       "Internal approvals and authorisation",
       "Onboarding and administration",
@@ -322,6 +316,7 @@ export const services: Service[] = [
       "Teams and independent operators handling high volumes of unstructured documents, enquiries, or internal knowledge lookups where fixed rules alone fall short.",
     firstDeliverable: "A scoped AI assistant or document-processing agent with strict access controls and human review.",
     timeline: "2–4 weeks for a scoped production agent",
+    shortTimeline: "2–4 weeks",
     points: [
       "Custom AI agents for defined tasks",
       "AI-powered customer support",
@@ -390,6 +385,7 @@ export const services: Service[] = [
       "Service businesses, sales teams, clinics, logistics firms, schools, and solo consultants losing enquiries across WhatsApp, email, and web forms.",
     firstDeliverable: "Unified enquiry intake (WhatsApp + web + email) with instant routing and scheduled follow-ups.",
     timeline: "1–3 weeks",
+    shortTimeline: "1–3 weeks",
     points: [
       "WhatsApp enquiry handling",
       "Lead capture and assignment",
@@ -458,6 +454,7 @@ export const services: Service[] = [
       "Founders, finance leads, and operations managers spending hours every week compiling reports from disconnected spreadsheets, exports, and inboxes.",
     firstDeliverable: "One automated management dashboard joining your core data sources with scheduled exception alerts.",
     timeline: "2–4 weeks",
+    shortTimeline: "2–4 weeks",
     points: [
       "Management dashboards and reporting",
       "Document and data extraction",
@@ -526,6 +523,7 @@ export const services: Service[] = [
       "Businesses outgrowing off-the-shelf tools, organisations needing customer/partner portals, and founders launching a focused digital product or MVP.",
     firstDeliverable: "Architecture plan plus a first working, testable application slice within weeks 2–3.",
     timeline: "4–12 weeks depending on scope",
+    shortTimeline: "4–12 weeks",
     points: [
       "Business management applications",
       "Web applications and platforms",
@@ -594,6 +592,7 @@ export const services: Service[] = [
       "Leadership teams, operations departments, and individual professionals who want practical, safe AI workflows rather than generic hype sessions.",
     firstDeliverable: "Role-specific AI workflow playbook, usage guidelines, and hands-on team workshop.",
     timeline: "1–2 weeks",
+    shortTimeline: "1–2 weeks",
     points: [
       "Role-specific AI training",
       "Prompt and workflow coaching",

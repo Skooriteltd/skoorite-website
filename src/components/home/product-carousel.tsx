@@ -72,7 +72,7 @@ export function ProductCarousel() {
       }}
     >
       <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Select a product">
+        <div className="flex items-center" role="tablist" aria-label="Select a product">
           {products.map((product, index) => (
             <button
               key={product.slug}
@@ -81,11 +81,15 @@ export function ProductCarousel() {
               aria-selected={active === index}
               aria-label={`Show ${product.name}`}
               onClick={() => scrollToSlide(index)}
-              className={cn(
-                "h-2.5 rounded-full transition-all",
-                active === index ? "w-8 bg-forest" : "w-2.5 bg-line hover:bg-muted",
-              )}
-            />
+              className="group flex h-11 min-w-11 items-center justify-center px-1.5"
+            >
+              <span
+                className={cn(
+                  "block h-2.5 rounded-full transition-all",
+                  active === index ? "w-8 bg-forest" : "w-2.5 bg-line group-hover:bg-muted",
+                )}
+              />
+            </button>
           ))}
         </div>
         <div className="flex items-center gap-2">
@@ -113,13 +117,14 @@ export function ProductCarousel() {
       <div
         ref={trackRef}
         tabIndex={0}
-        className="no-scrollbar relative mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+        aria-label="Products"
+        className="no-scrollbar relative mt-4 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
       >
         {products.map((product) => (
           <article
             key={product.slug}
             data-slide
-            className="flex w-[86vw] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-line bg-card sm:w-[28rem] lg:w-[32rem]"
+            className="card-shadow flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-line bg-card sm:w-[62%] lg:w-[42%]"
           >
             <Link
               to="/products/$slug"
@@ -131,7 +136,8 @@ export function ProductCarousel() {
                 alt={product.image.alt}
                 width={product.image.width}
                 height={product.image.height}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </Link>

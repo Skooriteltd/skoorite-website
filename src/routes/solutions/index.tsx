@@ -38,14 +38,15 @@ function SolutionsPage() {
                   alt={service.image.alt}
                   width={service.image.width}
                   height={service.image.height}
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </Link>
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-baseline justify-between gap-4">
                   <span className="font-display text-2xl text-brass">{service.index}</span>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-forest">{service.timeline}</span>
+                  <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-forest">{service.shortTimeline}</span>
                 </div>
                 <h2 className="mt-3 font-display text-2xl text-ink">
                   <Link to="/solutions/$slug" params={{ slug: service.slug }} className="hover:text-forest">

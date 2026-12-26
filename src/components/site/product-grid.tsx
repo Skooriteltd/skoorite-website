@@ -20,7 +20,8 @@ export function ProductGrid() {
               alt={product.image.alt}
               width={product.image.width}
               height={product.image.height}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </Link>

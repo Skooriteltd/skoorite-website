@@ -76,7 +76,7 @@ export function SiteHeader() {
               key={item.to}
               to={item.to}
               className={cn(
-                "rounded-full px-3 py-2 text-sm font-medium text-ink-soft hover:text-ink",
+                "inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-medium text-ink-soft hover:text-ink",
                 (pathname === item.to || pathname.startsWith(`${item.to}/`)) && "bg-paper-2 text-ink",
               )}
               aria-current={pathname === item.to ? "page" : undefined}
@@ -111,12 +111,13 @@ export function SiteHeader() {
                       key={item.to}
                       to={item.to}
                       onClick={() => setOpen(false)}
-                      className="rounded-xl px-3 py-3 text-lg text-ink hover:bg-paper-2"
+                      className={cn("rounded-xl px-3 py-3 text-lg text-ink hover:bg-paper-2", (pathname === item.to || pathname.startsWith(`${item.to}/`)) && "bg-paper-2 font-medium")}
+                      aria-current={pathname === item.to ? "page" : undefined}
                     >
                       {item.label}
                     </Link>
                   ))}
-                  <Link to="/faq" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-lg text-ink hover:bg-paper-2">
+                  <Link to="/faq" onClick={() => setOpen(false)} className={cn("rounded-xl px-3 py-3 text-lg text-ink hover:bg-paper-2", pathname === "/faq" && "bg-paper-2 font-medium")} aria-current={pathname === "/faq" ? "page" : undefined}>
                     FAQ
                   </Link>
                   <Link to="/contact" onClick={() => setOpen(false)} className={cn(btnSolid, "mt-4")}>
