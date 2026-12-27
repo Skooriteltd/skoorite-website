@@ -52,15 +52,10 @@ export function ConnectExpertCta({
         <p className="mt-4 max-w-xl text-lg leading-8 text-muted">{copy}</p>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <a
-            href={company.bookingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={btnSolid}
-          >
+          <Link to="/contact" search={{ tab: "book" }} className={btnSolid}>
             Book a Call
             <ArrowRight className="size-4" aria-hidden="true" />
-          </a>
+          </Link>
           <Link to="/contact" search={contactSearch} className={btnGhost}>
             Send a Brief
           </Link>
