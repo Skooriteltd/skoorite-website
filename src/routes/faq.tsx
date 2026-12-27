@@ -43,7 +43,7 @@ function FaqPage() {
               Ask us on WhatsApp
               <ArrowRight className="size-4" />
             </a>
-            <Link to="/contact" className={btnGhost}>
+            <Link to="/contact" search={{ tab: "brief" }} className={btnGhost}>
               Send a project brief
             </Link>
           </>

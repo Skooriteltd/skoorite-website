@@ -10,8 +10,8 @@ export async function deliverEnquiry(
   config: { apiKey: string; from: string },
   send: typeof fetch = fetch,
 ): Promise<EnquiryResult> {
-  const serviceLabel = formatEnquiryServiceLabel(data.need);
   const product = products.find((item) => item.slug === data.product)?.name;
+  const serviceLabel = data.need ? formatEnquiryServiceLabel(data.need) : (product ?? formatEnquiryServiceLabel(data.need));
   const text = [
     `Service: ${serviceLabel}`,
     `Name: ${data.name}`,

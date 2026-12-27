@@ -77,3 +77,17 @@ test("child-service enquiries are accepted and labelled with their category", as
   assert.equal(body.subject, `[${label}] New website enquiry from ${valid.name}`);
   assert.ok(body.text.startsWith(`Service: ${label}`));
 });
+
+test("product-only enquiries without a service are accepted and labelled with the product", async () => {
+  const productOnly = { ...valid, need: "", product: "schoolplex" };
+  assert.equal(enquirySchema.safeParse(productOnly).success, true);
+  let sent: RequestInit | undefined;
+  const send: typeof fetch = async (_url, options) => {
+    sent = options;
+    return new Response(JSON.stringify({ id: "mock-id" }), { status: 200 });
+  };
+  await deliverEnquiry(productOnly, { apiKey: "test-key", from: "Skoorite <test@example.com>" }, send);
+  const body = JSON.parse(String(sent?.body));
+  assert.equal(body.subject, `[Schoolplex] New website enquiry from ${valid.name}`);
+  assert.match(body.text, /Product: Schoolplex/);
+});

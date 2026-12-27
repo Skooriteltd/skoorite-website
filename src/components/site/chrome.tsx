@@ -322,6 +322,12 @@ export function NotFound() {
         <Link to="/" className={btnSolid}>
           Back to the homepage
         </Link>
+        <Link to="/solutions" className={btnGhost}>
+          Explore solutions
+        </Link>
+        <Link to="/contact" className={btnGhost}>
+          Contact us
+        </Link>
         <a
           href={whatsappHref}
           target="_blank"

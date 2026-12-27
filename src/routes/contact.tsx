@@ -7,13 +7,15 @@ import { btnGhost, btnSolid } from "@/components/site/buttons";
 import { pageMeta } from "@/lib/seo";
 import { submitEnquiry } from "@/lib/submit-enquiry";
 
-type Search = { service?: string; need?: string; product?: string };
+type ContactTab = "book" | "brief";
+type Search = { service?: string; need?: string; product?: string; tab?: ContactTab };
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): Search => ({
     service: typeof search.service === "string" ? search.service : undefined,
     need: typeof search.need === "string" ? search.need : undefined,
     product: typeof search.product === "string" ? search.product : undefined,
+    tab: search.tab === "book" || search.tab === "brief" ? search.tab : undefined,
   }),
   head: () =>
     pageMeta(
@@ -31,8 +33,6 @@ type Fields = {
   need: string;
   message: string;
 };
-
-type ContactTab = "book" | "brief";
 
 const contactTabs = [
   { id: "book", label: "Book a 30-Minute Call", shortLabel: "Book a Call", icon: CalendarDays },
@@ -53,7 +53,7 @@ function isValidNeed(value?: string): value is string {
 function ContactPage() {
   const search = Route.useSearch();
   const initialService = search.service ?? search.need;
-  return <ContactContent key={`${initialService ?? ""}:${search.product ?? ""}`} search={search} />;
+  return <ContactContent key={`${initialService ?? ""}:${search.product ?? ""}:${search.tab ?? ""}`} search={search} />;
 }
 
 function ContactContent({ search }: { search: Search }) {
@@ -74,9 +74,10 @@ function ContactContent({ search }: { search: Search }) {
   const [serverError, setServerError] = useState("");
   const [website, setWebsite] = useState("");
   const requestId = useRef<string | null>(null);
-  // Deep links that pre-select a service or product open straight on the brief form.
+  // Explicit ?tab= wins; otherwise deep links that pre-select a service or product open straight on the brief form.
   const arrivedWithContext = Boolean(search.service ?? search.need ?? search.product);
-  const [activeTab, setActiveTab] = useState<ContactTab>(arrivedWithContext ? "brief" : "book");
+  const initialTab: ContactTab = search.tab ?? (arrivedWithContext ? "brief" : "book");
+  const [activeTab, setActiveTab] = useState<ContactTab>(initialTab);
   const [calendarLoaded, setCalendarLoaded] = useState(false);
 
   useEffect(() => {
@@ -96,7 +97,7 @@ function ContactContent({ search }: { search: Search }) {
     const next = { ...emptyErrors };
     if (fields.name.trim().length < 2) next.name = "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) next.email = "Please enter a valid email address.";
-    if (!isValidNeed(fields.need)) next.need = "Please choose the service that best fits your enquiry.";
+    if (!product && !isValidNeed(fields.need)) next.need = "Please choose the service that best fits your enquiry.";
     if (fields.message.trim().length < 10) next.message = "Please add a short description of what you need (at least 10 characters).";
     setErrors(next);
     return !next.name && !next.email && !next.need && !next.message;
@@ -128,9 +129,10 @@ function ContactContent({ search }: { search: Search }) {
     }
   }
 
+  const enquiryTopicLabel = selectedServiceLabel || product?.name || "";
   const fallbackWhatsapp = whatsappLink(
-    selectedServiceLabel
-      ? `Hello Skoorite. I would like to discuss ${selectedServiceLabel}.${fields.message.trim() ? ` ${fields.message.trim()}` : ""}`
+    enquiryTopicLabel
+      ? `Hello Skoorite. I would like to discuss ${enquiryTopicLabel}.${fields.message.trim() ? ` ${fields.message.trim()}` : ""}`
       : undefined,
   );
 
@@ -211,7 +213,7 @@ function ContactContent({ search }: { search: Search }) {
                 src={`${company.bookingUrl}?embed=true&layout=month_view`}
                 title="Book a 30-minute call with Skoorite on Cal.com"
                 loading="lazy"
-                className="block h-[46rem] w-full border-0 bg-card sm:h-[42rem] lg:h-[40rem]"
+                className="block h-[56rem] w-full border-0 bg-card sm:h-[44rem] lg:h-[42rem]"
               />
             ) : (
               <div className="flex h-[20rem] items-center justify-center text-sm text-muted">Loading calendar…</div>
@@ -235,7 +237,7 @@ function ContactContent({ search }: { search: Search }) {
                   <p className="kicker mt-5 text-forest">Enquiry received</p>
                   <h2 className="display-md mt-2 text-ink">Thank you, {fields.name.trim()}.</h2>
                   <p className="mt-3 max-w-lg text-muted">
-                    Your brief{selectedServiceLabel ? ` for ${selectedServiceLabel}` : ""} has been sent to our team. We
+                    Your brief{enquiryTopicLabel ? ` for ${enquiryTopicLabel}` : ""} has been sent to our team. We
                     reply within one working day.
                   </p>
                   <div className="mt-8 flex flex-wrap gap-3">
@@ -324,7 +326,7 @@ function ContactContent({ search }: { search: Search }) {
                         />
                       </Field>
 
-                      <Field label="Service" htmlFor="service" error={errors.need}>
+                      <Field label="Service" htmlFor="service" optional={Boolean(product)} error={errors.need}>
                         <div className="relative">
                           <select
                             id="service"
