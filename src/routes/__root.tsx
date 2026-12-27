@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { WhatsAppWidget } from "@/components/site/whatsapp-widget";
 import { NotFound, SiteShell } from "@/components/site/chrome";
 import appCss from "../styles.css?url";
 
@@ -49,6 +50,7 @@ function RootComponent() {
           <SiteShell>
             <Outlet />
           </SiteShell>
+          <WhatsAppWidget />
         </AuthProvider>
         <Scripts />
       </body>

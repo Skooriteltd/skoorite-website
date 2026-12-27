@@ -61,7 +61,7 @@ export const clientReferences: ClientReference[] = [
       src: "/images/clients/hanson-dredging.webp",
       width: 493,
       height: 700,
-      className: "h-[6.75rem] w-auto sm:h-[7.25rem]",
+      className: "h-[9.5rem] w-auto sm:h-[11rem] lg:h-[12.5rem]",
     },
   },
   {
@@ -74,7 +74,7 @@ export const clientReferences: ClientReference[] = [
       src: "/images/clients/earlypick-global.webp",
       width: 372,
       height: 133,
-      className: "h-auto w-[10.5rem] sm:w-[11.5rem]",
+      className: "h-auto w-[13.5rem] sm:w-[15rem]",
     },
   },
   {
@@ -87,7 +87,7 @@ export const clientReferences: ClientReference[] = [
       src: "/images/clients/teams-engineering.webp",
       width: 824,
       height: 289,
-      className: "h-auto w-[12rem] sm:w-[13rem]",
+      className: "h-auto w-[15rem] sm:w-[17rem]",
     },
   },
   {
@@ -100,7 +100,7 @@ export const clientReferences: ClientReference[] = [
       src: "/images/clients/aedel-global.webp",
       width: 900,
       height: 299,
-      className: "h-auto w-[12rem] sm:w-[13rem]",
+      className: "h-auto w-[15rem] sm:w-[17rem]",
     },
   },
   {
@@ -113,7 +113,7 @@ export const clientReferences: ClientReference[] = [
       src: "/images/clients/amofaks-foundation.webp",
       width: 266,
       height: 77,
-      className: "h-auto w-[9.5rem] sm:w-[10.5rem]",
+      className: "h-auto w-[13rem] sm:w-[14.5rem]",
     },
   },
 ];

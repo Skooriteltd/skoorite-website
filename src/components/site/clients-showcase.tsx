@@ -111,7 +111,7 @@ export function ClientsShowcase({ showAboutLink = true, className }: ClientsShow
   };
 
   const arrowClass =
-    "hidden size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink shadow-[0_8px_20px_-14px_rgb(26_16_34_/_0.45)] transition-all hover:border-forest/40 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-default disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink md:inline-flex";
+    "hidden size-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink shadow-[0_8px_20px_-14px_rgb(26_16_34_/_0.45)] transition-all hover:border-forest/40 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-default disabled:opacity-35 disabled:hover:border-line disabled:hover:text-ink lg:inline-flex";
 
   return (
     <section
@@ -182,34 +182,26 @@ export function ClientsShowcase({ showAboutLink = true, className }: ClientsShow
               <div
                 key={client.url}
                 data-client-slide
-                className="flex w-[80%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2.15)] lg:w-[calc((100%-2.5rem)/3.35)]"
+                className="flex w-[84%] shrink-0 snap-start sm:w-[calc((100%-1.25rem)/1.7)] lg:w-[calc((100%-2.5rem)/2.6)]"
               >
                 <a
                   href={client.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${client.name} — ${client.sector} (opens the client website in a new tab)`}
-                  className="group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_22px_44px_-28px_rgb(51_0_103_/_0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                  title={client.name}
+                  className="group flex h-52 w-full items-center justify-center overflow-hidden rounded-2xl border border-line bg-card px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-[0_22px_44px_-28px_rgb(51_0_103_/_0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:h-60 sm:px-6 lg:h-[17rem]"
                 >
-                  <div className="flex h-44 items-center justify-center px-7 sm:h-48">
-                    <img
-                      src={client.logo.src}
-                      alt={`${client.name} logo`}
-                      width={client.logo.width}
-                      height={client.logo.height}
-                      loading="lazy"
-                      decoding="async"
-                      className={cn("max-w-full object-contain", client.logo.className)}
-                    />
-                  </div>
-                  <div className="mt-auto px-6 pb-6 text-center">
-                    <p className="text-[0.95rem] font-semibold leading-snug text-ink">
-                      {client.name}
-                    </p>
-                    <p className="mt-1.5 text-xs font-medium uppercase tracking-[0.12em] text-muted">
-                      {client.sector}
-                    </p>
-                  </div>
+                  {/* The logo itself carries the client name, so no caption is repeated below it. */}
+                  <img
+                    src={client.logo.src}
+                    alt={`${client.name} logo`}
+                    width={client.logo.width}
+                    height={client.logo.height}
+                    loading="lazy"
+                    decoding="async"
+                    className={cn("max-h-full max-w-full object-contain", client.logo.className)}
+                  />
                 </a>
               </div>
             ))}
@@ -226,7 +218,7 @@ export function ClientsShowcase({ showAboutLink = true, className }: ClientsShow
           </button>
         </div>
 
-        <div className="mt-6 flex items-center justify-center gap-3 md:hidden">
+        <div className="mt-6 flex items-center justify-center gap-3 pr-14 lg:hidden">
           <button
             type="button"
             onClick={() => step(-1)}
@@ -247,7 +239,7 @@ export function ClientsShowcase({ showAboutLink = true, className }: ClientsShow
             <ChevronRight className="size-5" aria-hidden />
           </button>
         </div>
-        <div className="mt-6 hidden justify-center md:flex">
+        <div className="mt-6 hidden justify-center lg:flex">
           <ClientIndicators active={active} onSelect={scrollToIndex} />
         </div>
       </div>
