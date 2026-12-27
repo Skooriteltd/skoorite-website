@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { products, services } from "../data/content.ts";
+import { getServiceOrChild, products } from "../data/content.ts";
 
 const hasControl = (value: string, allowLineBreaks = false) =>
   [...value].some((char) => {
@@ -19,7 +19,7 @@ export const enquirySchema = z.object({
         value === "" ||
         value === "unsure" ||
         value === "individual-automation" ||
-        services.some((item) => item.slug === value),
+        Boolean(getServiceOrChild(value)),
     ),
   product: z.string().refine((value) => value === "" || products.some((item) => item.slug === value)),
   message: z.string().trim().min(1).max(5000).refine((value) => !hasControl(value, true)),

@@ -58,6 +58,21 @@ export function ServiceCard({
           </Link>
         </Heading>
         <p className="mt-3 text-[0.95rem] leading-7 text-muted">{service.summary}</p>
+        {service.children.length ? (
+          <div className="mt-5">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted/80">Includes</p>
+            <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={`Services within ${service.title}`}>
+              {service.children.map((child) => (
+                <li
+                  key={child.slug}
+                  className="rounded-full bg-paper-2/80 px-2.5 py-1 text-xs leading-5 text-ink/75"
+                >
+                  {child.shortLabel}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
         <div className="mt-auto flex items-center justify-between gap-3 pt-6">
           <Link
             to="/solutions/$slug"

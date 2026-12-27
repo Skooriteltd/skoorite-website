@@ -1,3 +1,7 @@
+import { childServicesByCategory, type ChildService } from "./child-services.ts";
+
+export type { ChildService };
+
 export const company = {
   legal: "Skoorite Limited",
   name: "Skoorite",
@@ -214,6 +218,8 @@ export type ServiceFaq = {
 
 export type Service = {
   slug: string;
+  /** Specific solutions offered inside this service category. */
+  children: ChildService[];
   index: string;
   nav: string;
   title: string;
@@ -237,7 +243,7 @@ export type Service = {
   faqs: ServiceFaq[];
 };
 
-export const services: Service[] = [
+const serviceCategories: Omit<Service, "children">[] = [
   {
     slug: "business-automation",
     cardImage: {
@@ -692,8 +698,61 @@ export const services: Service[] = [
   },
 ];
 
+export const services: Service[] = serviceCategories.map((service) => ({
+  ...service,
+  children: childServicesByCategory[service.slug] ?? [],
+}));
+
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
+}
+
+export type ChildServiceMatch = {
+  category: Service;
+  child: ChildService;
+};
+
+/** Look up a child service, requiring it to belong to the given category. */
+export function getChildService(categorySlug: string, childSlug: string): ChildServiceMatch | undefined {
+  const category = getService(categorySlug);
+  const child = category?.children.find((item) => item.slug === childSlug);
+  return category && child ? { category, child } : undefined;
+}
+
+/** Find a child service by its globally unique slug, with its parent category. */
+export function findChildService(childSlug: string): ChildServiceMatch | undefined {
+  for (const category of services) {
+    const child = category.children.find((item) => item.slug === childSlug);
+    if (child) return { category, child };
+  }
+  return undefined;
+}
+
+export function getAllChildServices(): ChildServiceMatch[] {
+  return services.flatMap((category) => category.children.map((child) => ({ category, child })));
+}
+
+export type ServiceOrChild =
+  | { kind: "category"; category: Service }
+  | ({ kind: "child" } & ChildServiceMatch);
+
+/** Resolve either a category slug or a child-service slug. */
+export function getServiceOrChild(slug: string): ServiceOrChild | undefined {
+  const category = getService(slug);
+  if (category) return { kind: "category", category };
+  const match = findChildService(slug);
+  return match ? { kind: "child", ...match } : undefined;
+}
+
+/** Human-readable label for an enquiry service value (category or child slug). */
+export function enquiryServiceLabel(value: string): string | undefined {
+  if (value === "individual-automation") return "Individual / Personal Automation Build";
+  if (value === "unsure") return "General enquiry / Not sure yet";
+  const match = getServiceOrChild(value);
+  if (!match) return undefined;
+  return match.kind === "category"
+    ? match.category.title
+    : `${match.category.title} — ${match.child.title}`;
 }
 
 export type Product = {

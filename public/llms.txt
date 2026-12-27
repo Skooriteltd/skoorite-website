@@ -14,12 +14,61 @@
 
 ## Services
 
-- Business Process Automation (https://www.skoorite.com/solutions/business-automation): Approvals, onboarding, document generation, invoice reconciliation, and reporting workflows.
-- AI Solutions & Agent Development (https://www.skoorite.com/solutions/ai-solutions): Scoped AI agents, document extraction, internal knowledge assistants, and human-in-the-loop workflows.
-- Customer & Revenue Automation (https://www.skoorite.com/solutions/customer-revenue): Unified WhatsApp, web, and email enquiry routing, lead assignment, booking reminders, and follow-up.
-- Data & Business Intelligence (https://www.skoorite.com/solutions/data-intelligence): Joining disconnected operational sources into management dashboards and exception alerts.
-- Custom Software & Product Engineering (https://www.skoorite.com/solutions/product-engineering): Web applications, internal tools, customer portals, APIs, and product MVPs.
-- AI Adoption & Digital Transformation (https://www.skoorite.com/solutions/ai-adoption): Role-specific AI workshops, usage policies, and workflow coaching for teams and individuals.
+Skoorite organises its work into six service categories, each with four specific child services.
+
+### Business Process Automation (https://www.skoorite.com/solutions/business-automation)
+
+Reduce repetitive work and connect processes, approvals and the information teams rely on.
+
+- Workflow & Approval Automation (https://www.skoorite.com/solutions/business-automation/workflow-approval-automation): Structured request forms, automatic routing to the right approver, and reminders or escalation when a decision is overdue.
+- Finance, Invoicing & Reconciliation Automation (https://www.skoorite.com/solutions/business-automation/finance-invoicing-reconciliation): Invoices generated and sent on schedule, payments matched against bank records, and only genuine mismatches flagged for review.
+- Document Processing & ERP Integration (https://www.skoorite.com/solutions/business-automation/document-processing-erp): Incoming documents captured, classified, and entered into your ERP or accounting system without repeated manual keying.
+- Back-Office & Systems Integration (https://www.skoorite.com/solutions/business-automation/back-office-systems-integration): Connect the spreadsheets, email, accounting, HR, and operations tools your back office already uses so data moves between them automatically.
+
+### AI Solutions & Agent Development (https://www.skoorite.com/solutions/ai-solutions)
+
+Deploy intelligent assistants, AI-enabled workflows and purpose-built agents that perform defined business tasks.
+
+- Custom AI Agents & Autonomous Workflows (https://www.skoorite.com/solutions/ai-solutions/custom-ai-agents): AI agents scoped to a defined business task, working through multi-step processes and handing over to a person when judgement is needed.
+- Internal Knowledge Assistants & Document Search (https://www.skoorite.com/solutions/ai-solutions/internal-knowledge-assistants): A searchable assistant that answers staff questions from your own policies, manuals, contracts, and procedures, with citations to the source.
+- AI Document Extraction & Triage (https://www.skoorite.com/solutions/ai-solutions/ai-document-extraction-triage): AI reads unstructured emails, forms, and attachments, extracts the key details, and routes each item to the right team or queue.
+- WhatsApp & Multi-Channel AI Assistants (https://www.skoorite.com/solutions/ai-solutions/whatsapp-multichannel-ai): AI assistants on WhatsApp, web chat, and social channels that answer common questions, collect details, and pass conversations to staff when needed.
+
+### Customer & Revenue Automation (https://www.skoorite.com/solutions/customer-revenue)
+
+Improve lead handling, customer communication, WhatsApp engagement, follow-ups and service delivery.
+
+- CRM Setup, Migration & Automation (https://www.skoorite.com/solutions/customer-revenue/crm-setup-automation): A CRM configured around how you actually sell and serve clients, with clean migrated data and automated updates that keep records current.
+- Lead Capture, Routing & Follow-Up Systems (https://www.skoorite.com/solutions/customer-revenue/lead-capture-routing): Enquiries from WhatsApp, web forms, email, and social channels captured in one place, assigned to the right person, and followed up on time.
+- Customer Support & Ticketing Automation (https://www.skoorite.com/solutions/customer-revenue/customer-support-ticketing): Support requests turned into tracked tickets, prioritised and assigned automatically, with updates sent to customers as issues progress.
+- Client Onboarding & Quote-to-Cash Pipelines (https://www.skoorite.com/solutions/customer-revenue/onboarding-quote-to-cash): Quotes, approvals, contracts, onboarding steps, and invoicing joined into one pipeline that moves each new client forward without manual chasing.
+
+### Data & Business Intelligence (https://www.skoorite.com/solutions/data-intelligence)
+
+Transform documents, operational records and disconnected data into useful business information.
+
+- Executive KPI & Operations Dashboards (https://www.skoorite.com/solutions/data-intelligence/executive-kpi-dashboards): Live dashboards that bring the key performance and operations figures leadership needs into one clear, regularly refreshed view.
+- Automated Financial & Management Reporting (https://www.skoorite.com/solutions/data-intelligence/automated-management-reporting): Weekly and monthly financial and management reports generated and distributed automatically from your accounting and operational data.
+- Data Pipelines & System Consolidation (https://www.skoorite.com/solutions/data-intelligence/data-pipelines-consolidation): Automated pipelines that collect, clean, and combine data from spreadsheets, databases, and business applications into one reliable source.
+- Commercial & Operational Analytics (https://www.skoorite.com/solutions/data-intelligence/commercial-operational-analytics): Analysis of sales, margins, costs, and operational performance that shows where revenue is earned, where money is lost, and what to change.
+
+### Custom Software & Product Engineering (https://www.skoorite.com/solutions/product-engineering)
+
+Design, develop, integrate and modernise business applications, digital products and industry platforms.
+
+- Web Application Development (https://www.skoorite.com/solutions/product-engineering/web-application-development): Custom web applications, portals, and platforms designed around your workflow, accessible securely from any browser.
+- Mobile App Development (iOS & Android) (https://www.skoorite.com/solutions/product-engineering/mobile-app-development): Native and cross-platform mobile apps for iOS and Android, built for field teams, customers, and staff who work away from a desk.
+- Desktop & Internal Operations Software (https://www.skoorite.com/solutions/product-engineering/desktop-internal-software): Desktop applications and internal operations tools for teams that need fast, reliable software on office or site machines, including offline environments.
+- API Development & Third-Party Integrations (https://www.skoorite.com/solutions/product-engineering/api-third-party-integrations): Secure APIs and integrations that connect your software with payment providers, ERPs, CRMs, messaging platforms, and partner systems.
+
+### AI Adoption & Digital Transformation (https://www.skoorite.com/solutions/ai-adoption)
+
+Equip technical and non-technical teams with the skills, tools and support to adopt technology successfully.
+
+- Automation Audits & Systems Roadmaps (https://www.skoorite.com/solutions/ai-adoption/automation-audits-roadmaps): A structured review of your processes and systems that identifies where automation will save the most time and sets out a prioritised roadmap.
+- Practical Team AI Training & Enablement (https://www.skoorite.com/solutions/ai-adoption/team-ai-training-enablement): Hands-on training that helps staff use AI tools confidently and safely in their daily work, built around your real documents and tasks.
+- AI Governance, Security & Usage Policies (https://www.skoorite.com/solutions/ai-adoption/ai-governance-security-policies): Clear AI usage policies, data-handling rules, and review controls that let staff use AI confidently without exposing sensitive information.
+- Fractional Automation & Systems Advisory (https://www.skoorite.com/solutions/ai-adoption/fractional-automation-advisory): Ongoing senior automation and systems guidance on a part-time basis, helping leadership plan, prioritise, and oversee technology decisions.
 
 ## Products
 

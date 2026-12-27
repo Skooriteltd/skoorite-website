@@ -1,7 +1,20 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { clientReferences, company, heroVisual, phoneTel, products, services, whatsappHref } from "./content.ts";
+import {
+  clientReferences,
+  company,
+  enquiryServiceLabel,
+  findChildService,
+  getAllChildServices,
+  getChildService,
+  getServiceOrChild,
+  heroVisual,
+  phoneTel,
+  products,
+  services,
+  whatsappHref,
+} from "./content.ts";
 
 test("sitemap contains the canonical URL for every published service, product, and legal page", () => {
   const xml = readFileSync(new URL("../../public/sitemap.xml", import.meta.url), "utf8");
@@ -10,6 +23,7 @@ test("sitemap contains the canonical URL for every published service, product, a
     "/",
     "/solutions",
     ...services.map((item) => `/solutions/${item.slug}`),
+    ...getAllChildServices().map(({ category, child }) => `/solutions/${category.slug}/${child.slug}`),
     "/products",
     ...products.map((item) => `/products/${item.slug}`),
     "/approach",
@@ -61,4 +75,45 @@ test("uses only 2348144676666 as the site telephone number", () => {
   assert.equal(company.phoneRaw, "2348144676666");
   assert.equal(phoneTel(), "tel:+2348144676666");
   assert.ok(whatsappHref.startsWith("https://wa.me/2348144676666"));
+});
+
+test("each of the six categories has four complete child services with unique slugs", () => {
+  assert.equal(services.length, 6);
+  const all = getAllChildServices();
+  assert.equal(all.length, 24);
+  for (const service of services) assert.equal(service.children.length, 4, service.slug);
+  const slugs = all.map(({ child }) => child.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "child slugs must be globally unique");
+  for (const category of services) assert.ok(!slugs.includes(category.slug), "child slug must not collide with a category");
+  for (const { category, child } of all) {
+    assert.match(child.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    for (const key of ["title", "shortLabel", "summary", "problem", "outcome", "idealFor", "timeline", "deliveryMode", "seoTitle", "seoDescription"] as const) {
+      assert.ok(child[key].trim().length > 0, `${child.slug} missing ${key}`);
+    }
+    assert.ok(child.shortLabel.split(/\s+/).length <= 3, `${child.slug} shortLabel too long`);
+    assert.ok(child.deliverables.length >= 3 && child.deliverables.length <= 4, `${child.slug} deliverables`);
+    assert.deepEqual(getChildService(category.slug, child.slug)?.child, child);
+  }
+  assert.equal(new Set(all.map(({ child }) => child.seoTitle)).size, 24);
+  assert.equal(new Set(all.map(({ child }) => child.seoDescription)).size, 24);
+});
+
+test("child service lookups respect the parent category", () => {
+  assert.equal(getChildService("business-automation", "mobile-app-development"), undefined);
+  assert.equal(findChildService("mobile-app-development")?.category.slug, "product-engineering");
+  assert.equal(getServiceOrChild("product-engineering")?.kind, "category");
+  assert.equal(getServiceOrChild("mobile-app-development")?.kind, "child");
+  assert.equal(getServiceOrChild("unknown"), undefined);
+  assert.equal(
+    enquiryServiceLabel("mobile-app-development"),
+    "Custom Software & Product Engineering — Mobile App Development (iOS & Android)",
+  );
+  assert.equal(enquiryServiceLabel("business-automation"), "Business Process Automation");
+});
+
+test("llms.txt lists every child service with its URL", () => {
+  const txt = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
+  for (const { category, child } of getAllChildServices()) {
+    assert.ok(txt.includes(`https://www.skoorite.com/solutions/${category.slug}/${child.slug}`), child.slug);
+  }
 });

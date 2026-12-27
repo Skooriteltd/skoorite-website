@@ -139,8 +139,58 @@ function ServicePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8" aria-labelledby="category-solutions">
+        <div className="max-w-2xl">
+          <p className="kicker text-forest">Specific solutions</p>
+          <h2 id="category-solutions" className="display-md mt-3 text-ink">
+            What falls under {service.title}
+          </h2>
+          <p className="mt-3 text-base leading-7 text-muted">
+            Four focused solutions within this category. Open any one for details, or enquire directly.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {service.children.map((child) => (
+            <article
+              key={child.slug}
+              className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-forest/30 sm:p-7"
+            >
+              <h3 className="font-display text-xl leading-snug text-ink">
+                <Link
+                  to="/solutions/$slug/$childSlug"
+                  params={{ slug: service.slug, childSlug: child.slug }}
+                  className="transition-colors hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  {child.title}
+                </Link>
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{child.summary}</p>
+              <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                <Link
+                  to="/solutions/$slug/$childSlug"
+                  params={{ slug: service.slug, childSlug: child.slug }}
+                  aria-label={`Explore ${child.title}`}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  Explore service
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/contact"
+                  search={{ service: child.slug }}
+                  aria-label={`Enquire about ${child.title}`}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-forest/25 px-4 text-sm font-semibold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  Enquire
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="kicker text-forest">How it works in practice</p>
             <h2 className="display-md mt-3 text-ink">What changes when this is built properly.</h2>
