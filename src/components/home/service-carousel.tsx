@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { services } from "@/data/content";
+import { ServiceCard } from "@/components/site/service-card";
 import { cn } from "@/lib/cn";
 
 export function ServiceCarousel() {
@@ -64,7 +65,8 @@ export function ServiceCarousel() {
     const slide = slides[clamped];
     if (!slide) return;
     const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    const target = clamped === slides.length - 1 ? maxScroll : Math.min(slide.offsetLeft, maxScroll);
+    const target =
+      clamped === slides.length - 1 ? maxScroll : Math.min(slide.offsetLeft, maxScroll);
     el.scrollTo({ left: target, behavior: "smooth" });
     setActive(clamped);
   };
@@ -80,7 +82,26 @@ export function ServiceCarousel() {
         if (e.key === "ArrowLeft") scrollToIndex(active - 1);
       }}
     >
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div
+        ref={trackRef}
+        tabIndex={0}
+        className="no-scrollbar relative flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-bright"
+      >
+        {services.map((service, idx) => (
+          <div
+            key={service.slug}
+            data-service-slide
+            className="flex w-[86%] shrink-0 snap-start sm:w-[62%] lg:w-[calc((100%-2.5rem)/2.35)]"
+          >
+            <ServiceCard
+              service={service}
+              imageLoading={idx < 3 ? "eager" : "lazy"}
+              className="w-full"
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-7 flex items-center justify-between gap-4">
         <div className="flex items-center" role="tablist" aria-label="Select a service">
           {services.map((service, idx) => (
             <button
@@ -90,7 +111,7 @@ export function ServiceCarousel() {
               aria-selected={active === idx}
               aria-label={`Show ${service.title}`}
               onClick={() => scrollToIndex(idx)}
-              className="group inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-bright"
+              className="group inline-flex min-h-11 min-w-9 items-center justify-center rounded-full sm:min-w-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-bright"
             >
               <span
                 className={cn(
@@ -123,62 +144,6 @@ export function ServiceCarousel() {
             <ArrowRight className="size-4" />
           </button>
         </div>
-      </div>
-
-      <div
-        ref={trackRef}
-        tabIndex={0}
-        className="no-scrollbar relative flex snap-x snap-mandatory gap-5 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-bright"
-      >
-        {services.map((service) => (
-          <article
-            key={service.slug}
-            data-service-slide
-            className="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-paper/10 bg-card text-ink sm:w-[70%] lg:w-[43%]"
-          >
-            <Link
-              to="/solutions/$slug"
-              params={{ slug: service.slug }}
-              className="group block aspect-[16/10] overflow-hidden bg-ink"
-            >
-              <img
-                src={service.image.src}
-                alt={service.image.alt}
-                width={service.image.width}
-                height={service.image.height}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-            </Link>
-            <div className="flex flex-1 flex-col p-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-display text-2xl text-brass">{service.index}</span>
-                <span className="whitespace-nowrap rounded-full bg-paper-2 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-forest">
-                  {service.shortTimeline}
-                </span>
-              </div>
-              <h3 className="mt-3 font-display text-2xl leading-snug text-ink">
-                <Link
-                  to="/solutions/$slug"
-                  params={{ slug: service.slug }}
-                  className="hover:text-forest"
-                >
-                  {service.title}
-                </Link>
-              </h3>
-              <p className="mt-2.5 flex-1 text-sm leading-6 text-muted">{service.summary}</p>
-              <Link
-                to="/solutions/$slug"
-                params={{ slug: service.slug }}
-                className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest hover:underline"
-              >
-                Explore {service.nav.toLowerCase()}
-                <ArrowRight className="size-4" />
-              </Link>
-            </div>
-          </article>
-        ))}
       </div>
     </div>
   );

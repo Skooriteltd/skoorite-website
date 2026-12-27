@@ -1,12 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
-import {
-  clientReferences,
-  company,
-  heroVisual,
-  phoneTel,
-  whatsappHref,
-} from "@/data/content";
+import { clientReferences, company, heroVisual, phoneTel, whatsappHref } from "@/data/content";
 import { ProductCarousel } from "@/components/home/product-carousel";
 import { ServiceCarousel } from "@/components/home/service-carousel";
 import { btnGhost, btnSolid } from "@/components/site/buttons";
@@ -23,18 +17,16 @@ export function HomePage() {
               Cut the manual work{" "}
               <span className="mt-1 block italic text-forest">that slows your business down.</span>
             </h1>
-            <p className="rise mt-5 max-w-xl text-lg text-ink-soft" style={{ animationDelay: "160ms" }}>
-              Skoorite designs and builds workflow automation, practical AI, and custom software for businesses and
-              individuals in Lagos and beyond. Start with one process that costs you time, fix it, and hand it over so
-              you can run it.
+            <p
+              className="rise mt-5 max-w-xl text-lg text-ink-soft"
+              style={{ animationDelay: "160ms" }}
+            >
+              Skoorite designs and builds workflow automation, practical AI, and custom software for
+              businesses and individuals in Lagos and beyond. Start with one process that costs you
+              time, fix it, and hand it over so you can run it.
             </p>
             <div className="rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "220ms" }}>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={btnSolid}
-              >
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={btnSolid}>
                 Discuss your project
                 <ArrowRight className="size-4" />
               </a>
@@ -64,17 +56,17 @@ export function HomePage() {
 
       <section id="services" className="bg-ink text-paper">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="kicker text-brass-bright">What we build</p>
-              <h2 className="display-lg mt-4 max-w-xl">Services built around real operational bottlenecks.</h2>
-            </div>
-            <p className="max-w-sm text-sm text-paper/75">
-              Browse our six core services. Open any card for workflows, deliverables, and typical timelines.
+          <div className="mx-auto max-w-5xl text-center">
+            <h2 className="display-lg text-balance lg:whitespace-nowrap lg:text-[2.75rem] xl:text-[3.15rem]">
+              Services built around real operational bottlenecks.
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-balance text-center text-base leading-7 text-paper/75 sm:text-lg">
+              Browse our six core services. Open any card for workflows, deliverables, and typical
+              timelines.
             </p>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-12">
             <ServiceCarousel />
           </div>
 
@@ -102,14 +94,16 @@ export function HomePage() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="kicker text-forest">Products</p>
-              <h2 className="display-lg mt-4 max-w-xl text-ink">Focused software for specific industries.</h2>
+              <h2 className="display-lg mt-4 max-w-xl text-ink">
+                Focused software for specific industries.
+              </h2>
             </div>
             <p className="max-w-sm text-sm text-muted">
-              Swipe through our four software platforms for schools, trucking carriers, trade businesses, and dynamic QR
-              operations.
+              Swipe through our four software platforms for schools, trucking carriers, trade
+              businesses, and dynamic QR operations.
             </p>
           </div>
-          <div className="mt-10">
+          <div className="mt-12">
             <ProductCarousel />
           </div>
           <div className="mt-8">
@@ -144,7 +138,9 @@ export function HomePage() {
               >
                 <div className="lg:col-span-4">
                   <h3 className="font-display text-xl text-ink">{client.name}</h3>
-                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brass">{client.sector}</p>
+                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brass">
+                    {client.sector}
+                  </p>
                 </div>
                 <p className="text-sm leading-6 text-muted lg:col-span-5">{client.summary}</p>
                 <div className="lg:col-span-3 lg:text-right">
@@ -172,8 +168,8 @@ export function HomePage() {
                 <p className="kicker text-forest">Start with one workflow</p>
                 <h2 className="display-lg mt-4 text-ink">Ready to remove the bottlenecks?</h2>
                 <p className="mt-4 max-w-xl text-lg text-muted">
-                  Tell us which manual process is slowing your team or personal workflow down. We will map the simplest
-                  practical fix and send a clear scope.
+                  Tell us which manual process is slowing your team or personal workflow down. We
+                  will map the simplest practical fix and send a clear scope.
                 </p>
               </div>
               <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">

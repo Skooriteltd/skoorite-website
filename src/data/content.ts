@@ -217,7 +217,10 @@ export type Service = {
   index: string;
   nav: string;
   title: string;
+  /** Process / architecture diagram shown on the service detail page. */
   image: MediaAsset;
+  /** Editorial photograph used on service cards (homepage carousel and /solutions). */
+  cardImage: MediaAsset;
   headline: string;
   summary: string;
   lede: string;
@@ -237,6 +240,12 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "business-automation",
+    cardImage: {
+      src: "/images/service-photo-business-automation.webp",
+      alt: "Operations lead reviewing a streamlined dispatch schedule on a wide monitor in a bright, glass-walled coordination office",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-business-automation.svg",
       alt: "Workflow automation engine diagram showing automated invoice intake, rule checks, manager approval, and accounting ledger sync",
@@ -308,6 +317,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-solutions",
+    cardImage: {
+      src: "/images/service-photo-ai-solutions.webp",
+      alt: "Software engineer working at a laptop in a calm, minimalist studio lit by natural side light",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-ai-solutions.svg",
       alt: "AI agent workspace illustrating PDF document extraction, confidence scoring, structured JSON output, and human-in-the-loop approval",
@@ -377,6 +392,12 @@ export const services: Service[] = [
   },
   {
     slug: "customer-revenue",
+    cardImage: {
+      src: "/images/service-photo-customer-revenue.webp",
+      alt: "Client advisor and colleague in a strategy conversation across a sunlit glass conference table with laptops and notebooks",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-customer-revenue.svg",
       alt: "Customer and revenue operations interface unifying WhatsApp, web form, and email enquiries into a tracked follow-up pipeline",
@@ -446,6 +467,12 @@ export const services: Service[] = [
   },
   {
     slug: "data-intelligence",
+    cardImage: {
+      src: "/images/service-photo-data-intelligence.webp",
+      alt: "Executive reviewing printed performance charts at a bright office desk, with a softly focused analytics display behind",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-data-intelligence.svg",
       alt: "Executive business intelligence dashboard showing gross margin, collection rate, cashflow throughput chart, and unified data sources",
@@ -515,6 +542,12 @@ export const services: Service[] = [
   },
   {
     slug: "product-engineering",
+    cardImage: {
+      src: "/images/service-photo-product-engineering.webp",
+      alt: "Two product engineers collaborating over code on dual monitors, with interface wireframe sketches on the desk",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-product-engineering.svg",
       alt: "Custom software architecture view showing client web portal, API business logic, database integrations, and live deployment telemetry",
@@ -584,6 +617,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-adoption",
+    cardImage: {
+      src: "/images/service-photo-ai-adoption.webp",
+      alt: "Leadership team in a focused workshop discussion around a boardroom table in a sunlit minimalist office",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-ai-adoption.svg",
       alt: "AI adoption and team enablement roadmap illustrating workflow audit, role-based workshops, governance guardrails, and readiness tracking",

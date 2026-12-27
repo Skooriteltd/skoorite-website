@@ -47,7 +47,9 @@ test("published phone and WhatsApp links use international numbers", () => {
 });
 
 test("all hero, service, and product images exist in public/", () => {
-  const assets = [heroVisual, ...services.map((s) => s.image), ...products.map((p) => p.image)];
+  const assets = [heroVisual, ...services.map((s) => s.image),
+    ...services.map((s) => s.cardImage),
+    ...products.map((p) => p.image)];
   for (const asset of assets) {
     const fileUrl = new URL(`../../public${asset.src}`, import.meta.url);
     assert.ok(existsSync(fileUrl), `Missing image asset: ${asset.src}`);
