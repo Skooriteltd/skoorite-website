@@ -37,7 +37,7 @@ export function ConnectExpertCta({
     ? { service: serviceSlug }
     : productSlug
       ? { product: productSlug }
-      : undefined;
+      : { tab: "brief" as const };
 
   return (
     <section
