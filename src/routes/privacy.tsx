@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { company } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
 import { pageMeta } from "@/lib/seo";
+import { ConnectExpertCta } from "@/components/site/connect-expert-cta";
 
 const description =
   "How Skoorite Limited collects, uses, stores, and protects personal data submitted through our website and contact forms.";
@@ -101,6 +102,11 @@ function PrivacyPage() {
         </section>
         </div>
       </div>
+      <section className="border-t border-line bg-paper-2/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <ConnectExpertCta />
+        </div>
+      </section>
     </>
   );
 }

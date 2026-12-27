@@ -2,8 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, Clock, PackageCheck, Users } from "lucide-react";
 import { getService, services, whatsappLink } from "@/data/content";
 import { JsonLd } from "@/components/site/chrome";
-import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnSolid } from "@/components/site/buttons";
 import { absoluteUrl, organizationId, pageMeta } from "@/lib/seo";
+import { ConnectExpertCta } from "@/components/site/connect-expert-cta";
 
 export const Route = createFileRoute("/solutions/$slug")({
   loader: ({ params }) => {
@@ -139,8 +140,58 @@ function ServicePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12">
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8" aria-labelledby="category-solutions">
+        <div className="max-w-2xl">
+          <p className="kicker text-forest">Specific solutions</p>
+          <h2 id="category-solutions" className="display-md mt-3 text-ink">
+            What falls under {service.title}
+          </h2>
+          <p className="mt-3 text-base leading-7 text-muted">
+            Four focused solutions within this category. Open any one for details, or enquire directly.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {service.children.map((child) => (
+            <article
+              key={child.slug}
+              className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-forest/30 sm:p-7"
+            >
+              <h3 className="font-display text-xl leading-snug text-ink">
+                <Link
+                  to="/solutions/$slug/$childSlug"
+                  params={{ slug: service.slug, childSlug: child.slug }}
+                  className="transition-colors hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  {child.title}
+                </Link>
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-muted">{child.summary}</p>
+              <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                <Link
+                  to="/solutions/$slug/$childSlug"
+                  params={{ slug: service.slug, childSlug: child.slug }}
+                  aria-label={`Explore ${child.title}`}
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  Explore service
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+                <Link
+                  to="/contact"
+                  search={{ service: child.slug }}
+                  aria-label={`Enquire about ${child.title}`}
+                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-forest/25 px-4 text-sm font-semibold text-forest transition-colors hover:border-forest hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                >
+                  Enquire
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-line">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="kicker text-forest">How it works in practice</p>
             <h2 className="display-md mt-3 text-ink">What changes when this is built properly.</h2>
@@ -220,32 +271,11 @@ function ServicePage() {
           ))}
         </dl>
 
-        <section className="mt-16 rounded-3xl bg-ink p-8 text-paper sm:p-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <p className="kicker text-brass-bright">Next step</p>
-              <h2 className="display-md mt-3 text-paper">Ready to scope {service.nav.toLowerCase()}?</h2>
-              <p className="mt-3 max-w-xl text-paper/80">
-                Start a WhatsApp chat for a quick feasibility check, or send a structured brief and we will reply within
-                one working day.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <a
-                href={serviceWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={btnLight}
-              >
-                Discuss your project
-                <ArrowRight className="size-4" />
-              </a>
-              <Link to="/contact" search={{ service: service.slug }} className={btnLine}>
-                Send a project brief
-              </Link>
-            </div>
-          </div>
-        </section>
+        <ConnectExpertCta
+          className="mt-16"
+          serviceSlug={service.slug}
+          serviceTitle={service.title}
+        />
 
         <div className="mt-14 border-t border-line pt-12">
           <div className="flex items-baseline justify-between gap-4">

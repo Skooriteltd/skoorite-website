@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { company } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
 import { pageMeta } from "@/lib/seo";
+import { ConnectExpertCta } from "@/components/site/connect-expert-cta";
 
 const description =
   "Terms governing use of the Skoorite Limited website, service descriptions, and client project engagements.";
@@ -91,6 +92,11 @@ function TermsPage() {
         </section>
         </div>
       </div>
+      <section className="border-t border-line bg-paper-2/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+          <ConnectExpertCta />
+        </div>
+      </section>
     </>
   );
 }

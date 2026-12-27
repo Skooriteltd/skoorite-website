@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, ChevronDown, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { company, getService, phoneTel, products, services, whatsappHref, whatsappLink } from "@/data/content";
+import { company, enquiryServiceLabel, getServiceOrChild, phoneTel, products, services, whatsappHref, whatsappLink } from "@/data/content";
 import { PageIntro } from "@/components/site/chrome";
 import { btnGhost, btnSolid } from "@/components/site/buttons";
 import { pageMeta } from "@/lib/seo";
@@ -39,7 +39,7 @@ function isValidNeed(value?: string): value is string {
   return (
     value === "unsure" ||
     value === "individual-automation" ||
-    services.some((service) => service.slug === value)
+    Boolean(getServiceOrChild(value))
   );
 }
 
@@ -68,10 +68,7 @@ function ContactContent({ search }: { search: Search }) {
   const [website, setWebsite] = useState("");
   const requestId = useRef<string | null>(null);
 
-  const selectedServiceLabel =
-    fields.need === "individual-automation"
-      ? "Personal workflow or individual build"
-      : (getService(fields.need)?.title ?? (fields.need === "unsure" ? "General enquiry / Not sure yet" : ""));
+  const selectedServiceLabel = enquiryServiceLabel(fields.need) ?? "";
 
   function update<K extends keyof Fields>(key: K, value: Fields[K]) {
     setFields((current) => ({ ...current, [key]: value }));
@@ -313,12 +310,19 @@ function ContactContent({ search }: { search: Search }) {
                       >
                         <option value="">Select a service…</option>
                         {services.map((service) => (
-                          <option key={service.slug} value={service.slug}>
-                            {service.title}
-                          </option>
+                          <optgroup key={service.slug} label={service.title}>
+                            <option value={service.slug}>{service.title} (General)</option>
+                            {service.children.map((child) => (
+                              <option key={child.slug} value={child.slug}>
+                                {child.title}
+                              </option>
+                            ))}
+                          </optgroup>
                         ))}
-                        <option value="individual-automation">Personal workflow or individual build</option>
-                        <option value="unsure">General enquiry / Not sure yet</option>
+                        <optgroup label="Other">
+                          <option value="individual-automation">Individual / Personal Automation Build</option>
+                          <option value="unsure">General enquiry / Not sure yet</option>
+                        </optgroup>
                       </select>
                       <ChevronDown
                         className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-muted"

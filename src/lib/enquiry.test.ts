@@ -61,3 +61,19 @@ test("guard rejects unknown origins, honeypots and excessive requests", () => {
   assert.equal(createEnquiryGuard()("http://stage.example.com", "", 100_000, true, "http://stage.example.com"), false);
   assert.equal(createEnquiryGuard()("https://stage.example.com/path", "", 100_000, true, "https://stage.example.com/path"), false);
 });
+
+test("child-service enquiries are accepted and labelled with their category", async () => {
+  const childEnquiry = { ...valid, need: "mobile-app-development" };
+  assert.equal(enquirySchema.safeParse(childEnquiry).success, true);
+  assert.equal(enquirySchema.safeParse({ ...valid, need: "workflow-approval-automation" }).success, true);
+  let sent: RequestInit | undefined;
+  const send: typeof fetch = async (_url, options) => {
+    sent = options;
+    return new Response(JSON.stringify({ id: "mock-id" }), { status: 200 });
+  };
+  await deliverEnquiry(childEnquiry, { apiKey: "test-key", from: "Skoorite <test@example.com>" }, send);
+  const body = JSON.parse(String(sent?.body));
+  const label = "Custom Software & Product Engineering — Mobile App Development (iOS & Android)";
+  assert.equal(body.subject, `[${label}] New website enquiry from ${valid.name}`);
+  assert.ok(body.text.startsWith(`Service: ${label}`));
+});

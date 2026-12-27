@@ -1,9 +1,8 @@
-import { company, getService, products } from "../data/content.ts";
+import { company, enquiryServiceLabel, products } from "../data/content.ts";
 import type { Enquiry, EnquiryResult } from "./enquiry-schema";
 
 export function formatEnquiryServiceLabel(need: string): string {
-  if (need === "individual-automation") return "Personal workflow or individual build";
-  return getService(need)?.title ?? "General enquiry / Not sure yet";
+  return enquiryServiceLabel(need) ?? "General enquiry / Not sure yet";
 }
 
 export async function deliverEnquiry(

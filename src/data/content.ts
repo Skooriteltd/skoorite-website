@@ -1,3 +1,7 @@
+import { childServicesByCategory, type ChildService } from "./child-services.ts";
+
+export type { ChildService };
+
 export const company = {
   legal: "Skoorite Limited",
   name: "Skoorite",
@@ -14,6 +18,7 @@ export const company = {
   site: "www.skoorite.com",
   place: "Lagos, Nigeria",
   reach: "Nigeria, Africa and international markets",
+  bookingUrl: "https://cal.com/skoorite/30min",
 };
 
 export function phoneTel(display: string = company.phone) {
@@ -36,6 +41,13 @@ export type ClientReference = {
   url: string;
   sector: string;
   summary: string;
+  logo: {
+    src: string;
+    width: number;
+    height: number;
+    /** Tailwind sizing tuned so logos of different proportions sit in optical balance. */
+    className: string;
+  };
 };
 
 export const clientReferences: ClientReference[] = [
@@ -45,6 +57,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Marine & Infrastructure",
     summary:
       "Specialist shallow-water dredging, land reclamation, channel development, and shoreline protection works.",
+    logo: {
+      src: "/images/clients/hanson-dredging.webp",
+      width: 493,
+      height: 700,
+      className: "h-[6.75rem] w-auto sm:h-[7.25rem]",
+    },
   },
   {
     name: "Earlypick Global Services Ltd",
@@ -52,6 +70,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Freight & Logistics",
     summary:
       "Ocean and air freight forwarding, customs clearance, warehousing, and domestic logistics operations.",
+    logo: {
+      src: "/images/clients/earlypick-global.webp",
+      width: 372,
+      height: 133,
+      className: "h-auto w-[10.5rem] sm:w-[11.5rem]",
+    },
   },
   {
     name: "Teams Engineering (TESCON) Ltd",
@@ -59,6 +83,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Oil, Gas & Industrial Engineering",
     summary:
       "Technical engineering consultancy, pipeline integrity assessment, facilities reliability, and automation & safety control systems.",
+    logo: {
+      src: "/images/clients/teams-engineering.webp",
+      width: 824,
+      height: 289,
+      className: "h-auto w-[12rem] sm:w-[13rem]",
+    },
   },
   {
     name: "Aedel Global Services Inc.",
@@ -66,6 +96,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Heavy-Haul Transport · US",
     summary:
       "Dallas-based heavy-haul transport operator moving construction materials and industrial machinery across the United States.",
+    logo: {
+      src: "/images/clients/aedel-global.webp",
+      width: 900,
+      height: 299,
+      className: "h-auto w-[12rem] sm:w-[13rem]",
+    },
   },
   {
     name: "Amofaks Foundation Inc.",
@@ -73,6 +109,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Humanitarian Nonprofit · 501(c)(3)",
     summary:
       "Registered not-for-profit organisation delivering scholarships, vocational training, and care for orphans and widows.",
+    logo: {
+      src: "/images/clients/amofaks-foundation.webp",
+      width: 266,
+      height: 77,
+      className: "h-auto w-[9.5rem] sm:w-[10.5rem]",
+    },
   },
 ];
 
@@ -214,10 +256,15 @@ export type ServiceFaq = {
 
 export type Service = {
   slug: string;
+  /** Specific solutions offered inside this service category. */
+  children: ChildService[];
   index: string;
   nav: string;
   title: string;
+  /** Process / architecture diagram shown on the service detail page. */
   image: MediaAsset;
+  /** Editorial photograph used on service cards (homepage carousel and /solutions). */
+  cardImage: MediaAsset;
   headline: string;
   summary: string;
   lede: string;
@@ -234,9 +281,15 @@ export type Service = {
   faqs: ServiceFaq[];
 };
 
-export const services: Service[] = [
+const serviceCategories: Omit<Service, "children">[] = [
   {
     slug: "business-automation",
+    cardImage: {
+      src: "/images/service-photo-business-automation.webp",
+      alt: "Operations lead reviewing a streamlined dispatch schedule on a wide monitor in a bright, glass-walled coordination office",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-business-automation.svg",
       alt: "Workflow automation engine diagram showing automated invoice intake, rule checks, manager approval, and accounting ledger sync",
@@ -308,6 +361,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-solutions",
+    cardImage: {
+      src: "/images/service-photo-ai-solutions.webp",
+      alt: "Software engineer working at a laptop in a calm, minimalist studio lit by natural side light",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-ai-solutions.svg",
       alt: "AI agent workspace illustrating PDF document extraction, confidence scoring, structured JSON output, and human-in-the-loop approval",
@@ -377,6 +436,12 @@ export const services: Service[] = [
   },
   {
     slug: "customer-revenue",
+    cardImage: {
+      src: "/images/service-photo-customer-revenue.webp",
+      alt: "Client advisor and colleague in a strategy conversation across a sunlit glass conference table with laptops and notebooks",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-customer-revenue.svg",
       alt: "Customer and revenue operations interface unifying WhatsApp, web form, and email enquiries into a tracked follow-up pipeline",
@@ -446,6 +511,12 @@ export const services: Service[] = [
   },
   {
     slug: "data-intelligence",
+    cardImage: {
+      src: "/images/service-photo-data-intelligence.webp",
+      alt: "Executive reviewing printed performance charts at a bright office desk, with a softly focused analytics display behind",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-data-intelligence.svg",
       alt: "Executive business intelligence dashboard showing gross margin, collection rate, cashflow throughput chart, and unified data sources",
@@ -515,6 +586,12 @@ export const services: Service[] = [
   },
   {
     slug: "product-engineering",
+    cardImage: {
+      src: "/images/service-photo-product-engineering.webp",
+      alt: "Two product engineers collaborating over code on dual monitors, with interface wireframe sketches on the desk",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-product-engineering.svg",
       alt: "Custom software architecture view showing client web portal, API business logic, database integrations, and live deployment telemetry",
@@ -584,6 +661,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-adoption",
+    cardImage: {
+      src: "/images/service-photo-ai-adoption.webp",
+      alt: "Leadership team in a focused workshop discussion around a boardroom table in a sunlit minimalist office",
+      width: 960,
+      height: 600,
+    },
     image: {
       src: "/images/service-ai-adoption.svg",
       alt: "AI adoption and team enablement roadmap illustrating workflow audit, role-based workshops, governance guardrails, and readiness tracking",
@@ -653,8 +736,61 @@ export const services: Service[] = [
   },
 ];
 
+export const services: Service[] = serviceCategories.map((service) => ({
+  ...service,
+  children: childServicesByCategory[service.slug] ?? [],
+}));
+
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
+}
+
+export type ChildServiceMatch = {
+  category: Service;
+  child: ChildService;
+};
+
+/** Look up a child service, requiring it to belong to the given category. */
+export function getChildService(categorySlug: string, childSlug: string): ChildServiceMatch | undefined {
+  const category = getService(categorySlug);
+  const child = category?.children.find((item) => item.slug === childSlug);
+  return category && child ? { category, child } : undefined;
+}
+
+/** Find a child service by its globally unique slug, with its parent category. */
+export function findChildService(childSlug: string): ChildServiceMatch | undefined {
+  for (const category of services) {
+    const child = category.children.find((item) => item.slug === childSlug);
+    if (child) return { category, child };
+  }
+  return undefined;
+}
+
+export function getAllChildServices(): ChildServiceMatch[] {
+  return services.flatMap((category) => category.children.map((child) => ({ category, child })));
+}
+
+export type ServiceOrChild =
+  | { kind: "category"; category: Service }
+  | ({ kind: "child" } & ChildServiceMatch);
+
+/** Resolve either a category slug or a child-service slug. */
+export function getServiceOrChild(slug: string): ServiceOrChild | undefined {
+  const category = getService(slug);
+  if (category) return { kind: "category", category };
+  const match = findChildService(slug);
+  return match ? { kind: "child", ...match } : undefined;
+}
+
+/** Human-readable label for an enquiry service value (category or child slug). */
+export function enquiryServiceLabel(value: string): string | undefined {
+  if (value === "individual-automation") return "Individual / Personal Automation Build";
+  if (value === "unsure") return "General enquiry / Not sure yet";
+  const match = getServiceOrChild(value);
+  if (!match) return undefined;
+  return match.kind === "category"
+    ? match.category.title
+    : `${match.category.title} — ${match.child.title}`;
 }
 
 export type Product = {
