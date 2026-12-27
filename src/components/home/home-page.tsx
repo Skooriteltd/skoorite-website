@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
-import { clientReferences, company, heroVisual, phoneTel, whatsappHref } from "@/data/content";
+import { ArrowRight, Phone } from "lucide-react";
+import { company, heroVisual, phoneTel, whatsappHref } from "@/data/content";
 import { ProductCarousel } from "@/components/home/product-carousel";
 import { ServiceCarousel } from "@/components/home/service-carousel";
+import { ClientsShowcase } from "@/components/site/clients-showcase";
 import { btnGhost, btnSolid } from "@/components/site/buttons";
 
 export function HomePage() {
@@ -115,50 +116,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-paper">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="kicker text-forest">Who we work with</p>
-              <h2 className="display-lg mt-4 max-w-2xl text-ink">Selected client organisations.</h2>
-            </div>
-            <Link
-              to="/about"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-forest hover:underline"
-            >
-              About Skoorite
-              <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-card divide-y divide-line">
-            {clientReferences.map((client) => (
-              <div
-                key={client.url}
-                className="flex flex-col gap-3 px-6 py-5 sm:px-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-6"
-              >
-                <div className="lg:col-span-4">
-                  <h3 className="font-display text-xl text-ink">{client.name}</h3>
-                  <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-brass">
-                    {client.sector}
-                  </p>
-                </div>
-                <p className="text-sm leading-6 text-muted lg:col-span-5">{client.summary}</p>
-                <div className="lg:col-span-3 lg:text-right">
-                  <a
-                    href={client.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-forest hover:underline"
-                  >
-                    {client.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
-                    <ArrowUpRight className="size-4 shrink-0" />
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ClientsShowcase />
 
       <section className="border-t border-line bg-paper-2/60">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">

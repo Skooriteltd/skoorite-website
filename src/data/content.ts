@@ -40,6 +40,13 @@ export type ClientReference = {
   url: string;
   sector: string;
   summary: string;
+  logo: {
+    src: string;
+    width: number;
+    height: number;
+    /** Tailwind sizing tuned so logos of different proportions sit in optical balance. */
+    className: string;
+  };
 };
 
 export const clientReferences: ClientReference[] = [
@@ -49,6 +56,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Marine & Infrastructure",
     summary:
       "Specialist shallow-water dredging, land reclamation, channel development, and shoreline protection works.",
+    logo: {
+      src: "/images/clients/hanson-dredging.webp",
+      width: 493,
+      height: 700,
+      className: "h-[6.75rem] w-auto sm:h-[7.25rem]",
+    },
   },
   {
     name: "Earlypick Global Services Ltd",
@@ -56,6 +69,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Freight & Logistics",
     summary:
       "Ocean and air freight forwarding, customs clearance, warehousing, and domestic logistics operations.",
+    logo: {
+      src: "/images/clients/earlypick-global.webp",
+      width: 372,
+      height: 133,
+      className: "h-auto w-[10.5rem] sm:w-[11.5rem]",
+    },
   },
   {
     name: "Teams Engineering (TESCON) Ltd",
@@ -63,6 +82,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Oil, Gas & Industrial Engineering",
     summary:
       "Technical engineering consultancy, pipeline integrity assessment, facilities reliability, and automation & safety control systems.",
+    logo: {
+      src: "/images/clients/teams-engineering.webp",
+      width: 824,
+      height: 289,
+      className: "h-auto w-[12rem] sm:w-[13rem]",
+    },
   },
   {
     name: "Aedel Global Services Inc.",
@@ -70,6 +95,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Heavy-Haul Transport · US",
     summary:
       "Dallas-based heavy-haul transport operator moving construction materials and industrial machinery across the United States.",
+    logo: {
+      src: "/images/clients/aedel-global.webp",
+      width: 900,
+      height: 299,
+      className: "h-auto w-[12rem] sm:w-[13rem]",
+    },
   },
   {
     name: "Amofaks Foundation Inc.",
@@ -77,6 +108,12 @@ export const clientReferences: ClientReference[] = [
     sector: "Humanitarian Nonprofit · 501(c)(3)",
     summary:
       "Registered not-for-profit organisation delivering scholarships, vocational training, and care for orphans and widows.",
+    logo: {
+      src: "/images/clients/amofaks-foundation.webp",
+      width: 266,
+      height: 77,
+      className: "h-auto w-[9.5rem] sm:w-[10.5rem]",
+    },
   },
 ];
 

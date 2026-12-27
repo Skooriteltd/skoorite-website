@@ -53,6 +53,17 @@ test("client references use valid HTTPS URLs", () => {
   }
 });
 
+test("every client reference has a local logo file in public/images/clients/", () => {
+  assert.ok(clientReferences.length >= 5);
+  for (const client of clientReferences) {
+    assert.match(client.logo.src, /^\/images\/clients\/[a-z0-9-]+\.(webp|png|svg)$/);
+    assert.ok(client.logo.width > 0 && client.logo.height > 0);
+    const fileUrl = new URL(`../../public${client.logo.src}`, import.meta.url);
+    assert.ok(existsSync(fileUrl), `Missing client logo: ${client.logo.src}`);
+    assert.ok(readFileSync(fileUrl).byteLength > 1024, `Client logo looks empty: ${client.logo.src}`);
+  }
+});
+
 test("published phone and WhatsApp links use international numbers", () => {
   for (const phone of company.phones) assert.match(phoneTel(phone), /^tel:\+234[0-9]{10}$/);
   const link = new URL(whatsappHref);
