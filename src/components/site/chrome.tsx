@@ -291,20 +291,27 @@ export function PageIntro({
   title,
   lede,
   actions,
+  compact = false,
 }: {
   kicker: string;
   title: string;
   lede: string;
   actions?: ReactNode;
+  compact?: boolean;
 }) {
   return (
     <header className="relative overflow-hidden border-b border-line bg-paper">
       <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden />
-      <div className="relative mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-6xl px-5 sm:px-8",
+          compact ? "py-9 sm:py-11" : "py-16 sm:py-20",
+        )}
+      >
         <p className="kicker text-forest">{kicker}</p>
-        <h1 className="display-lg mt-4 max-w-3xl text-ink">{title}</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8 text-ink-soft">{lede}</p>
-        {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+        <h1 className={cn("display-lg max-w-3xl text-ink", compact ? "mt-2.5" : "mt-4")}>{title}</h1>
+        <p className={cn("max-w-2xl text-lg leading-8 text-ink-soft", compact ? "mt-3" : "mt-5")}>{lede}</p>
+        {actions ? <div className={cn("flex flex-wrap gap-3", compact ? "mt-4" : "mt-8")}>{actions}</div> : null}
       </div>
     </header>
   );
