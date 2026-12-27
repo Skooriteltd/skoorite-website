@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { company, heroVisual, whatsappHref } from "@/data/content";
-import { ProductCarousel } from "@/components/home/product-carousel";
+import { ProductShowcase } from "@/components/home/product-showcase";
 import { ServiceCarousel } from "@/components/home/service-carousel";
 import { ClientsShowcase } from "@/components/site/clients-showcase";
 import { btnGhost, btnSolid } from "@/components/site/buttons";
@@ -91,28 +91,32 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-line bg-paper-2/60">
-        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="kicker text-forest">Products</p>
-              <h2 className="display-lg mt-4 max-w-xl text-ink">
-                Focused software for specific industries.
+      <section aria-labelledby="products-heading" className="border-t border-line bg-paper-2/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
+            <div className="lg:col-span-6">
+              <h2 id="products-heading" className="display-lg text-balance text-ink lg:text-[2.9rem]">
+                <span className="block text-forest">Our products.</span>
+                <span className="block">Software built to run real operations.</span>
               </h2>
             </div>
-            <p className="max-w-sm text-sm text-muted">
-              Swipe through our four software platforms for schools, trucking carriers, trade
-              businesses, and dynamic QR operations.
-            </p>
+            <div className="lg:col-span-6 lg:pt-2">
+              <p className="max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+                Skoorite builds four production software products: Schoolplex for schools,
+                Haulpad for small trucking carriers, Virtuemint for trade businesses, and Sleet for
+                dynamic QR codes. Each one is shaped around the daily work of a specific industry.
+              </p>
+              <Link
+                to="/products"
+                className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-brass transition-colors hover:text-forest"
+              >
+                Explore all products
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </div>
           </div>
           <div className="mt-12">
-            <ProductCarousel />
-          </div>
-          <div className="mt-8">
-            <Link to="/products" className={btnGhost}>
-              Explore all products
-              <ArrowRight className="size-4" />
-            </Link>
+            <ProductShowcase />
           </div>
         </div>
       </section>
