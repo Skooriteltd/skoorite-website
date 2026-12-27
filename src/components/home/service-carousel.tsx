@@ -101,7 +101,7 @@ export function ServiceCarousel() {
           </div>
         ))}
       </div>
-      <div className="mt-7 flex items-center justify-between gap-4">
+      <div className="mt-7 flex items-center justify-between gap-4 max-sm:pr-16">
         <div className="flex items-center" role="tablist" aria-label="Select a service">
           {services.map((service, idx) => (
             <button

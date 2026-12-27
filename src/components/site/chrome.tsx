@@ -93,15 +93,14 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
             className={cn(btnSolid, "hidden md:inline-flex")}
           >
             Let&apos;s talk
             <ArrowRight className="size-4" />
-          </a>
+          </Link>
           <button
             type="button"
             aria-expanded={open}
@@ -153,15 +152,14 @@ export function SiteHeader() {
             </li>
           </ul>
           <div className="mt-4 flex flex-col gap-2.5 border-t border-line pt-4">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/contact"
+              aria-current={pathname === "/contact" ? "page" : undefined}
               className={btnSolid}
             >
-              Let&apos;s talk on WhatsApp
+              Let&apos;s talk
               <ArrowRight className="size-4" />
-            </a>
+            </Link>
             <a href={phoneTel()} className={btnGhost}>
               Call {company.phone}
             </a>
