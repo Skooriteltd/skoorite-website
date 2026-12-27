@@ -2,8 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronRight, Clock, Layers, MonitorSmartphone } from "lucide-react";
 import { getChildService, whatsappLink } from "@/data/content";
 import { JsonLd } from "@/components/site/chrome";
-import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnSolid } from "@/components/site/buttons";
 import { absoluteUrl, organizationId, pageMeta } from "@/lib/seo";
+import { ConnectExpertCta } from "@/components/site/connect-expert-cta";
 
 export const Route = createFileRoute("/solutions/$slug_/$childSlug")({
   loader: ({ params }) => {
@@ -199,27 +200,7 @@ function ChildServicePage() {
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
-        <section className="rounded-3xl bg-ink p-8 text-paper sm:p-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <p className="kicker text-brass-bright">Next step</p>
-              <h2 className="display-md mt-3 text-paper">Ready to scope this solution?</h2>
-              <p className="mt-3 max-w-xl text-paper/80">
-                Start a WhatsApp chat for a quick feasibility check, or send a structured brief and we will reply
-                within one working day.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <a href={childWhatsapp} target="_blank" rel="noopener noreferrer" className={btnLight}>
-                Discuss your project
-                <ArrowRight className="size-4" />
-              </a>
-              <Link to="/contact" search={{ service: child.slug }} className={btnLine}>
-                Send a project brief
-              </Link>
-            </div>
-          </div>
-        </section>
+        <ConnectExpertCta serviceSlug={child.slug} serviceTitle={child.title} />
 
         <div className="mt-14 border-t border-line pt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-4">

@@ -128,3 +128,12 @@ test("llms.txt lists every child service with its URL", () => {
     assert.ok(txt.includes(`https://www.skoorite.com/solutions/${category.slug}/${child.slug}`), child.slug);
   }
 });
+
+test("connect-expert portrait exists and booking URL points to Cal.com", () => {
+  const portrait = new URL("../../public/images/connect-expert.webp", import.meta.url);
+  assert.ok(existsSync(portrait), "Missing image asset: /images/connect-expert.webp");
+  assert.ok(readFileSync(portrait).byteLength > 1024, "connect-expert.webp looks empty");
+  assert.equal(company.bookingUrl, "https://cal.com/skoorite/30min");
+  const txt = readFileSync(new URL("../../public/llms.txt", import.meta.url), "utf8");
+  assert.ok(txt.includes("https://cal.com/skoorite/30min"), "llms.txt should mention the booking URL");
+});

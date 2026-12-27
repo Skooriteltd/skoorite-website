@@ -2,8 +2,9 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { getProduct, products, whatsappLink } from "@/data/content";
 import { JsonLd } from "@/components/site/chrome";
-import { btnGhost, btnLight, btnLine, btnSolid } from "@/components/site/buttons";
+import { btnGhost, btnSolid } from "@/components/site/buttons";
 import { absoluteUrl, organizationId, pageMeta } from "@/lib/seo";
+import { ConnectExpertCta } from "@/components/site/connect-expert-cta";
 
 export const Route = createFileRoute("/products_/$slug")({
   loader: ({ params }) => {
@@ -168,31 +169,7 @@ function ProductDetailPage() {
           <p className="mt-3 max-w-3xl text-base leading-7 text-muted">{product.answer}</p>
         </div>
 
-        <section className="mt-14 rounded-3xl bg-ink p-8 text-paper sm:p-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <p className="kicker text-brass-bright">See it in action</p>
-              <h2 className="display-md mt-3 text-paper">Want a walkthrough of {product.name}?</h2>
-              <p className="mt-3 max-w-xl text-paper/80">
-                Chat with us on WhatsApp for a quick overview, or book a tailored demo for your organisation.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-              <a
-                href={productWhatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={btnLight}
-              >
-                Discuss on WhatsApp
-                <ArrowRight className="size-4" />
-              </a>
-              <Link to="/contact" search={{ product: product.slug }} className={btnLine}>
-                Request a demo
-              </Link>
-            </div>
-          </div>
-        </section>
+        <ConnectExpertCta className="mt-14" productSlug={product.slug} serviceTitle={product.name} />
 
         <div className="mt-14 border-t border-line pt-12">
           <div className="flex items-baseline justify-between gap-4">

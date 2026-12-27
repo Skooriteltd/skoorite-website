@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Phone } from "lucide-react";
-import { company, heroVisual, phoneTel, whatsappHref } from "@/data/content";
+import { ArrowRight } from "lucide-react";
+import { company, heroVisual, whatsappHref } from "@/data/content";
 import { ProductCarousel } from "@/components/home/product-carousel";
 import { ServiceCarousel } from "@/components/home/service-carousel";
 import { ClientsShowcase } from "@/components/site/clients-showcase";
 import { btnGhost, btnSolid } from "@/components/site/buttons";
+import { ConnectExpertCta } from "@/components/site/connect-expert-cta";
 
 export function HomePage() {
   return (
@@ -120,41 +121,7 @@ export function HomePage() {
 
       <section className="border-t border-line bg-paper-2/60">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="rounded-3xl border border-line bg-card p-8 sm:p-12">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <p className="kicker text-forest">Start with one workflow</p>
-                <h2 className="display-lg mt-4 text-ink">Ready to remove the bottlenecks?</h2>
-                <p className="mt-4 max-w-xl text-lg text-muted">
-                  Tell us which manual process is slowing your team or personal workflow down. We
-                  will map the simplest practical fix and send a clear scope.
-                </p>
-              </div>
-              <div className="flex flex-col gap-3 lg:col-span-5 lg:items-end">
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={btnSolid}
-                  >
-                    Discuss your project
-                    <ArrowRight className="size-4" />
-                  </a>
-                  <Link to="/contact" className={btnGhost}>
-                    Send a project brief
-                  </Link>
-                </div>
-                <a
-                  href={phoneTel()}
-                  className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-soft hover:text-forest"
-                >
-                  <Phone className="size-4 text-brass" />
-                  Call {company.phone}
-                </a>
-              </div>
-            </div>
-          </div>
+          <ConnectExpertCta />
         </div>
       </section>
     </>

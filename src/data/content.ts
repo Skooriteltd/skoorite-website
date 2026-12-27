@@ -18,6 +18,7 @@ export const company = {
   site: "www.skoorite.com",
   place: "Lagos, Nigeria",
   reach: "Nigeria, Africa and international markets",
+  bookingUrl: "https://cal.com/skoorite/30min",
 };
 
 export function phoneTel(display: string = company.phone) {
