@@ -61,9 +61,9 @@ function ProductsPage() {
         }}
       />
 
-      <header className="relative overflow-hidden bg-paper">
+      <header className="relative overflow-hidden border-b border-line bg-paper">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-12 sm:pb-10">
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-12 sm:pb-9">
           <div className="flex flex-wrap items-center gap-3">
             <p className="kicker text-forest">Products</p>
             <span aria-hidden="true" className="h-3.5 w-px bg-line" />
@@ -80,43 +80,30 @@ function ProductsPage() {
             with operational intelligence for schools, carriers, specialist trades, and physical
             campaigns.
           </p>
+
+          <nav aria-label="Jump to product" className="mt-6 sm:mt-7">
+            <ul className="no-scrollbar -mx-5 flex items-center gap-2.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
+              {products.map((product, index) => (
+                <li key={product.slug} className="shrink-0">
+                  <a
+                    href={`#${product.slug}`}
+                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-forest/20 bg-[#F5EEF8] px-4 py-2 text-sm font-medium text-forest shadow-[0_1px_2px_rgba(34,16,46,0.04)] transition-colors duration-150 hover:border-forest hover:bg-forest hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  >
+                    <span className="text-xs font-semibold tabular-nums text-brass transition-colors duration-150 group-hover:text-[#E7C888]">
+                      {pad(index)}
+                    </span>
+                    <span>{product.name}</span>
+                    <ArrowDownRight
+                      className="size-3.5 text-forest/55 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-white/85"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </header>
-
-      {/* Deep-plum anchor bar: on-page quick-jump navigation, flush between hero and catalog */}
-      <nav
-        aria-label="Jump to product"
-        className="w-full border-y border-white/10 bg-[#22102E]"
-      >
-        <div className="mx-auto flex w-full max-w-6xl items-center gap-4 px-5 py-3.5 sm:gap-6 sm:px-8">
-          <p
-            aria-hidden="true"
-            className="hidden shrink-0 items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 md:flex"
-          >
-            <span>Platforms</span>
-            <span className="h-4 w-px bg-white/15" />
-          </p>
-          <ul className="no-scrollbar -mx-5 flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-            {products.map((product, index) => (
-              <li key={product.slug} className="shrink-0">
-                <a
-                  href={`#${product.slug}`}
-                  className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition-[border-color,background-color] duration-150 hover:border-white/30 hover:bg-white/18 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D8B36A]"
-                >
-                  <span className="text-xs font-semibold tabular-nums text-[#D8B36A]">
-                    {pad(index)}
-                  </span>
-                  <span>{product.name}</span>
-                  <ArrowDownRight
-                    className="size-3.5 text-white/55 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-[#D8B36A]"
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
 
       <section className="mx-auto w-full max-w-6xl px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-14 lg:pb-16">
         <ProductsCatalog />
