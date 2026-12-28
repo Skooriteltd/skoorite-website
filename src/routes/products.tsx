@@ -63,7 +63,7 @@ function ProductsPage() {
 
       <header className="relative overflow-hidden border-b border-line bg-paper">
         <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+        <div className="relative mx-auto w-full max-w-6xl px-5 pt-10 pb-8 sm:px-8 sm:pt-12 sm:pb-9">
           <div className="flex flex-wrap items-center gap-3">
             <p className="kicker text-forest">Products</p>
             <span aria-hidden="true" className="h-3.5 w-px bg-line" />
@@ -81,20 +81,20 @@ function ProductsPage() {
             campaigns.
           </p>
 
-          <nav aria-label="Jump to product" className="mt-7 sm:mt-9">
-            <ul className="no-scrollbar flex items-center gap-2.5 overflow-x-auto pb-1">
+          <nav aria-label="Jump to product" className="mt-6 sm:mt-7">
+            <ul className="no-scrollbar -mx-5 flex items-center gap-2.5 overflow-x-auto px-5 pb-1 sm:mx-0 sm:px-0">
               {products.map((product, index) => (
                 <li key={product.slug} className="shrink-0">
                   <a
                     href={`#${product.slug}`}
-                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-ink transition-[border-color,background-color,color] duration-150 hover:border-forest hover:bg-paper-2/60 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                    className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-forest/20 bg-[#F5EEF8] px-4 py-2 text-sm font-medium text-forest shadow-[0_1px_2px_rgba(34,16,46,0.04)] transition-colors duration-150 hover:border-forest hover:bg-forest hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                   >
-                    <span className="text-xs font-semibold tabular-nums text-brass">
+                    <span className="text-xs font-semibold tabular-nums text-brass transition-colors duration-150 group-hover:text-[#E7C888]">
                       {pad(index)}
                     </span>
                     <span>{product.name}</span>
                     <ArrowDownRight
-                      className="size-3.5 text-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-forest"
+                      className="size-3.5 text-forest/55 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-white/85"
                       aria-hidden="true"
                     />
                   </a>
@@ -105,7 +105,7 @@ function ProductsPage() {
         </div>
       </header>
 
-      <section className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
+      <section className="mx-auto w-full max-w-6xl px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-14 lg:pb-16">
         <ProductsCatalog />
 
         <ConnectExpertCta className="mt-16 sm:mt-20" />
